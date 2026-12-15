@@ -1,4 +1,4 @@
-<style>
+
   :root{
     --green:#0A7C4A; --green-2:#0E9C5E; --green-dark:#056035; --green-deep:#033A20;
     --gold:#D4AF37; --gold-soft:#FFF6DC; --green-soft:#E9F6EF;
@@ -121,5 +121,5 @@
   .badge-award { background: linear-gradient(135deg,#F5A623,#D9820B); color:#fff; font-size:0.65rem; padding:2px 8px; border-radius:999px; font-weight:900; text-transform:uppercase; }
   .ban-badge { background: var(--red); color: #fff; font-size:0.65rem; padding:2px 8px; border-radius:999px; font-weight:900; }
   .empty { text-align:center; padding:40px 20px; color:var(--muted); } .empty .ico { font-size:2.5rem; margin-bottom:8px; }
-</style>
-</head>
+
+
