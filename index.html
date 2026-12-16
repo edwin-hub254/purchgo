@@ -4,25 +4,156 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#0A7C4A">
-<title>PurchGo – Buy, Sell &amp; Hire with Confidence</title>
-<link rel="stylesheet" href="style.css">
+<title>PurchGo — Buy &amp; Sell with Confidence</title>
+<style>
+  :root{
+    --green:#0A7C4A;--green-2:#0E9C5E;--green-dark:#056035;--green-deep:#033A20;
+    --gold:#D4AF37;--gold-soft:#FFF6DC;--green-soft:#E9F6EF;
+    --orange:#F5A623;--orange-soft:#FFF6E5;--red:#B3261E;--red-soft:#FDECEA;
+    --ink:#0F1E17;--muted:#6C7E75;--bg:#F4F7F5;--card:#fff;--line:#E3EBE6;
+    --shadow-sm:0 2px 8px rgba(9,40,25,.06);--shadow:0 6px 22px rgba(9,40,25,.09);
+    --shadow-lg:0 18px 48px rgba(9,40,25,.22);
+  }
+  body.dark-mode{
+    --bg:#0F1713;--card:#16221C;--ink:#E8F0EC;--muted:#8EA398;--line:#24362D;
+    --green-soft:#132B20;--red-soft:#3B1A18;--orange-soft:#3A2A14;--gold-soft:#332A14;
+    --shadow-sm:0 2px 8px rgba(0,0,0,.4);--shadow:0 6px 22px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:50px;min-height:100vh;transition:background .3s,color .3s}
+  img{display:block;max-width:100%} button{font-family:inherit;cursor:pointer} a{color:var(--green)}
+  .hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.82rem}.center{text-align:center}.grow{flex:1;min-width:0}
+  header{position:sticky;top:0;z-index:100;background:linear-gradient(120deg,#056035,#0A7C4A 45%,#0E9C5E);color:#fff;padding:10px 14px;box-shadow:0 6px 28px rgba(3,58,32,.32)}
+  .header-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .brand .mark{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+  .brand .name{font-size:1.3rem;font-weight:900;letter-spacing:-.6px;line-height:1}
+  .brand .name span{color:var(--gold)}
+  nav{display:flex;gap:7px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:2px}
+  nav::-webkit-scrollbar{display:none}
+  .nav-btn{flex:0 0 auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:5px}
+  .nav-btn.solid{background:#fff;color:var(--green-dark);border-color:#fff;font-weight:800}
+  .online-pill{background:rgba(255,255,255,.32);border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800}
+  .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#033A20,#056035 45%,#0A7C4A);border-radius:24px;padding:28px 22px;box-shadow:var(--shadow-lg)}
+  .hero h1{font-size:1.75rem;line-height:1.12;font-weight:900;margin-bottom:10px}
+  .hero h1 em{font-style:normal;color:var(--gold)}.hero p{opacity:.9;font-size:.95rem;max-width:440px}
+  .hero .cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .container{max-width:1040px;margin:0 auto;padding:18px 14px 40px}
+  .page-title{font-size:1.4rem;font-weight:900;margin:6px 0 18px;color:var(--green-deep)}
+  body.dark-mode .page-title{color:var(--gold)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 12px}
+  .btn{border:none;border-radius:13px;padding:12px 20px;font-weight:800;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;line-height:1}
+  .btn-primary{background:linear-gradient(135deg,#0E9C5E,#0A7C4A);color:#fff;box-shadow:0 6px 18px rgba(10,124,74,.32)}
+  .btn-ghost{background:#fff;color:var(--green-dark);font-weight:800}
+  .btn-outline{background:transparent;border:1.6px solid var(--green);color:var(--green)}
+  body.dark-mode .btn-outline{border-color:var(--gold);color:var(--gold)}
+  .btn-danger{background:var(--red-soft);color:var(--red)}.btn-warn{background:var(--orange-soft);color:#9A6600}
+  .btn-sm{padding:8px 14px;font-size:.82rem;border-radius:11px}.btn-block{width:100%}
+  .btn-light{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .form-box{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);max-width:560px;margin:0 auto}
+  .field{margin-bottom:15px}label{display:block;font-size:.8rem;font-weight:800;margin-bottom:6px;color:var(--muted)}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],textarea,select{width:100%;padding:13px 14px;border:1.6px solid var(--line);border-radius:13px;font-size:.95rem;font-family:inherit;background:var(--bg);color:var(--ink);outline:none}
+  textarea{resize:vertical;min-height:95px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:.76rem;color:var(--muted);margin-top:7px}
+  .upload{display:block;border:2px dashed var(--line);border-radius:16px;padding:20px 14px;text-align:center;cursor:pointer;background:var(--bg)}
+  .upload .ico{font-size:1.7rem;margin-bottom:5px}.upload .txt{font-weight:800;font-size:.9rem;color:var(--green)}
+  .upload .preview{max-height:80px;width:auto;border-radius:10px;margin:0 auto;object-fit:cover}
+  .notice{border-radius:14px;padding:14px 16px;font-size:.88rem;margin-bottom:18px}
+  .notice.ok{background:var(--green-soft);border-left:5px solid var(--green)}
+  .notice.warn{background:var(--orange-soft);border-left:5px solid var(--orange)}
+</style>
+<style>
+  .searchbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px 6px 5px 16px;box-shadow:var(--shadow);margin:18px 0 10px}
+  .searchbar input{border:none;outline:none;flex:1;font-size:.95rem;padding:10px 0;background:transparent;color:var(--ink)}
+  .filter-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.filter-bar::-webkit-scrollbar{display:none}
+  .filter-btn{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .filter-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;transition:.25s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .thumb{position:relative;aspect-ratio:4/3;background:#EDF2EF;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .price-tag{position:absolute;left:9px;bottom:9px;background:rgba(5,40,25,.78);color:#fff;font-weight:800;font-size:.82rem;padding:6px 11px;border-radius:10px}
+  .new-badge{position:absolute;top:9px;left:9px;background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;font-weight:800;font-size:.66rem;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+  .fav-btn{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.9);border:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:1rem}
+  .card .body{padding:12px 13px 14px;flex:1;display:flex;flex-direction:column}
+  .card h3{font-size:.92rem;font-weight:800;line-height:1.3;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .meta{font-size:.76rem;color:var(--muted)}
+  .card .seller{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block;flex:0 0 auto;animation:pulse 2s infinite}
+  .dot.off{background:#C3CFC9;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+  .stat{background:var(--card);border-radius:15px;padding:16px 15px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+  .stat .n{font-size:1.6rem;font-weight:900;color:var(--green);line-height:1}
+  .stat .l{font-size:.68rem;color:var(--muted);font-weight:800;margin-top:8px;text-transform:uppercase}
+  .panel{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);border:1px solid var(--line);margin-bottom:18px}
+  .panel h3{font-size:1rem;font-weight:900;margin-bottom:14px;color:var(--green-deep)}
+  body.dark-mode .panel h3{color:var(--gold)}
+  .pending-item{display:flex;gap:13px;padding:13px;border:1px solid var(--line);border-radius:15px;margin-bottom:11px;background:var(--bg)}
+  .pending-item img{width:80px;height:80px;object-fit:cover;border-radius:11px;flex:0 0 auto}
+  .pending-item .actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .row-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row-item:last-child{border-bottom:none}.row-item .nm{font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .row-item .em{font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .avatar{width:40px;height:40px;border-radius:50%;flex:0 0 auto;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:.84rem;background-size:cover;background-position:center}
+  .avatar.admin{background:linear-gradient(135deg,#B8860B,#D4AF37)}
+  .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,25,15,.66);opacity:0;pointer-events:none;transition:.25s}
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-card{background:var(--card);border-radius:22px;max-width:470px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg);transform:scale(.94);transition:.25s}
+  .modal.show .modal-card{transform:scale(1)}
+  .modal-img{width:100%;height:215px;object-fit:cover;background:var(--line)}
+  .modal-body{padding:20px}.price-big{font-size:1.5rem;font-weight:900;color:var(--green)}
+  .desc{font-size:.9rem;margin:10px 0 14px;white-space:pre-wrap}
+  .seller-row{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:15px;margin-bottom:14px}
+  .modal-actions{display:flex;gap:9px}.modal-actions .btn{flex:1}
+  .pay-box{background:var(--green-soft);border-radius:16px;padding:20px;text-align:center;margin:16px 0}
+  .pay-amount{font-size:1.9rem;font-weight:900;color:var(--green)}
+  .chat-container{display:flex;flex-direction:column;gap:10px;padding:15px;background:var(--bg);border-radius:20px;height:50vh;overflow-y:auto;margin-bottom:15px;border:1px solid var(--line)}
+  .chat-msg{max-width:80%;padding:10px 14px;border-radius:15px;font-size:.9rem;line-height:1.4}
+  .chat-msg.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+  .chat-msg.them{align-self:flex-start;background:var(--line);color:var(--ink);border-bottom-left-radius:4px}
+  .chat-input-row{display:flex;gap:10px}
+  .loc-bar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm);overflow-x:auto;scrollbar-width:none}
+  .loc-bar::-webkit-scrollbar{display:none}
+  .loc-chip{flex:0 0 auto;background:var(--green-soft);color:var(--green-dark);font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  body.dark-mode .loc-chip{background:#132B20;color:#7EE2AD}
+  .loc-more{flex:0 0 auto;margin-left:auto;background:var(--green);color:#fff;border:none;padding:6px 12px;border-radius:10px;font-size:.78rem;font-weight:800}
+  .loc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .loc-bar-fill{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--gold));margin-top:4px}
+  .save-status{font-size:.76rem;margin-top:8px;color:var(--green);font-weight:700;min-height:1.1em}
+  body.dark-mode .save-status{color:var(--gold)}
+  .empty{text-align:center;padding:40px 20px;background:var(--card);border-radius:20px;border:1px dashed var(--line)}
+  .empty .ico{font-size:2.4rem;margin-bottom:10px}
+  .badge-award{background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;font-size:.64rem;padding:2px 8px;border-radius:999px;font-weight:900;text-transform:uppercase}
+  .ban-badge{background:var(--red);color:#fff;font-size:.64rem;padding:2px 8px;border-radius:999px;font-weight:900}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:14px;font-size:.88rem;font-weight:700;z-index:400;opacity:0;transition:.3s;box-shadow:var(--shadow-lg);max-width:88vw;text-align:center;pointer-events:none}
+  #toast.show{transform:translate(-50%,0);opacity:1}#toast.error{background:var(--red);color:#fff}
+  .announce{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#FFF6DC,#FFF9EA);border-left:5px solid var(--gold);padding:14px 16px;border-radius:14px;margin-top:16px;box-shadow:0 4px 16px rgba(212,175,55,.14);animation:announcePulse 2.6s ease-in-out infinite}
+  body.dark-mode .announce{background:linear-gradient(135deg,#2A2210,#1E2B22);color:#F7E8B5}
+  .announce .ico{display:inline-block;animation:megaphoneWave 1.8s ease-in-out infinite}
+  @keyframes announcePulse{0%,100%{box-shadow:0 4px 16px rgba(212,175,55,.18)}50%{box-shadow:0 10px 28px rgba(212,175,55,.36)}}
+  @keyframes megaphoneWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.12)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+  @keyframes btnShimmer{0%{left:-100%}45%,100%{left:140%}}
+  .btn-primary{position:relative;overflow:hidden}.btn-primary::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);animation:btnShimmer 3.2s infinite;pointer-events:none}
+  footer{text-align:center;padding:28px 16px 12px;font-size:.8rem;color:var(--muted)}
+  @media(max-width:430px){.row2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="brand" onclick="handleBrandClick()">
       <div class="mark">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <polyline points="9 12 11.5 14.5 15.5 10.5"></polyline>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12c0-4 4-7 8-7s8 3 8 7-4 7-8 7-8-3-8-7z"/><path d="M4 12L1 9v6l3-3"/><path d="M10 5c0-2 2-3 4-3"/><circle cx="14" cy="10" r="1.5" fill="#D4AF37" stroke="none"/>
         </svg>
       </div>
       <div class="name">Purch<span>Go</span></div>
     </div>
     <nav>
       <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="nav-btn" onclick="shareApp()">📤 Share App</button>
+      <button class="nav-btn" onclick="shareApp()">📤 Share</button>
       <button class="nav-btn" onclick="go('home')">Home</button>
       <button class="nav-btn" onclick="go('online')">Online <span class="online-pill" id="onlineCount">0</span></button>
       <button class="nav-btn hidden" id="navInbox" onclick="go('inbox')">Inbox</button>
@@ -38,22 +169,24 @@
 <div class="container">
   <section id="page-home" class="page">
     <div class="hero">
-      <div class="hero-tag">Your trusted business centre</div>
-      <h1>Buy, sell &amp; hire,<br>the <em>smart</em> way.</h1>
-      <p>Discover real deals, trusted local sellers, and active job openings live across the market.</p>
+      <h1>Buy &amp; sell,<br>the <em>smart</em> way.</h1>
+      <p>Post your items, reach real buyers and close deals faster — all in one place. Posting is free.</p>
       <div class="cta">
         <button class="btn btn-ghost" onclick="sellCta()">+ Post an item</button>
         <button class="btn btn-light" onclick="shareApp()">📤 Share PurchGo</button>
         <button class="btn btn-light" onclick="go('online')">See who's online</button>
       </div>
     </div>
-    <div id="announcement" class="notice ok hidden" style="margin-top:18px;">
-      <strong>Announcement:</strong> <span id="announcementText"></span>
+
+    <div id="announcement" class="announce hidden">
+      <span class="ico">📢</span>
+      <div><strong>Announcement</strong><br><span id="announcementText"></span></div>
     </div>
+
     <div class="searchbar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="searchInput" type="text" placeholder="Search items, jobs, towns, sellers…" oninput="onSearch(this.value)">
     </div>
+
     <div class="filter-bar" id="categoryFilters">
       <button class="filter-btn active" onclick="setCategory('All')">All</button>
       <button class="filter-btn" onclick="setCategory('Electronics')">📱 Electronics</button>
@@ -62,10 +195,8 @@
       <button class="filter-btn" onclick="setCategory('Events')">🎉 Events</button>
       <button class="filter-btn" onclick="setCategory('Services')">🛠️ Services</button>
     </div>
-    <div class="section-head">
-      <h2>Fresh listings &amp; jobs</h2>
-      <span class="small muted" id="listingCount"></span>
-    </div>
+
+    <div class="section-head"><h2>Fresh listings &amp; jobs</h2><span class="small muted" id="listingCount"></span></div>
     <div id="listings" class="grid"></div>
   </section>
 
@@ -79,15 +210,8 @@
     <div class="form-box">
       <div class="field"><label>Email address</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
       <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Your password"></div>
-      <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--ink);">
-          <input type="checkbox" id="autoSaveLogin" checked style="width:auto;">
-          <span>Auto-save my login details on this device</span>
-        </label>
-        <button type="button" class="btn btn-outline btn-sm" onclick="clearSavedLogin()">Forget</button>
-      </div>
-      <button class="btn btn-primary btn-block" id="loginBtn" onclick="login()">Log in</button>
-      <p class="center small muted" style="margin-top:16px;">New here? <a href="#" onclick="go('register');return false;" style="font-weight:800;">Create an account</a></p>
+      <button class="btn btn-primary btn-block" onclick="login(this)">Log in</button>
+      <p class="center small muted" style="margin-top:16px">New here? <a href="#" onclick="go('register');return false" style="font-weight:800">Create an account</a></p>
     </div>
   </section>
 
@@ -96,297 +220,300 @@
     <div class="form-box">
       <div class="field"><label>Full name</label><input type="text" id="regName" placeholder="e.g. Jane Wanjiku"></div>
       <div class="field"><label>Email address</label><input type="email" id="regEmail" placeholder="you@example.com"></div>
-      <div class="field"><label>Phone number (for direct call log)</label><input type="tel" id="regPhone" placeholder="07XX XXX XXX"></div>
-      <div class="field"><label>Location (City/Town)</label><input type="text" id="regLocation" placeholder="e.g. Kikuyu"></div>
+      <div class="field"><label>Phone number</label><input type="tel" id="regPhone" placeholder="07XX XXX XXX"></div>
+      <div class="field"><label>Location (City/Town)</label><input type="text" id="regLocation" placeholder="e.g. Nairobi"></div>
       <div class="field"><label>Password</label><input type="password" id="regPassword" placeholder="At least 6 characters"></div>
-      <button class="btn btn-primary btn-block" id="regBtn" onclick="register()">Create account</button>
+      <button class="btn btn-primary btn-block" onclick="register(this)">Create account</button>
     </div>
   </section>
-
   <section id="page-profile" class="page hidden">
-    <h1 class="page-title">My Profile</h1>
-    <div class="form-box">
-      <div class="center" style="margin-bottom:18px;">
-        <div class="avatar" id="profileAvatar" style="width:80px;height:80px;font-size:1.5rem;margin:0 auto 10px;"></div>
-        <label class="upload" for="profilePicInput" style="padding:10px;border-radius:10px;display:inline-block;cursor:pointer;">
-          <span class="small" style="font-weight:bold;color:var(--green);">📷 Change Photo</span>
+  <h1 class="page-title">My Profile</h1>
+  <div class="form-box">
+    <div class="center" style="margin-bottom:18px">
+      <div class="avatar" id="profileAvatar" style="width:80px;height:80px;font-size:1.5rem;margin:0 auto 10px"></div>
+      <label class="upload" for="profilePicInput" style="padding:10px;border-radius:10px;display:inline-block">
+        <span class="small" style="font-weight:bold;color:var(--green)">📷 Change Photo</span>
+      </label>
+      <input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePic(this)">
+    </div>
+    <div class="field"><label>Full Name</label><input type="text" id="profName"></div>
+    <div class="field"><label>Phone Number</label><input type="tel" id="profPhone"></div>
+    <div class="field"><label>Location (City/Town)</label><input type="text" id="profLocation"></div>
+    <button class="btn btn-primary btn-block" onclick="saveProfile()">Save Changes</button>
+  </div>
+</section>
+
+<section id="page-post" class="page hidden">
+  <h1 class="page-title" id="postPageTitle">Post an item</h1>
+  <div class="form-box">
+    <div id="feeNotice" class="notice ok"></div>
+    <div class="field"><label>Item title</label><input type="text" id="pTitle" placeholder="e.g. Samsung Galaxy A14"></div>
+    <div class="row2">
+      <div class="field"><label>Price (KES)</label><input type="number" id="pPrice" min="1" placeholder="18500"></div>
+      <div class="field"><label>Location</label><input type="text" id="pLocation" placeholder="Nairobi"></div>
+    </div>
+    <div class="field"><label>Category</label>
+      <select id="pCategory">
+        <option value="Electronics">📱 Electronics</option>
+        <option value="Vehicles">🚗 Vehicles</option>
+        <option value="Fashion">👕 Fashion</option>
+        <option value="Events">🎉 Events</option>
+        <option value="Services">🛠️ Services</option>
+      </select>
+    </div>
+    <div class="field"><label>Contact phone</label><input type="tel" id="pContact" placeholder="07XX XXX XXX"></div>
+    <div class="field"><label>Description</label><textarea id="pDesc" placeholder="Condition, specs…"></textarea></div>
+    <div class="field">
+      <label>Photos (Max 5MB each, auto-compressed under 900KB)</label>
+      <div style="display:flex;gap:10px">
+        <label class="upload" for="pImage1" style="flex:1;padding:14px 8px">
+          <div id="uploadInner1"><div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 1</div></div>
         </label>
-        <input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePic(this)">
+        <input type="file" id="pImage1" accept="image/*" class="hidden" onchange="handleImage(this,1)">
+        <label class="upload" for="pImage2" style="flex:1;padding:14px 8px">
+          <div id="uploadInner2"><div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 2</div></div>
+        </label>
+        <input type="file" id="pImage2" accept="image/*" class="hidden" onchange="handleImage(this,2)">
       </div>
-      <div class="field"><label>Full Name</label><input type="text" id="profName"></div>
-      <div class="field"><label>Phone Number (Call Log)</label><input type="tel" id="profPhone"></div>
-      <div class="field"><label>Location (City/Town)</label><input type="text" id="profLocation"></div>
-      <button class="btn btn-primary btn-block" onclick="saveProfile()">Save Changes</button>
     </div>
-  </section>
+    <button class="btn btn-primary btn-block" id="submitBtn" onclick="submitItem()">Submit for approval</button>
+    <button class="btn btn-outline btn-block hidden" id="cancelEditBtn" style="margin-top:10px" onclick="cancelEdit()">Cancel Edit</button>
+  </div>
+</section>
 
-  <section id="page-post" class="page hidden">
-    <h1 class="page-title" id="postPageTitle">Post an item</h1>
-    <div class="form-box">
-      <div id="feeNotice" class="notice ok"></div>
-      <div class="field"><label>Item title</label><input type="text" id="pTitle" placeholder="e.g. Samsung Galaxy A14"></div>
-      <div class="row2">
-        <div class="field"><label>Price (KES)</label><input type="number" id="pPrice" min="1" placeholder="18500"></div>
-        <div class="field"><label>Location</label><input type="text" id="pLocation" placeholder="Nairobi"></div>
+<section id="page-inbox" class="page hidden">
+  <h1 class="page-title">Messages</h1>
+  <div class="form-box">
+    <div id="inboxListView">
+      <div style="display:flex;gap:10px;margin-bottom:15px">
+        <button class="btn btn-outline btn-block btn-sm" onclick="openChat('admin@purchgo.com','Admin Support')">👑 Message Admin</button>
       </div>
-      <div class="field"><label>Category</label>
-        <select id="pCategory">
-          <option value="Electronics">📱 Electronics</option>
-          <option value="Vehicles">🚗 Vehicles</option>
-          <option value="Fashion">👕 Fashion</option>
-          <option value="Events">🎉 Events</option>
-          <option value="Services">🛠️ Services</option>
-        </select>
+      <div id="inboxList"></div>
+    </div>
+    <div id="inboxChatView" class="hidden">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <button class="btn btn-outline btn-sm" onclick="closeChat()">← Back</button>
+        <div style="font-weight:900;font-size:1.1rem" id="chatHeaderName"></div>
       </div>
-      <div class="field"><label>Contact phone</label><input type="tel" id="pContact" placeholder="07XX XXX XXX"></div>
-      <div class="field"><label>Description</label><textarea id="pDesc" placeholder="Condition, specs…"></textarea></div>
-      <div class="field">
-        <label>Photos (Max 5MB, system auto-compresses to save space)</label>
-        <div style="display:flex;gap:10px;">
-          <label class="upload" for="pImage1" style="flex:1;padding:15px 10px;">
-            <div id="uploadInner1"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 1</div></div>
-          </label>
-          <input type="file" id="pImage1" accept="image/*" class="hidden" onchange="handleImage(this, 1)">
-          <label class="upload" for="pImage2" style="flex:1;padding:15px 10px;">
-            <div id="uploadInner2"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 2</div></div>
-          </label>
-          <input type="file" id="pImage2" accept="image/*" class="hidden" onchange="handleImage(this, 2)">
-        </div>
-        <button class="btn btn-primary btn-block" id="submitBtn" onclick="submitItem()">Submit for approval</button>
-        <button class="btn btn-outline btn-block hidden" id="cancelEditBtn" style="margin-top:10px;" onclick="cancelEdit()">Cancel Edit</button>
+      <div class="chat-container" id="chatBox"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMessage()">
+        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+<section id="page-admin" class="page hidden">
+  <h1 class="page-title">Admin dashboard</h1>
+  <div class="stats" id="adminStats"></div>
+  <div class="loc-bar" id="compactLocBar"></div>
 
-  <section id="page-inbox" class="page hidden">
-    <h1 class="page-title">Messages</h1>
-    <div class="form-box">
-      <div id="inboxListView">
-        <div style="display:flex; gap:10px; margin-bottom:15px;">
-          <button class="btn btn-outline btn-block btn-sm" onclick="openChat('admin@purchgo.com', 'Admin Support')">👑 Message Admin</button>
-        </div>
-        <div id="inboxList"></div>
+  <div class="panel">
+    <h3>📩 Messages &amp; Reports (Admin Inbox)</h3>
+    <div id="adminInboxList"></div>
+    <div id="adminChatView" class="hidden">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <button class="btn btn-outline btn-sm" onclick="closeAdminChat()">← Back</button>
+        <div style="font-weight:900;font-size:1.1rem" id="adminChatHeaderName"></div>
       </div>
-      <div id="inboxChatView" class="hidden">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; border-bottom:1px solid var(--line); padding-bottom:10px;">
-          <button class="btn btn-outline btn-sm" onclick="closeChat()">← Back</button>
-          <div style="font-weight:900; font-size:1.05rem;" class="grow" id="chatHeaderName"></div>
-          <a id="chatCallBtn" class="btn btn-primary btn-sm hidden" href="#">📞 Call</a>
-        </div>
-        <div class="chat-container" id="chatBox"></div>
-        <div class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
-          <button class="btn btn-primary" onclick="sendMessage()">Send</button>
-        </div>
+      <div class="chat-container" id="adminChatBox"></div>
+      <div class="chat-input-row">
+        <input type="text" id="adminChatInput" placeholder="Type a reply..." onkeypress="if(event.key==='Enter')sendAdminMessage()">
+        <button class="btn btn-primary" onclick="sendAdminMessage()">Send</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="page-admin" class="page hidden">
-    <h1 class="page-title">Admin dashboard</h1>
-    <div class="stats" id="adminStats"></div>
-    <div class="panel">
-      <h3>📩 Messages &amp; Reports (Admin Inbox)</h3>
-      <div id="adminInboxList"></div>
-      <div id="adminChatView" class="hidden">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; border-bottom:1px solid var(--line); padding-bottom:10px;">
-          <button class="btn btn-outline btn-sm" onclick="closeAdminChat()">← Back</button>
-          <div style="font-weight:900; font-size:1.1rem;" id="adminChatHeaderName"></div>
-        </div>
-        <div class="chat-container" id="adminChatBox"></div>
-        <div class="chat-input-row">
-          <input type="text" id="adminChatInput" placeholder="Type a reply..." onkeypress="if(event.key==='Enter') sendAdminMessage()">
-          <button class="btn btn-primary" onclick="sendAdminMessage()">Send</button>
-        </div>
+  <div class="panel">
+    <h3>Listing fee</h3>
+    <div class="field"><input type="number" id="feeInput" min="0" placeholder="0"><p class="hint">Set to 0 for free posting.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="saveFee()">Save fee</button>
+    <p id="feeSaveStatus" class="save-status"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Announcement</h3>
+    <div class="field"><textarea id="announceInput" placeholder="Write a message everyone will see on the home page…"></textarea></div>
+    <div style="display:flex;gap:9px">
+      <button class="btn btn-primary btn-sm" onclick="publishAnnouncement()">Publish</button>
+      <button class="btn btn-danger btn-sm" onclick="clearAnnouncement()">Clear</button>
       </div>
+      <p id="annSaveStatus" class="save-status"></p>
     </div>
-    <div class="panel"><h3>Users by Location</h3><div id="locationStats"></div></div>
-    <div class="panel">
-      <h3>Listing fee</h3>
-      <div class="field"><input type="number" id="feeInput" min="0" placeholder="0"><p class="hint">Set to 0 for free.</p></div>
-      <button class="btn btn-primary btn-sm" onclick="saveFee()">Save fee</button>
-    </div>
-    <div class="panel">
-      <h3>Announcement</h3>
-      <div class="field"><textarea id="announceInput" placeholder="Write a message…"></textarea></div>
-      <div style="display:flex;gap:9px;">
-        <button class="btn btn-primary btn-sm" onclick="publishAnnouncement()">Publish</button>
-        <button class="btn btn-danger btn-sm" onclick="clearAnnouncement()">Clear</button>
-      </div>
-    </div>
+
     <div class="panel"><h3>Pending approvals</h3><div id="pendingListings"></div></div>
     <div class="panel"><h3>Live listings</h3><div id="liveListings"></div></div>
-    <div class="panel"><h3>Registered users (Click to Manage)</h3><div id="usersList"></div></div>
+    <div class="panel"><h3>Registered users (tap to manage)</h3><div id="usersList"></div></div>
   </section>
 
-  <footer class="center small muted" style="padding:30px 16px 12px;line-height:1.6;">
-    <strong style="color:var(--green);font-weight:900;">PurchGo</strong> — your trusted business centre.<br>Buy smart. Sell fast.
+  <footer>
+    <strong style="color:var(--green)">PurchGo</strong> — your trusted business centre.<br>Buy smart. Sell fast.
   </footer>
 </div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalBody"></div></div>
 <div id="toast"></div>
+
 <script>
 const API_URL = 'https://purchgo.edwin-kereu.workers.dev';
-window.API_URL = API_URL;
+const ADMIN_EMAIL = 'admin@purchgo.com';
+const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
 
-const K = {
-  users: 'pg_users',
-  listings: 'pg_listings',
-  settings: 'pg_settings',
-  presence: 'pg_presence',
-  current: 'pg_current_user',
-  token: 'pg_token',
-  favorites: 'pg_favs',
-  messages: 'pg_messages',
-  savedLogin: 'pg_saved_login'
-};
-const ADMIN = { email: 'admin@purchgo.com', password: 'Edwin@1990', token: 'pg-admin-token-Edwin-1990' };
-
-function read(key, fallback) {
-  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
-}
-function write(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; }
-}
-
-async function api(path, options = {}) {
-  const token = localStorage.getItem(K.token) || '';
-  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
-  if (token) headers['X-Admin-Token'] = token;
-  const res = await fetch(API_URL + path, Object.assign({}, options, { headers }));
-  const text = await res.text();
-  let data = null;
-  try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
-  if (!res.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
-  return data;
-}
-
-const getUsers = () => read(K.users, []); const saveUsers = u => write(K.users, u);
-const getListings = () => read(K.listings, []); const saveListings = l => write(K.listings, l);
-const getPresence = () => read(K.presence, {}); const savePresence = p => write(K.presence, p);
-const getSettings = () => Object.assign({ listingFee: 0, announcement: '' }, read(K.settings, {})); const saveSettings = s => write(K.settings, s);
-const getMessages = () => read(K.messages, []); const saveMessages = m => write(K.messages, m);
-const getFavs = () => read(K.favorites, []); const saveFavs = f => write(K.favorites, f);
+let current = null;
+let token = '';
+let allItems = [];
+let favIds = [];
+let onlineSet = new Set();
+let searchTerm = '';
+let activeCategory = 'All';
+let itemImages = { 1: null, 2: null };
+let editModeId = null;
+let newProfilePicData = null;
+let activeChatEmail = null;
+let activeChatName = '';
+let adminChatEmail = null;
+let adminChatName = '';
+let adminDirty = false;
+let adminUsersCache = [];
+let adminSettings = { listingFee: 0, announcement: '' };
+let adminSettingsSavedAt = 0;
+let lastHB = 0;
+let toastTimer = null;
 
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString('en-KE');
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] ? w[0].toUpperCase() : '').join('') || '?';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr = s => String(s == null ? '' : s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0,2).map(w => w[0] ? w[0].toUpperCase() : '').join('') || '?';
 
-let toastTimer;
+function imgUrl(p) {
+  if (!p) return '';
+  if (String(p).startsWith('http') || String(p).startsWith('data:')) return p;
+  return API_URL + p;
+}
+function getImg1(it) { return it.image1 || (Array.isArray(it.image) ? it.image[0] : it.image) || ''; }
+function getImg2(it) { return it.image2 || (Array.isArray(it.image) ? it.image[1] : '') || ''; }
+
 function toast(msg, type) {
-  const t = $('toast');
+  const t = $('toast'); if (!t) return;
   t.textContent = msg;
   t.className = 'show' + (type === 'error' ? ' error' : '');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.className = ''; }, 2800);
 }
-function openModal(html) { $('modalBody').innerHTML = html; $('modal').classList.add('show'); document.body.style.overflow = 'hidden'; }
-function closeModal() { $('modal').classList.remove('show'); document.body.style.overflow = ''; }
+function openModal(html) {
+  $('modalBody').innerHTML = html;
+  $('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  $('modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
 
-function currentUser() { return read(K.current, null); }
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  if (token) headers['X-Admin-Token'] = token;
+  const res = await fetch(API_URL + path, Object.assign({ cache: 'no-store' }, opts, { headers }));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
 
-async function heartbeat() {
-  const u = currentUser();
-  if (u) {
-    try {
-      await api('/api/presence', {
-        method: 'POST',
-        body: JSON.stringify({ email: u.email, name: u.name, role: u.role || 'user' })
-      });
-    } catch (_) {}
-  }
+function loadSession() {
+  try { current = JSON.parse(localStorage.getItem('pg_user') || 'null'); } catch(e) { current = null; }
+  try { token = localStorage.getItem('pg_token') || ''; } catch(e) { token = ''; }
+}
+function saveSession(user, tok) {
+  current = user;
+  token = tok || '';
   try {
-    const list = await api('/api/presence');
-    if (Array.isArray(list)) {
-      const map = {};
-      list.forEach(x => { map[x.email] = x; });
-      savePresence(map);
-    }
-  } catch (_) {}
-  updateOnlineBadge();
+    localStorage.setItem('pg_user', JSON.stringify(user));
+    localStorage.setItem('pg_token', token);
+  } catch(e) {}
 }
+function clearSession() {
+  current = null; token = '';
+  try { localStorage.removeItem('pg_user'); localStorage.removeItem('pg_token'); } catch(e) {}
+}
+function currentUser() { return current; }
 
-function onlineUsers() {
-  const p = getPresence();
-  const now = Date.now();
-  return Object.values(p).filter(x => now - (x.lastSeen || 0) < 60000);
+function applyTheme() {
+  if (localStorage.getItem('pg_theme') === 'dark') document.body.classList.add('dark-mode');
+  const b = $('themeBtn'); if (b) b.textContent = localStorage.getItem('pg_theme') === 'dark' ? '☀️' : '🌙';
 }
-function isUserOnline(email) {
-  const rec = getPresence()[email];
-  return !!rec && (Date.now() - (rec.lastSeen || 0) < 60000);
-}
-function updateOnlineBadge() {
-  const el = $('onlineCount');
-  if (el) el.textContent = onlineUsers().length;
-}
-function dropPresence(email) {
-  const p = getPresence(); delete p[email]; savePresence(p);
-  api('/api/presence?email=' + encodeURIComponent(email), { method: 'DELETE' }).catch(() => {});
-}
-
 function toggleTheme() {
   document.body.classList.toggle('dark-mode');
-  const isDark = document.body.classList.contains('dark-mode');
-  $('themeBtn').textContent = isDark ? '☀️' : '🌙';
-  localStorage.setItem('pg_theme', isDark ? 'dark' : 'light');
+  const dark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('pg_theme', dark ? 'dark' : 'light');
+  const b = $('themeBtn'); if (b) b.textContent = dark ? '☀️' : '🌙';
 }
-if (localStorage.getItem('pg_theme') === 'dark') document.body.classList.add('dark-mode');
-setTimeout(() => { if ($('themeBtn')) $('themeBtn').textContent = localStorage.getItem('pg_theme') === 'dark' ? '☀️' : '🌙'; }, 100);
-
 function handleBrandClick() {
-  const user = currentUser();
-  if (user && user.role === 'admin') go('admin');
+  const u = currentUser();
+  if (u && u.role === 'admin') go('admin');
   else go('home');
 }
-
+function updateNav() {
+  const u = currentUser();
+  const isAdmin = !!(u && u.role === 'admin');
+  $('navLogin').classList.toggle('hidden', !!u);
+  $('navRegister').classList.toggle('hidden', !!u);
+  $('navLogout').classList.toggle('hidden', !u);
+  $('navPost').classList.toggle('hidden', !u);
+  $('navProfile').classList.toggle('hidden', !u || isAdmin);
+  $('navInbox').classList.toggle('hidden', !u || isAdmin);
+  $('navLogout').textContent = u ? ('Logout · ' + (isAdmin ? 'Admin' : u.name.split(' ')[0])) : 'Logout';
+}
 function go(page) {
-  const user = currentUser();
-  if (page === 'admin' && !(user && user.role === 'admin')) page = 'home';
-  if (page === 'post' && !user) page = 'login';
+  const u = currentUser();
+  if (page === 'admin' && !(u && u.role === 'admin')) { toast('Admin access only', 'error'); page = 'home'; }
+  if ((page === 'post' || page === 'profile' || page === 'inbox') && !u) { toast('Please log in first', 'error'); page = 'login'; }
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-  const el = $('page-' + page);
-  if (el) el.classList.remove('hidden');
+  const el = $('page-' + page); if (el) el.classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (page === 'home') renderHome();
   if (page === 'online') renderOnline();
   if (page === 'admin') renderAdmin();
   if (page === 'post') renderPostPage();
+  if (page === 'profile') renderProfile();
   if (page === 'inbox') {
-    activeChatEmail = null;
-    if ($('inboxChatView')) $('inboxChatView').classList.add('hidden');
-    if ($('inboxListView')) $('inboxListView').classList.remove('hidden');
-    renderInbox();
+    if (activeChatEmail) {
+      $('inboxListView').classList.add('hidden');
+      $('inboxChatView').classList.remove('hidden');
+      $('chatHeaderName').textContent = activeChatName || activeChatEmail;
+      renderChat();
+    } else {
+      $('inboxChatView').classList.add('hidden');
+      $('inboxListView').classList.remove('hidden');
+      renderInbox();
+    }
   }
-  if (page === 'profile' && user) {
-    $('profName').value = user.name || '';
-    $('profPhone').value = user.phone || '';
-    $('profLocation').value = user.location || '';
-    updateProfileAvatar(user);
-  }
+}
+function onSearch(v) { searchTerm = v.toLowerCase().trim(); renderHomeGrid(); }
+function setCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(cat) || (cat === 'All' && b.textContent === 'All'));
+  });
+  renderHomeGrid();
+}
+function getLocalSettingsFresh(maxAge = 25000) {
+  try {
+    const raw = JSON.parse(localStorage.getItem('pg_settings_cache') || 'null');
+    if (raw && raw.data && (Date.now() - raw.at) < maxAge) return raw.data;
+  } catch(e) {}
+  return null;
+}
+function saveLocalSettings(fee, ann) {
+  const data = { listingFee: Number(fee) || 0, announcement: String(ann || '') };
+  try { localStorage.setItem('pg_settings_cache', JSON.stringify({ at: Date.now(), data })); } catch(e) {}
+  adminSettings = data;
+  adminSettingsSavedAt = Date.now();
+  return data;
 }
 
-function updateNav() {
-  const user = currentUser();
-  const isAdmin = !!(user && user.role === 'admin');
-  $('navLogin').classList.toggle('hidden', !!user);
-  $('navRegister').classList.toggle('hidden', !!user);
-  $('navLogout').classList.toggle('hidden', !user);
-  $('navPost').classList.toggle('hidden', !user);
-  $('navProfile').classList.toggle('hidden', !user || isAdmin);
-  $('navInbox').classList.toggle('hidden', !user);
-  $('navLogout').textContent = user ? ('Logout · ' + (isAdmin ? 'Admin' : user.name.split(' ')[0])) : 'Logout';
-}
-
-function clearSavedLogin() {
-  localStorage.removeItem(K.savedLogin);
-  $('loginEmail').value = '';
-  $('loginPassword').value = '';
-  toast('Saved login cleared');
-}
-
-async function register() {
+async function register(btn) {
   const name = $('regName').value.trim();
   const email = $('regEmail').value.trim().toLowerCase();
   const phone = $('regPhone').value.trim();
@@ -394,203 +521,204 @@ async function register() {
   const password = $('regPassword').value;
   if (!name || !email || !phone || !password) return toast('Please fill in all fields', 'error');
   if (password.length < 6) return toast('Password must be at least 6 characters', 'error');
-
-  const btn = $('regBtn');
-  if (btn) btn.disabled = true;
+  let old = '';
+  if (btn) { btn.disabled = true; old = btn.textContent; btn.textContent = 'Creating...'; }
   try {
-    await api('/api/register', {
-      method: 'POST',
-      body: JSON.stringify({ name, email, phone, location, password })
-    });
+    await api('/api/register', { method: 'POST', body: JSON.stringify({ name, email, phone, location, password }) });
     toast('Account created 🎉');
     $('loginEmail').value = email;
+    $('loginPassword').value = '';
     go('login');
-  } catch (err) {
-    toast(err.message || 'Registration failed', 'error');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+  } catch(e) { toast(e.message, 'error'); }
+  if (btn) { btn.disabled = false; btn.textContent = old || 'Create account'; }
 }
 
-async function login() {
+async function login(btn) {
   const email = $('loginEmail').value.trim().toLowerCase();
   const password = $('loginPassword').value;
   if (!email || !password) return toast('Enter email and password', 'error');
-
-  if ($('autoSaveLogin') && $('autoSaveLogin').checked) {
-    write(K.savedLogin, { email, password });
-  } else {
-    localStorage.removeItem(K.savedLogin);
-  }
-
-  const btn = $('loginBtn');
-  if (btn) btn.disabled = true;
+  let old = '';
+  if (btn) { btn.disabled = true; old = btn.textContent; btn.textContent = 'Logging in...'; }
   try {
-    const res = await api('/api/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password })
-    });
-    const user = res.user || (email === ADMIN.email ? { name: 'Administrator', email, role: 'admin' } : null);
-    if (!user) throw new Error('Invalid login response');
-    write(K.current, user);
-    if (res.token) localStorage.setItem(K.token, res.token);
-    else if (user.role === 'admin') localStorage.setItem(K.token, ADMIN.token);
-
-    await heartbeat();
+    const data = await api('/api/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    saveSession(data.user, data.token || '');
     updateNav();
-    toast(user.role === 'admin' ? 'Welcome Admin 👑' : ('Welcome, ' + user.name.split(' ')[0] + ' 👋'));
-    go(user.role === 'admin' ? 'admin' : 'home');
-  } catch (err) {
-    toast(err.message || 'Wrong email or password', 'error');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+    heartbeat(true);
+    toast('Welcome, ' + data.user.name.split(' ')[0] + ' 👋');
+    go(data.user.role === 'admin' ? 'admin' : 'home');
+  } catch(e) { toast(e.message, 'error'); }
+  if (btn) { btn.disabled = false; btn.textContent = old || 'Log in'; }
 }
 
 function logout() {
-  const u = currentUser();
-  if (u) dropPresence(u.email);
-  localStorage.removeItem(K.current);
-  localStorage.removeItem(K.token);
+  clearSession();
+  activeChatEmail = null;
+  adminChatEmail = null;
   updateNav();
   toast('Logged out');
   go('home');
 }
-</script>
-<script>
-function compressImage(file, callback) {
-  if (!file.type.startsWith('image/')) return toast('Please select an image', 'error');
-  if (file.size > 5 * 1024 * 1024) return toast('Raw image too large. Max 5MB allowed.', 'error');
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const MAX_WIDTH = 900;
-      let w = img.width, h = img.height;
-      if (w > MAX_WIDTH) { h = Math.round(h * MAX_WIDTH / w); w = MAX_WIDTH; }
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      callback(canvas.toDataURL('image/jpeg', 0.72));
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
 
-let searchTerm = '';
-let activeCategory = 'All';
-function onSearch(v) { searchTerm = v.toLowerCase().trim(); drawHomeGrid(); }
-function setCategory(cat) {
-  activeCategory = cat;
-  document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.includes(cat) || (cat === 'All' && b.textContent === 'All'));
-  });
-  drawHomeGrid();
-}
-
-async function renderHome() {
-  drawHomeGrid();
+async function heartbeat(force = false) {
+  const u = currentUser(); if (!u) return;
+  const now = Date.now();
+  if (!force && now - lastHB < 90000) return;
+  lastHB = now;
   try {
-    const [settings, listings] = await Promise.all([
-      api('/api/settings').catch(() => getSettings()),
-      api('/api/listings').catch(() => getListings())
-    ]);
-    if (settings) saveSettings(settings);
-    if (Array.isArray(listings)) saveListings(listings);
-    drawHomeGrid();
-  } catch (_) {}
+    await api('/api/presence', { method: 'POST', body: JSON.stringify({ email: u.email, name: u.name, role: u.role }) });
+  } catch(e) {}
+  updateOnlineCount();
 }
 
-function drawHomeGrid() {
-  const settings = getSettings();
-  const box = $('announcement');
-  if (settings.announcement) {
-    $('announcementText').textContent = settings.announcement;
-    box.classList.remove('hidden');
-  } else {
-    box.classList.add('hidden');
-  }
+async function updateOnlineCount() {
+  try {
+    const list = await api('/api/presence');
+    onlineSet = new Set((list || []).map(x => x.email));
+    const el = $('onlineCount'); if (el) el.textContent = onlineSet.size;
+  } catch(e) {}
+}
 
-  let items = getListings().filter(l => l.status === 'approved');
-  if (activeCategory !== 'All') items = items.filter(l => l.category === activeCategory);
-  if (searchTerm) {
-    items = items.filter(l => (l.title + ' ' + l.location + ' ' + l.description + ' ' + l.sellerName).toLowerCase().includes(searchTerm));
-  }
-  items.sort((a, b) => (b.created || 0) - (a.created || 0));
+function isOnline(email) { return onlineSet.has(email); }
 
+async function renderOnline() {
+  const box = $('onlineList'); if (!box) return;
+  box.innerHTML = '<p class="small muted center">Loading...</p>';
+  try {
+    const list = await api('/api/presence');
+    onlineSet = new Set((list || []).map(x => x.email));
+    const c = $('onlineCount'); if (c) c.textContent = onlineSet.size;
+    if (!list.length) { box.innerHTML = '<p class="small muted center">Nobody online right now</p>'; return; }
+    box.innerHTML = list.map(u => `<div class="row-item"><div class="avatar ${u.role === 'admin' ? 'admin' : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(u.email)}</div></div><span class="dot"></span></div>`).join('');
+  } catch(e) { box.innerHTML = '<p class="small muted center">Could not load online users</p>'; }
+}
+async function renderHome() {
   const grid = $('listings');
-  $('listingCount').textContent = items.length ? items.length + ' items' : '';
+  if (grid) grid.innerHTML = '<p class="small muted center" style="padding:20px">Loading listings...</p>';
+  try {
+    let settings = getLocalSettingsFresh(25000);
+    const tasks = [api('/api/listings?t=' + Date.now()), api('/api/presence')];
+    if (!settings) tasks.push(api('/api/settings'));
+    const [items, pres, fetchedSettings] = await Promise.all(tasks);
+    if (fetchedSettings) settings = fetchedSettings;
+    allItems = Array.isArray(items) ? items : [];
+    onlineSet = new Set((pres || []).map(x => x.email));
+    const oc = $('onlineCount'); if (oc) oc.textContent = onlineSet.size;
+
+    const box = $('announcement'), txt = $('announcementText');
+    if (box && txt) {
+      const ann = ((settings && settings.announcement) || '').trim();
+      if (ann) { txt.textContent = ann; box.classList.remove('hidden'); }
+      else box.classList.add('hidden');
+    }
+
+    const u = currentUser();
+    if (u && u.role !== 'admin') {
+      try { favIds = await api('/api/favs?email=' + encodeURIComponent(u.email)); } catch(e) { favIds = []; }
+    } else favIds = [];
+
+    renderHomeGrid();
+  } catch(e) {
+    if (grid) grid.innerHTML = '<p class="small muted center" style="padding:20px">Could not load listings: ' + esc(e.message) + '</p>';
+  }
+}
+
+function cardHTML(item) {
+  const img = imgUrl(getImg1(item));
+  const fav = currentUser() && favIds.includes(item.id);
+  const isNew = (Date.now() - (item.created || 0)) < 86400000;
+  return `<article class="card" onclick="openItem(${item.id})">
+    <div class="thumb">
+      <img src="${img}" alt="${esc(item.title)}" loading="lazy">
+      ${isNew ? '<span class="new-badge">New</span>' : ''}
+      ${currentUser() ? `<button class="fav-btn" onclick="event.stopPropagation();toggleFav(${item.id})">${fav ? '❤️' : '🤍'}</button>` : ''}
+      <span class="price-tag">KES ${fmt(item.price)}</span>
+    </div>
+    <div class="body">
+      <h3>${esc(item.title)}</h3>
+      <div class="meta">📍 ${esc(item.location)} · ${esc(item.category || '')} · 👁️ ${item.views || 0}</div>
+      <div class="seller"><span class="dot ${isOnline(item.sellerEmail) ? '' : 'off'}"></span> ${esc(item.sellerName)}</div>
+    </div>
+  </article>`;
+}
+
+function renderHomeGrid() {
+  let items = allItems.slice();
+  if (activeCategory !== 'All') items = items.filter(l => (l.category || '') === activeCategory);
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    items = items.filter(l => ((l.title || '') + ' ' + (l.location || '') + ' ' + (l.description || '') + ' ' + (l.sellerName || '') + ' ' + (l.category || '')).toLowerCase().includes(q));
+  }
+  const count = $('listingCount'); if (count) count.textContent = items.length ? items.length + ' item' + (items.length > 1 ? 's' : '') : '';
+  const grid = $('listings'); if (!grid) return;
   if (!items.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="ico">🛍️</div><h3>No items found</h3></div>`;
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ico">🛍️</div><h3>No items found</h3><p class="small muted">Be the first to post something for sale.</p></div>';
     return;
   }
-
-  const favs = getFavs();
-  const user = currentUser();
-  grid.innerHTML = items.map(item => {
-    const imgs = Array.isArray(item.image) ? item.image : [item.image, item.image];
-    const isFav = user && favs.includes(item.id);
-    const isNew = (Date.now() - (item.created || 0)) < 86400000;
-    const views = item.views || 0;
-    return `<article class="card" onclick="openItem(${item.id})"><div class="thumb"><img src="${imgs[0]}" alt="${esc(item.title)}" loading="lazy">${isNew ? '<span class="new-badge">New</span>' : ''}<button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFav(${item.id})">${isFav ? '❤️' : '🤍'}</button><span class="price-tag">KES ${fmt(item.price)}</span></div><div class="body"><h3>${esc(item.title)}</h3><div class="meta">📍 ${esc(item.location)} · 👁️ ${views}</div><div class="seller"><span class="dot ${isUserOnline(item.sellerEmail) ? '' : 'off'}"></span> ${esc(item.sellerName)}</div></div></article>`;
-  }).join('');
+  grid.innerHTML = items.map(cardHTML).join('');
 }
 
-function toggleFav(id) {
-  const user = currentUser();
-  if (!user) return toast('Log in to save items', 'error');
-  let favs = getFavs();
-  if (favs.includes(id)) { favs = favs.filter(f => f !== id); toast('Removed'); }
-  else { favs.push(id); toast('Saved ❤️'); }
-  saveFavs(favs);
-  drawHomeGrid();
+async function toggleFav(id) {
+  const u = currentUser(); if (!u) return toast('Log in to save items', 'error');
+  const isFav = favIds.includes(id);
+  try {
+    favIds = await api('/api/favs', { method: 'POST', body: JSON.stringify({ email: u.email, id, action: isFav ? 'remove' : 'add' }) });
+    toast(isFav ? 'Removed from saved' : 'Saved ❤️');
+    renderHomeGrid();
+  } catch(e) { toast(e.message, 'error'); }
 }
 
 function openItem(id) {
-  const listings = getListings();
-  const item = listings.find(l => l.id === id);
-  if (!item) return;
-  item.views = (item.views || 0) + 1;
-  saveListings(listings);
-  api('/api/listings/' + id + '/view', { method: 'POST' }).catch(() => {});
-
-  const imgs = Array.isArray(item.image) ? item.image : [item.image, item.image];
+  const item = allItems.find(l => l.id === id); if (!item) return;
+  const img1 = imgUrl(getImg1(item));
+  const img2 = imgUrl(getImg2(item));
   const phone = String(item.contact || '').replace(/\D/g, '');
   const wa = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
-  const user = currentUser();
-  const isOwner = user && user.email === item.sellerEmail;
-  const isFav = getFavs().includes(item.id);
-  const ownerActions = isOwner ? `<div style="display:flex; gap:9px; margin-top:9px;"><button class="btn btn-outline" style="flex:1" onclick="startEdit(${item.id})">✏️ Edit</button><button class="btn btn-danger" style="flex:1" onclick="deleteListing(${item.id})">🗑️ Delete</button></div>` : '';
-
+  const u = currentUser();
+  const isOwner = u && u.email === item.sellerEmail;
+  const fav = u && favIds.includes(item.id);
+  const ownerActions = isOwner ? `<div style="display:flex;gap:9px;margin-top:9px"><button class="btn btn-outline" style="flex:1" onclick="startEdit(${item.id})">✏️ Edit</button><button class="btn btn-danger" style="flex:1" onclick="deleteListing(${item.id})">🗑️ Delete</button></div>` : '';
   openModal(`
-    <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;">
-      <img class="modal-img" src="${imgs[0]}" style="scroll-snap-align:start;min-width:100%;"><img class="modal-img" src="${imgs[1] || imgs[0]}" style="scroll-snap-align:start;min-width:100%;">
+    <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">
+      <img class="modal-img" src="${img1}" style="scroll-snap-align:start;min-width:100%">
+      ${img2 ? `<img class="modal-img" src="${img2}" style="scroll-snap-align:start;min-width:100%">` : ''}
     </div>
     <div class="modal-body">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start;"><div class="price-big">KES ${fmt(item.price)}</div>${!isOwner ? `<button class="btn btn-outline btn-sm" onclick="toggleFav(${item.id}); closeModal();">${isFav ? '❤️ Saved' : '🤍 Save'}</button>` : ''}</div>
-      <h2>${esc(item.title)}</h2><p class="small muted">📍 ${esc(item.location)} · 👁️ ${item.views} views</p><p class="desc">${esc(item.description)}</p>
-      <div class="seller-row"><div class="avatar">${esc(initials(item.sellerName))}</div><div class="grow"><div class="seller-name">${esc(item.sellerName)}</div><div class="small muted">${isUserOnline(item.sellerEmail) ? 'Online' : 'Offline'}</div></div>${user && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="closeModal(); go('inbox'); openChat('${item.sellerEmail}', '${esc(item.sellerName)}')">💬 Chat</button>` : ''}</div>
-      <div class="modal-actions"><a class="btn btn-primary" href="tel:${esc(phone)}">📞 Call</a><a class="btn btn-outline" href="https://wa.me/${esc(wa)}" target="_blank">💬 WhatsApp</a></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="price-big">KES ${fmt(item.price)}</div>
+        ${u && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="toggleFav(${item.id});closeModal()">${fav ? '❤️ Saved' : '🤍 Save'}</button>` : ''}
+      </div>
+      <h2>${esc(item.title)}</h2>
+      <p class="small muted">📍 ${esc(item.location)} · ${esc(item.category || '')}</p>
+      <p class="desc">${esc(item.description)}</p>
+      <div class="seller-row">
+        <div class="avatar">${esc(initials(item.sellerName))}</div>
+        <div class="grow"><div style="font-weight:800;font-size:.9rem">${esc(item.sellerName)}</div><div class="small muted">${isOnline(item.sellerEmail) ? 'Online' : 'Offline'}</div></div>
+        ${u && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="closeModal();openChat('${attr(item.sellerEmail)}','${attr(item.sellerName)}')">💬 Chat</button>` : ''}
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="tel:${esc(phone)}">📞 Call</a>
+        <a class="btn btn-outline" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
       ${ownerActions}
-      <div style="display:flex; gap:9px; margin-top:9px;"><button class="btn btn-light" style="flex:1; background:var(--bg); color:var(--ink); border:1px solid var(--line);" onclick="shareItem('${esc(item.title)}', ${item.price}, '${esc(item.location)}')">🔗 Share</button><button class="btn btn-danger" style="flex:1;" onclick="closeModal()">Close</button></div>
+      <div style="display:flex;gap:9px;margin-top:9px">
+        <button class="btn btn-light" style="flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="shareItem('${attr(item.title)}',${item.price},'${attr(item.location)}')">🔗 Share</button>
+        <button class="btn btn-danger" style="flex:1" onclick="closeModal()">Close</button>
+      </div>
     </div>
   `);
 }
 
 function shareItem(title, price, loc) {
-  const text = `Check out this item on PurchGo!\n\n📦 ${title}\n💰 KES ${fmt(price)}\n📍 ${loc}\nhttps://purchgo.pages.dev/`;
-  if (navigator.share) navigator.share({ title: 'PurchGo', text }).catch(() => {});
+  const text = `Check out this item on PurchGo!\n\n📦 ${title}\n💰 KES ${fmt(price)}\n📍 ${loc}`;
+  if (navigator.share) { navigator.share({ title: 'PurchGo', text }).catch(() => {}); }
   else { navigator.clipboard.writeText(text); toast('Copied to clipboard!'); }
 }
-function sellCta() { const u = currentUser(); if (!u) return go('register'); cancelEdit(); go('post'); }
+
 async function shareApp() {
-  const appUrl = 'https://purchgo.pages.dev/';
+  const appUrl = (location.protocol.startsWith('http') ? location.origin : 'https://purchgo.pages.dev') + '/';
   const shareData = { title: 'PurchGo — Buy & Sell Marketplace', text: '🛍️ Check out PurchGo! Buy and sell items easily. Posting is free.', url: appUrl };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (err) { if (err.name === 'AbortError') return; }
+    try { await navigator.share(shareData); return; } catch(err) { if (err.name === 'AbortError') return; }
   }
   const waText = encodeURIComponent(shareData.text + '\n' + appUrl);
   openModal(`
@@ -607,126 +735,146 @@ async function shareApp() {
   `);
 }
 
-function renderOnline() {
-  const users = onlineUsers();
-  const box = $('onlineList');
-  if (!users.length) { box.innerHTML = `<p class="small muted center">Nobody online right now</p>`; return; }
-  box.innerHTML = users.map(u => `<div class="row-item"><div class="avatar ${u.role === 'admin' ? 'admin' : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(u.email)}</div></div><span class="dot"></span></div>`).join('');
+function sellCta() {
+  if (!currentUser()) return go('register');
+  cancelEdit();
+  go('post');
+}
+function compressImage(file, cb) {
+  if (!file || !file.type.startsWith('image/')) return toast('Please select an image', 'error');
+  if (file.size > 5 * 1024 * 1024) return toast('Raw image too large. Max 5MB allowed.', 'error');
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let maxW = 1000, w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      let q = 0.78, url = c.toDataURL('image/jpeg', q);
+      const bytes = s => Math.round((s.length - 22) * 3 / 4);
+      if (bytes(url) > 900 * 1024) { q = 0.62; url = c.toDataURL('image/jpeg', q); }
+      if (bytes(url) > 900 * 1024) { q = 0.5; url = c.toDataURL('image/jpeg', q); }
+      cb(url);
+    };
+    img.onerror = () => toast('Could not read image', 'error');
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
-let itemImages = { 1: null, 2: null };
-let editModeId = null;
+function handleImage(input, slot) {
+  const file = input.files && input.files[0]; if (!file) return;
+  compressImage(file, dataUrl => {
+    itemImages[slot] = dataUrl;
+    $('uploadInner' + slot).innerHTML = `<img class="preview" src="${dataUrl}" style="height:60px;object-fit:cover">`;
+  });
+}
+
+async function uploadImage(dataUrl) {
+  const r = await api('/api/upload', { method: 'POST', body: JSON.stringify({ imageData: dataUrl }) });
+  return r.url;
+}
+
+function updateFeeNotice(fee) {
+  const box = $('feeNotice'); if (!box) return;
+  fee = Number(fee) || 0;
+  if (fee > 0) { box.className = 'notice warn'; box.innerHTML = `<strong>Listing fee: KES ${fmt(fee)}</strong><br><span class="small">A one-time fee applies to publish your listing.</span>`; }
+  else { box.className = 'notice ok'; box.innerHTML = `<strong>Posting is free 🎉</strong><br><span class="small">Your item goes live after admin approval.</span>`; }
+}
+
 function renderPostPage() {
-  const fee = getSettings().listingFee || 0;
-  const box = $('feeNotice');
   if (editModeId) {
     $('postPageTitle').textContent = 'Edit Item';
     $('submitBtn').textContent = 'Update Listing';
     $('cancelEditBtn').classList.remove('hidden');
-    box.classList.add('hidden');
+    const box = $('feeNotice'); if (box) box.classList.add('hidden');
   } else {
     $('postPageTitle').textContent = 'Post an item';
     $('submitBtn').textContent = 'Submit for approval';
     $('cancelEditBtn').classList.add('hidden');
-    box.classList.remove('hidden');
-    if (fee > 0) { box.className = 'notice warn'; box.innerHTML = `<strong>Listing fee: KES ${fmt(fee)}</strong>`; }
-    else { box.className = 'notice ok'; box.innerHTML = `<strong>Posting is free 🎉</strong>`; }
+    const localS = getLocalSettingsFresh(25000);
+    if (localS) updateFeeNotice(localS.listingFee);
+    else api('/api/settings').then(s => updateFeeNotice(s.listingFee)).catch(() => updateFeeNotice(0));
   }
 }
 
-function handleImage(input, slot) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  compressImage(file, (dataUrl) => {
-    itemImages[slot] = dataUrl;
-    $('uploadInner' + slot).innerHTML = `<img class="preview" src="${itemImages[slot]}" style="height:50px;object-fit:cover;">`;
-  });
+function readPostForm() {
+  return {
+    title: $('pTitle').value.trim(),
+    price: Number($('pPrice').value) || 0,
+    location: $('pLocation').value.trim(),
+    contact: $('pContact').value.trim(),
+    description: $('pDesc').value.trim(),
+    category: $('pCategory').value
+  };
 }
 
-function submitItem() {
-  const user = currentUser();
-  if (!user) return go('login');
-  const title = $('pTitle').value.trim();
-  const price = $('pPrice').value;
-  const location = $('pLocation').value.trim();
-  const contact = $('pContact').value.trim();
-  const desc = $('pDesc').value.trim();
-  if (!title || !price || !location || !contact || !desc) return toast('Please fill in all fields', 'error');
-  if (!editModeId && (!itemImages[1] || !itemImages[2])) return toast('Please upload BOTH Photo 1 and Photo 2', 'error');
-
-  const fee = getSettings().listingFee || 0;
-  if (!editModeId && fee > 0) {
-    openModal(`<div class="modal-body"><h2>Confirm fee</h2><div class="pay-box"><div class="pay-amount">KES ${fmt(fee)}</div></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="__payNow()">Pay</button></div></div>`);
-    window.__payNow = () => { closeModal(); toast('Paid ✅'); finalizePost(user, fee); };
-  } else {
-    finalizePost(user, editModeId ? 0 : fee);
-  }
-}
-
-async function finalizePost(user, paid) {
-  const btn = $('submitBtn');
-  if (btn) btn.disabled = true;
+async function submitItem() {
+  const u = currentUser(); if (!u) return go('login');
+  const f = readPostForm();
+  if (!f.title || !f.price || !f.location || !f.contact || !f.description) return toast('Please fill in all fields', 'error');
+  if (f.price <= 0) return toast('Enter a valid price', 'error');
+  if (editModeId) return finalizeEdit(f);
+  if (!itemImages[1] || !itemImages[2]) return toast('Please upload BOTH Photo 1 and Photo 2', 'error');
   try {
-    if (editModeId) {
-      const existing = getListings().find(l => l.id === editModeId) || {};
-      const imgs = Array.isArray(existing.image) ? [...existing.image] : [existing.image, existing.image];
-      if (itemImages[1]) imgs[0] = itemImages[1];
-      if (itemImages[2]) imgs[1] = itemImages[2];
+    let settings = getLocalSettingsFresh(25000);
+    if (!settings) settings = await api('/api/settings');
+    const fee = Number(settings.listingFee) || 0;
+    if (fee > 0) {
+      openModal(`<div class="modal-body"><h2>Confirm listing fee</h2><p class="small muted">Pay to publish your listing.</p><div class="pay-box"><div class="pay-amount">KES ${fmt(fee)}</div></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="__payNow(${fee})">Pay now</button></div></div>`);
+      window.__payNow = feeVal => {
+        closeModal(); toast('Processing payment…');
+        setTimeout(() => { toast('Payment successful ✅'); finalizeNew(f, feeVal); }, 800);
+      };
+    } else finalizeNew(f, 0);
+  } catch(e) { toast(e.message, 'error'); }
+}
 
-      await api('/api/listings/' + editModeId, {
-        method: 'PUT',
-        body: JSON.stringify({
-          title: $('pTitle').value.trim(),
-          price: Number($('pPrice').value),
-          location: $('pLocation').value.trim(),
-          contact: $('pContact').value.trim(),
-          description: $('pDesc').value.trim(),
-          category: $('pCategory').value,
-          image: imgs,
-          status: 'pending'
-        })
-      });
-      toast('Updated! Awaiting re-approval ✅');
-    } else {
-      await api('/api/listings', {
-        method: 'POST',
-        body: JSON.stringify({
-          title: $('pTitle').value.trim(),
-          price: Number($('pPrice').value),
-          location: $('pLocation').value.trim(),
-          contact: $('pContact').value.trim(),
-          description: $('pDesc').value.trim(),
-          category: $('pCategory').value,
-          image: [itemImages[1], itemImages[2]],
-          sellerEmail: user.email,
-          sellerName: user.name,
-          paid
-        })
-      });
-      toast('Submitted ✅');
-    }
+async function finalizeNew(f, paid) {
+  const btn = $('submitBtn'); let old = '';
+  if (btn) { btn.disabled = true; old = btn.textContent; btn.textContent = 'Uploading images...'; }
+  try {
+    const [u1, u2] = await Promise.all([uploadImage(itemImages[1]), uploadImage(itemImages[2])]);
+    if (btn) btn.textContent = 'Saving listing...';
+    const u = currentUser();
+    await api('/api/listings', { method: 'POST', body: JSON.stringify({ ...f, image1: u1, image2: u2, sellerEmail: u.email, sellerName: u.name, paid }) });
+    toast('Submitted! Awaiting admin approval ✅');
     cancelEdit();
     go('home');
-  } catch (err) {
-    toast(err.message || 'Failed to save listing', 'error');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+  } catch(e) { toast(e.message, 'error'); }
+  if (btn) { btn.disabled = false; btn.textContent = old || 'Submit for approval'; }
+}
+
+async function finalizeEdit(f) {
+  const btn = $('submitBtn'); let old = '';
+  if (btn) { btn.disabled = true; old = btn.textContent; btn.textContent = 'Updating...'; }
+  try {
+    const u = currentUser();
+    const payload = { ...f, sellerEmail: u.email };
+    if (itemImages[1]) payload.image1 = await uploadImage(itemImages[1]);
+    if (itemImages[2]) payload.image2 = await uploadImage(itemImages[2]);
+    await api('/api/listings/' + editModeId, { method: 'PUT', body: JSON.stringify(payload) });
+    toast('Updated! Awaiting re-approval ✅');
+    cancelEdit();
+    go('home');
+  } catch(e) { toast(e.message, 'error'); }
+  if (btn) { btn.disabled = false; btn.textContent = old || 'Update Listing'; }
 }
 
 function startEdit(id) {
-  const item = getListings().find(l => l.id === id);
-  if (!item) return;
+  const item = allItems.find(l => l.id === id); if (!item) return;
   editModeId = id;
-  $('pTitle').value = item.title;
-  $('pPrice').value = item.price;
-  $('pLocation').value = item.location;
-  $('pContact').value = item.contact;
-  $('pDesc').value = item.description;
+  $('pTitle').value = item.title || '';
+  $('pPrice').value = item.price || '';
+  $('pLocation').value = item.location || '';
+  $('pContact').value = item.contact || '';
+  $('pDesc').value = item.description || '';
   $('pCategory').value = item.category || 'Electronics';
-  itemImages[1] = null; itemImages[2] = null;
-  $('uploadInner1').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Keep Existing</div>`;
-  $('uploadInner2').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Keep Existing</div>`;
+  itemImages = { 1: null, 2: null };
+  const i1 = imgUrl(getImg1(item)), i2 = imgUrl(getImg2(item));
+  $('uploadInner1').innerHTML = i1 ? `<img class="preview" src="${i1}" style="height:60px;object-fit:cover"><div class="small" style="margin-top:4px;color:var(--muted)">Tap to replace</div>` : '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 1</div>';
+  $('uploadInner2').innerHTML = i2 ? `<img class="preview" src="${i2}" style="height:60px;object-fit:cover"><div class="small" style="margin-top:4px;color:var(--muted)">Tap to replace</div>` : '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 2</div>';
   closeModal();
   go('post');
 }
@@ -734,447 +882,396 @@ function startEdit(id) {
 function cancelEdit() {
   editModeId = null;
   itemImages = { 1: null, 2: null };
-  ['pTitle', 'pPrice', 'pLocation', 'pContact', 'pDesc'].forEach(id => $(id).value = '');
-  $('pImage1').value = ''; $('pImage2').value = '';
-  $('uploadInner1').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 1</div>`;
-  $('uploadInner2').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 2</div>`;
+  ['pTitle', 'pPrice', 'pLocation', 'pContact', 'pDesc'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  if ($('pImage1')) $('pImage1').value = '';
+  if ($('pImage2')) $('pImage2').value = '';
+  $('uploadInner1').innerHTML = '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 1</div>';
+  $('uploadInner2').innerHTML = '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 2</div>';
   renderPostPage();
 }
 
 async function deleteListing(id) {
   if (!confirm('Delete this listing permanently?')) return;
+  const u = currentUser(); if (!u) return;
   try {
-    await api('/api/listings/' + id, { method: 'DELETE' });
-    saveListings(getListings().filter(l => l.id !== id));
+    await api('/api/listings/' + id + '?email=' + encodeURIComponent(u.email), { method: 'DELETE' });
     toast('Listing deleted');
     closeModal();
     go('home');
-  } catch (err) {
-    toast(err.message || 'Delete failed', 'error');
-  }
+  } catch(e) { toast(e.message, 'error'); }
+}
+function renderProfile() {
+  const u = currentUser(); if (!u) return;
+  $('profName').value = u.name || '';
+  $('profPhone').value = u.phone || '';
+  $('profLocation').value = u.location || '';
+  const av = $('profileAvatar');
+  if (u.profilePic) { av.style.backgroundImage = `url(${imgUrl(u.profilePic)})`; av.textContent = ''; }
+  else { av.style.backgroundImage = 'none'; av.textContent = initials(u.name); }
 }
 
-let newProfilePicData = null;
-function updateProfileAvatar(user) {
-  const av = $('profileAvatar');
-  if (user.profilePic) { av.style.backgroundImage = `url(${user.profilePic})`; av.textContent = ''; }
-  else { av.style.backgroundImage = 'none'; av.textContent = initials(user.name); }
-}
 function handleProfilePic(input) {
-  const file = input.files[0];
-  if (!file) return;
-  compressImage(file, (dataUrl) => {
+  const file = input.files && input.files[0]; if (!file) return;
+  compressImage(file, dataUrl => {
     newProfilePicData = dataUrl;
-    $('profileAvatar').style.backgroundImage = `url(${newProfilePicData})`;
-    $('profileAvatar').textContent = '';
+    const av = $('profileAvatar');
+    av.style.backgroundImage = `url(${dataUrl})`;
+    av.textContent = '';
   });
 }
+
 async function saveProfile() {
-  const user = currentUser();
-  if (!user) return;
-  const payload = {
-    email: user.email,
-    name: $('profName').value.trim(),
-    phone: $('profPhone').value.trim(),
-    location: $('profLocation').value.trim()
-  };
-  if (newProfilePicData) payload.profilePic = newProfilePicData;
+  const u = currentUser(); if (!u) return;
+  const name = $('profName').value.trim();
+  const phone = $('profPhone').value.trim();
+  const location = $('profLocation').value.trim();
+  if (!name) return toast('Name is required', 'error');
   try {
-    const res = await api('/api/profile', { method: 'PUT', body: JSON.stringify(payload) });
-    const updated = Object.assign({}, user, payload, (res && res.user) || {});
-    write(K.current, updated);
-    newProfilePicData = null;
-    toast('Profile updated ✅');
+    let profilePic = u.profilePic || '';
+    if (newProfilePicData) { profilePic = await uploadImage(newProfilePicData); newProfilePicData = null; }
+    const r = await api('/api/profile', { method: 'PUT', body: JSON.stringify({ email: u.email, name, phone, location, profilePic }) });
+    saveSession(r.user, token);
     updateNav();
+    toast('Profile updated ✅');
     go('home');
-  } catch (err) {
-    toast(err.message || 'Failed to update profile', 'error');
-  }
+  } catch(e) { toast(e.message, 'error'); }
 }
 
-let activeChatEmail = null;
+async function renderInbox() {
+  const u = currentUser(); if (!u) return;
+  const list = $('inboxList'); if (!list) return;
+  list.innerHTML = '<p class="small muted center" style="padding:20px">Loading messages...</p>';
+  try {
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(u.email));
+    const map = {};
+    (msgs || []).forEach(m => {
+      const other = m.sender === u.email ? m.receiver : m.sender;
+      const otherName = m.sender === u.email ? (m.receiverName || m.receiver) : (m.senderName || m.sender);
+      if (!map[other] || m.time > map[other].time) {
+        map[other] = { name: other === ADMIN_EMAIL ? 'Admin Support' : (otherName || other), last: m.text, time: m.time };
+      }
+    });
+    const contacts = Object.entries(map).sort((a, b) => b[1].time - a[1].time);
+    if (!contacts.length) {
+      list.innerHTML = '<p class="small muted center" style="padding:20px">No messages yet. Message Admin or a seller to start!</p>';
+      return;
+    }
+    list.innerHTML = contacts.map(([email, v]) => `<div class="row-item" style="cursor:pointer" onclick="openChat('${attr(email)}','${attr(v.name)}')"><div class="avatar ${email === ADMIN_EMAIL ? 'admin' : ''}">${esc(initials(v.name))}</div><div class="grow"><div class="nm">${esc(v.name)}</div><div class="em">${esc(v.last)}</div></div></div>`).join('');
+  } catch(e) { list.innerHTML = '<p class="small muted center">Could not load messages</p>'; }
+}
+
 function openChat(email, name) {
   activeChatEmail = email;
-  $('inboxListView').classList.add('hidden');
-  $('inboxChatView').classList.remove('hidden');
-  $('chatHeaderName').textContent = name;
-  renderChat();
+  activeChatName = name;
+  go('inbox');
 }
+
 function closeChat() {
   activeChatEmail = null;
+  activeChatName = '';
   $('inboxChatView').classList.add('hidden');
   $('inboxListView').classList.remove('hidden');
   renderInbox();
 }
+
 async function renderChat() {
-  const user = currentUser();
-  if (!user || !activeChatEmail) return;
+  const u = currentUser(); if (!u || !activeChatEmail) return;
+  const box = $('chatBox'); if (!box) return;
   try {
-    const msgs = await api('/api/messages?user=' + encodeURIComponent(user.email));
-    if (Array.isArray(msgs)) saveMessages(msgs);
-  } catch (_) {}
-  const msgs = getMessages().filter(m => (m.sender === user.email && m.receiver === activeChatEmail) || (m.sender === activeChatEmail && m.receiver === user.email));
-  const box = $('chatBox');
-  if (!box) return;
-  box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender === user.email ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
-  box.scrollTop = box.scrollHeight;
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(u.email) + '&with=' + encodeURIComponent(activeChatEmail));
+    box.innerHTML = (msgs || []).map(m => `<div class="chat-msg ${m.sender === u.email ? 'me' : 'them'}">${esc(m.text)}<div style="font-size:.62rem;opacity:.65;margin-top:3px;text-align:right">${new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div></div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  } catch(e) {}
 }
+
 async function sendMessage() {
-  const text = $('chatInput').value.trim();
-  if (!text) return;
-  const user = currentUser();
-  $('chatInput').value = '';
+  const u = currentUser(); if (!u || !activeChatEmail) return;
+  const inp = $('chatInput'); const text = inp.value.trim(); if (!text) return;
+  inp.value = '';
   try {
-    await api('/api/messages', {
-      method: 'POST',
-      body: JSON.stringify({ sender: user.email, receiver: activeChatEmail, text })
-    });
+    await api('/api/messages', { method: 'POST', body: JSON.stringify({ sender: u.email, senderName: u.name, receiver: activeChatEmail, receiverName: activeChatName || activeChatEmail, text }) });
     renderChat();
-  } catch (err) {
-    toast(err.message || 'Message failed', 'error');
-  }
+  } catch(e) { toast(e.message, 'error'); }
 }
-async function renderInbox() {
-  const user = currentUser();
-  if (!user) return;
-  try {
-    const msgs = await api('/api/messages?user=' + encodeURIComponent(user.email));
-    if (Array.isArray(msgs)) saveMessages(msgs);
-  } catch (_) {}
-  const msgs = getMessages();
-  const contacts = new Set();
-  msgs.forEach(m => {
-    if (m.sender === user.email && m.receiver !== 'admin@purchgo.com') contacts.add(m.receiver);
-    if (m.receiver === user.email) contacts.add(m.sender);
-  });
-  let html = contacts.size === 0 ? '<p class="small muted center" style="padding:20px;">No messages yet.</p>' : '';
-  contacts.forEach(cEmail => {
-    const contactMsgs = msgs.filter(m => (m.sender === user.email && m.receiver === cEmail) || (m.sender === cEmail && m.receiver === user.email)).sort((a, b) => a.time - b.time);
-    const lastMsg = contactMsgs[contactMsgs.length - 1];
-    const uName = cEmail === 'admin@purchgo.com' ? 'Admin Support' : (getUsers().find(x => x.email === cEmail)?.name || cEmail);
-    html += `<div class="row-item" style="cursor:pointer;" onclick="openChat('${cEmail}', '${esc(uName)}')"><div class="avatar ${cEmail === 'admin@purchgo.com' ? 'admin' : ''}">${esc(initials(uName))}</div><div class="grow"><div class="nm">${esc(uName)}</div><div class="em">${esc(lastMsg.text)}</div></div></div>`;
-  });
-  $('inboxList').innerHTML = html;
+function cleanLoc(loc) {
+  const s = String(loc || '').trim();
+  if (!s || s.toLowerCase() === 'unknown' || s.toLowerCase() === 'not set') return 'Not set';
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
-</script>
-<script>
+
+function renderLocationTracker(users) {
+  const bar = $('compactLocBar'); if (!bar) return;
+  const counts = {};
+  users.forEach(u => { const l = cleanLoc(u.location); counts[l] = (counts[l] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  if (!sorted.length) { bar.innerHTML = '<span class="small muted">📍 No client locations yet</span>'; return; }
+  const top = sorted.slice(0, 3).map(([loc, n]) => `<span class="loc-chip">📍 ${esc(loc)} (${n})</span>`).join('');
+  bar.innerHTML = `${top}<button class="loc-more" onclick="openLocationModal()">View All (${users.length}) →</button>`;
+}
+
 async function renderAdmin() {
-  const user = currentUser();
-  if (!user || user.role !== 'admin') return go('home');
-
+  const u = currentUser(); if (!u || u.role !== 'admin') return go('home');
   try {
-    const [users, listings, settings, msgs] = await Promise.all([
-      api('/api/admin/users').catch(() => getUsers()),
-      api('/api/admin/listings').catch(() => getListings()),
-      api('/api/settings').catch(() => getSettings()),
-      api('/api/messages?user=' + encodeURIComponent(ADMIN.email)).catch(() => getMessages())
+    const [fetchedSettings, pending, live, users, pres, adminMsgs] = await Promise.all([
+      api('/api/settings'),
+      api('/api/listings?status=pending'),
+      api('/api/listings?t=' + Date.now()),
+      api('/api/admin/users'),
+      api('/api/presence'),
+      api('/api/messages?user=' + encodeURIComponent(ADMIN_EMAIL))
     ]);
-    if (Array.isArray(users)) saveUsers(users);
-    if (Array.isArray(listings)) saveListings(listings);
-    if (settings) saveSettings(settings);
-    if (Array.isArray(msgs)) saveMessages(msgs);
-  } catch (_) {}
+    adminUsersCache = Array.isArray(users) ? users : [];
+    onlineSet = new Set((pres || []).map(x => x.email));
+    const oc = $('onlineCount'); if (oc) oc.textContent = onlineSet.size;
+    allItems = Array.isArray(live) ? live : [];
 
-  const users = getUsers();
-  const listings = getListings();
-  const pending = listings.filter(l => l.status === 'pending');
-  const live = listings.filter(l => l.status === 'approved').sort((a, b) => (b.created || 0) - (a.created || 0));
-  const settings = getSettings();
-  const msgs = getMessages();
-  const chatters = new Set();
-  msgs.forEach(m => { if (m.receiver === 'admin@purchgo.com') chatters.add(m.sender); });
+    const localS = getLocalSettingsFresh(25000);
+    const effective = localS || fetchedSettings || { listingFee: 0, announcement: '' };
+    if (!adminDirty) adminSettings = effective;
 
-  $('adminStats').innerHTML = `<div class="stat"><div class="n">${users.length}</div><div class="l">Users</div></div><div class="stat blue"><div class="n">${onlineUsers().length}</div><div class="l">Online</div></div><div class="stat amber"><div class="n">${pending.length}</div><div class="l">Pending</div></div><div class="stat"><div class="n">${live.length}</div><div class="l">Live</div></div>`;
+    const annEl = $('announceInput'), feeEl = $('feeInput');
+    if (annEl && !adminDirty && document.activeElement !== annEl) {
+      annEl.value = (adminSettings.announcement || '');
+    }
+    if (feeEl && !adminDirty && document.activeElement !== feeEl) {
+      feeEl.value = Number(adminSettings.listingFee) || 0;
+    }
 
-  $('adminInboxList').innerHTML = chatters.size === 0 ? `<p class="small muted center">No messages.</p>` : Array.from(chatters).map(email => {
-    const u = users.find(x => x.email === email) || { name: email };
-    return `<div class="row-item" style="cursor:pointer;" onclick="openAdminChat('${email}', '${esc(u.name)}')"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(email)}</div></div><button class="btn btn-primary btn-sm">Reply</button></div>`;
-  }).join('');
+    $('adminStats').innerHTML = `
+      <div class="stat"><div class="n">${adminUsersCache.length}</div><div class="l">Users</div></div>
+      <div class="stat"><div class="n">${onlineSet.size}</div><div class="l">Online</div></div>
+      <div class="stat"><div class="n">${pending.length}</div><div class="l">Pending</div></div>
+      <div class="stat"><div class="n">${allItems.length}</div><div class="l">Live</div></div>
+    `;
 
-  $('feeInput').value = settings.listingFee || 0;
-  $('announceInput').value = settings.announcement || '';
-  $('pendingListings').innerHTML = !pending.length ? `<p class="small muted center">No pending</p>` : pending.map(item => {
-    const imgs = Array.isArray(item.image) ? item.image : [item.image];
-    return `<div class="pending-item"><img src="${imgs[0]}"><div class="info"><div class="t">${esc(item.title)}</div><div class="small muted">KES ${fmt(item.price)} · ${esc(item.sellerName || '')}</div><div class="actions"><button class="btn btn-primary btn-sm" onclick="approveListing(${item.id})">Approve</button><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Reject</button></div></div></div>`;
-  }).join('');
-  $('liveListings').innerHTML = !live.length ? `<p class="small muted center">No live</p>` : live.map(item => `<div class="row-item"><div class="grow"><div class="nm">${esc(item.title)}</div><div class="em">KES ${fmt(item.price)}</div></div><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Remove</button></div>`).join('');
-  $('usersList').innerHTML = users.map(u => `<div class="row-item" style="cursor:pointer;" onclick="openUserAdmin('${esc(u.email)}')"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)} ${u.badge ? `<span class="badge-award">${esc(u.badge)}</span>` : ''} ${u.banned ? `<span class="ban-badge">BANNED</span>` : ''}</div><div class="em">${esc(u.email)}</div></div><button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); openUserAdmin('${esc(u.email)}')">Manage</button></div>`).join('');
-}
+    renderLocationTracker(adminUsersCache);
 
-let activeAdminChatEmail = null;
-function openAdminChat(email, name) {
-  activeAdminChatEmail = email;
-  $('adminInboxList').classList.add('hidden');
-  $('adminChatView').classList.remove('hidden');
-  $('adminChatHeaderName').textContent = name;
-  renderAdminChat();
-}
-function closeAdminChat() {
-  activeAdminChatEmail = null;
-  $('adminInboxList').classList.remove('hidden');
-  $('adminChatView').classList.add('hidden');
-  renderAdmin();
-}
-async function renderAdminChat() {
-  const user = currentUser();
-  if (!activeAdminChatEmail) return;
-  try {
-    const msgs = await api('/api/messages?user=' + encodeURIComponent(ADMIN.email));
-    if (Array.isArray(msgs)) saveMessages(msgs);
-  } catch (_) {}
-  const msgs = getMessages().filter(m => (m.sender === user.email && m.receiver === activeAdminChatEmail) || (m.sender === activeAdminChatEmail && m.receiver === user.email));
-  const box = $('adminChatBox');
-  if (!box) return;
-  box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender === user.email ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
-  box.scrollTop = box.scrollHeight;
-}
-async function sendAdminMessage() {
-  const text = $('adminChatInput').value.trim();
-  if (!text) return;
-  $('adminChatInput').value = '';
-  try {
-    await api('/api/messages', {
-      method: 'POST',
-      body: JSON.stringify({ sender: ADMIN.email, receiver: activeAdminChatEmail, text })
+    $('pendingListings').innerHTML = !pending.length ? '<p class="small muted center">No pending items 🎉</p>' : pending.map(item => `<div class="pending-item"><img src="${imgUrl(getImg1(item))}"><div class="info"><div class="t">${esc(item.title)}</div><div class="small muted">KES ${fmt(item.price)} · ${esc(item.location)} · ${esc(item.sellerName)}</div><div class="actions"><button class="btn btn-primary btn-sm" onclick="approveListing(${item.id})">Approve</button><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Reject</button></div></div></div>`).join('');
+
+    $('liveListings').innerHTML = !allItems.length ? '<p class="small muted center">No live items</p>' : allItems.map(item => `<div class="row-item"><img src="${imgUrl(getImg1(item))}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 auto"><div class="grow"><div class="nm">${esc(item.title)}</div><div class="em">KES ${fmt(item.price)} · ${esc(item.sellerName)}</div></div><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Remove</button></div>`).join('');
+
+    $('usersList').innerHTML = !adminUsersCache.length ? '<p class="small muted center">No users yet</p>' : adminUsersCache.map(x => `<div class="row-item" style="cursor:pointer" onclick="openUserAdmin('${attr(x.email)}')"><div class="avatar" style="${x.profilePic ? `background-image:url(${imgUrl(x.profilePic)});color:transparent` : ''}">${esc(initials(x.name))}</div><div class="grow"><div class="nm">${esc(x.name)} ${x.badge ? `<span class="badge-award">${esc(x.badge)}</span>` : ''} ${x.banned ? '<span class="ban-badge">BANNED</span>' : ''}</div><div class="em">${esc(x.email)} · 📍 ${esc(x.location || 'Unknown')} ${isOnline(x.email) ? '· 🟢 Online' : ''}</div></div><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openUserAdmin('${attr(x.email)}')">Manage</button></div>`).join('');
+
+    const cmap = {};
+    (adminMsgs || []).forEach(m => {
+      const other = m.sender === ADMIN_EMAIL ? m.receiver : m.sender;
+      const otherName = m.sender === ADMIN_EMAIL ? (m.receiverName || m.receiver) : (m.senderName || m.sender);
+      if (!cmap[other] || m.time > cmap[other].time) cmap[other] = { name: otherName || other, last: m.text, time: m.time };
     });
-    renderAdminChat();
-  } catch (err) {
-    toast(err.message || 'Reply failed', 'error');
+    const cts = Object.entries(cmap).sort((a, b) => b[1].time - a[1].time);
+    $('adminInboxList').innerHTML = !cts.length ? '<p class="small muted center">No messages yet.</p>' : cts.map(([email, v]) => {
+      const found = adminUsersCache.find(x => x.email === email);
+      const nm = found ? found.name : (v.name || email);
+      return `<div class="row-item" style="cursor:pointer" onclick="openAdminChat('${attr(email)}','${attr(nm)}')"><div class="avatar">${esc(initials(nm))}</div><div class="grow"><div class="nm">${esc(nm)}</div><div class="em">${esc(v.last)}</div></div><button class="btn btn-primary btn-sm">Reply</button></div>`;
+    }).join('');
+
+    if (adminChatEmail) {
+      $('adminInboxList').classList.add('hidden');
+      $('adminChatView').classList.remove('hidden');
+      $('adminChatHeaderName').textContent = adminChatName || adminChatEmail;
+      renderAdminChat();
+    } else {
+      $('adminInboxList').classList.remove('hidden');
+      $('adminChatView').classList.add('hidden');
+    }
+  } catch(e) {
+    $('adminStats').innerHTML = '<p class="small muted">Failed to load admin data: ' + esc(e.message) + '</p>';
   }
+}
+async function applySettingsSave(fee, announcement, statusEl, okMsg) {
+  const st = $(statusEl); if (st) st.textContent = 'Saving...';
+  try {
+    const saved = saveLocalSettings(fee, announcement);
+    await api('/api/settings', { method: 'PUT', body: JSON.stringify(saved) });
+    adminDirty = false;
+    const box = $('announcement'), txt = $('announcementText');
+    if (box && txt) {
+      const ann = saved.announcement.trim();
+      if (ann) { txt.textContent = ann; box.classList.remove('hidden'); }
+      else box.classList.add('hidden');
+    }
+    if (st) st.textContent = okMsg;
+    toast(okMsg.replace('✓', '').trim());
+    await renderAdmin();
+  } catch(e) {
+    if (st) st.textContent = 'Failed';
+    toast(e.message, 'error');
+  }
+}
+
+async function saveFee() {
+  const fee = Number($('feeInput').value) || 0;
+  const ann = $('announceInput').value.trim();
+  await applySettingsSave(fee, ann, 'feeSaveStatus', 'Saved ✓');
+}
+
+async function publishAnnouncement() {
+  const text = $('announceInput').value.trim();
+  if (!text) return toast('Write something first', 'error');
+  const fee = Number($('feeInput').value) || 0;
+  await applySettingsSave(fee, text, 'annSaveStatus', 'Published ✓');
+}
+
+async function clearAnnouncement() {
+  const fee = Number($('feeInput').value) || 0;
+  await applySettingsSave(fee, '', 'annSaveStatus', 'Cleared ✓');
+  $('announceInput').value = '';
+}
+
+async function approveListing(id) {
+  try {
+    await api('/api/admin/approve/' + id, { method: 'POST' });
+    toast('Approved ✅');
+    renderAdmin();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function rejectListing(id) {
+  if (!confirm('Delete this listing permanently?')) return;
+  const u = currentUser();
+  try {
+    await api('/api/listings/' + id + '?email=' + encodeURIComponent(u.email), { method: 'DELETE' });
+    toast('Removed');
+    renderAdmin();
+    renderHome();
+  } catch(e) { toast(e.message, 'error'); }
 }
 
 function openUserAdmin(email) {
-  const u = getUsers().find(x => x.email === email);
-  if (!u) return;
-  openModal(`<div class="modal-body"><div class="center" style="margin-bottom:15px;"><div class="avatar" style="width:60px;height:60px;margin:0 auto 10px;">${esc(initials(u.name))}</div><h2>${esc(u.name)}</h2><p class="small muted">${esc(u.email)}</p></div><div style="display:flex; flex-direction:column; gap:8px;"><button class="btn btn-outline btn-block" onclick="awardBadge('${u.email}')">🏅 Award Badge</button><button class="btn btn-warn btn-block" onclick="toggleBan('${u.email}')">${u.banned ? '✅ Unban User' : '🚫 Ban User'}</button><button class="btn btn-danger btn-block" onclick="removeUser('${u.email}')">🗑️ Delete Account</button></div></div>`);
-}
-async function awardBadge(email) {
-  const chosen = prompt('Badge name:', 'Verified');
-  if (!chosen) return;
-  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ badge: chosen }) });
-  toast('Badge awarded!'); closeModal(); renderAdmin();
-}
-async function toggleBan(email) {
-  const u = getUsers().find(x => x.email === email);
-  if (!u) return;
-  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ banned: !u.banned }) });
-  toast(!u.banned ? 'Banned' : 'Unbanned'); closeModal(); renderAdmin();
-}
-async function removeUser(email) {
-  if (!confirm('Delete account?')) return;
-  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'DELETE' });
-  dropPresence(email); toast('Deleted'); closeModal(); renderAdmin();
-}
-async function approveListing(id) {
-  await api('/api/admin/listings/' + id, { method: 'PUT', body: JSON.stringify({ status: 'approved' }) });
-  toast('Approved ✅'); renderAdmin();
-}
-async function rejectListing(id) {
-  await api('/api/listings/' + id, { method: 'DELETE' });
-  toast('Removed'); renderAdmin();
+  const x = adminUsersCache.find(u => u.email === email); if (!x) return;
+  openModal(`
+    <div class="modal-body">
+      <div class="center" style="margin-bottom:15px">
+        <div class="avatar" style="width:64px;height:64px;margin:0 auto 10px;font-size:1.2rem;${x.profilePic ? `background-image:url(${imgUrl(x.profilePic)});color:transparent` : ''}">${esc(initials(x.name))}</div>
+        <h2>${esc(x.name)}</h2>
+        <p class="small muted">${esc(x.email)} · ${esc(x.phone || '')}</p>
+        <p class="small muted">📍 ${esc(x.location || 'Unknown')}</p>
+        ${x.banned ? '<p class="ban-badge" style="display:inline-block;margin-top:6px">BANNED</p>' : ''}
+        ${x.badge ? '<p class="badge-award" style="display:inline-block;margin-top:6px">' + esc(x.badge) + '</p>' : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary btn-block" onclick="closeModal();go('admin');openAdminChat('${attr(x.email)}','${attr(x.name)}')">💬 Send Message</button>
+        <button class="btn btn-outline btn-block" onclick="awardBadge('${attr(x.email)}')">🏅 Award Badge</button>
+        <button class="btn btn-warn btn-block" onclick="toggleBan('${attr(x.email)}')">${x.banned ? '✅ Unban User' : '🚫 Ban User'}</button>
+        <button class="btn btn-danger btn-block" onclick="removeUser('${attr(x.email)}')">🗑️ Delete Account</button>
+      </div>
+    </div>
+  `);
 }
 
-setInterval(() => {
-  heartbeat();
-  if (!$('page-online').classList.contains('hidden')) renderOnline();
-  if (!$('page-admin').classList.contains('hidden')) {
+async function awardBadge(email) {
+  const chosen = prompt('Badge name (e.g. Verified, Top Seller):', 'Verified');
+  if (chosen === null) return;
+  try {
+    await api('/api/admin/user', { method: 'POST', body: JSON.stringify({ email, action: 'badge', value: chosen.trim() }) });
+    toast('Badge updated');
+    closeModal();
     renderAdmin();
-    if (activeAdminChatEmail) renderAdminChat();
-  }
-  if (!$('page-inbox').classList.contains('hidden') && activeChatEmail) renderChat();
-}, 12000);
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function toggleBan(email) {
+  const x = adminUsersCache.find(u => u.email === email); if (!x) return;
+  try {
+    await api('/api/admin/user', { method: 'POST', body: JSON.stringify({ email, action: 'ban', value: !x.banned }) });
+    toast(x.banned ? 'Unbanned' : 'Banned');
+    closeModal();
+    renderAdmin();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function removeUser(email) {
+  if (!confirm('Delete this user account permanently?')) return;
+  try {
+    await api('/api/admin/user/' + encodeURIComponent(email), { method: 'DELETE' });
+    toast('User deleted');
+    closeModal();
+    renderAdmin();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function openLocationModal() {
+  let users = adminUsersCache;
+  try { users = await api('/api/admin/users'); adminUsersCache = users; } catch(e) {}
+  const counts = {};
+  users.forEach(u => { const l = cleanLoc(u.location); counts[l] = (counts[l] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const max = sorted.length ? sorted[0][1] : 1;
+  const rows = sorted.map(([loc, n]) => {
+    const pct = users.length ? Math.round((n / users.length) * 100) : 0;
+    const width = Math.max(8, Math.round((n / max) * 100));
+    return `<div class="loc-row" onclick="openLocationClients('${attr(loc)}')"><div class="grow"><div style="font-weight:800;font-size:.92rem">📍 ${esc(loc)}</div><div class="loc-bar-fill" style="width:${width}%"></div></div><div style="text-align:right"><div style="font-weight:900;color:var(--green)">${n}</div><div class="small muted">${pct}%</div></div></div>`;
+  }).join('');
+  openModal(`<div class="modal-body"><h2 style="margin-bottom:6px">📍 Client Locations</h2><p class="small muted" style="margin-bottom:14px">Total registered clients: <strong>${users.length}</strong></p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No locations recorded</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
+}
+
+async function openLocationClients(loc) {
+  let users = adminUsersCache;
+  try { users = await api('/api/admin/users'); adminUsersCache = users; } catch(e) {}
+  const list = users.filter(u => cleanLoc(u.location) === loc);
+  const rows = list.map(u => `<div class="row-item"><div class="avatar" style="${u.profilePic ? `background-image:url(${imgUrl(u.profilePic)});color:transparent` : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)} ${isOnline(u.email) ? '<span class="dot"></span>' : ''}</div><div class="em">${esc(u.email)} ${u.phone ? '· ' + esc(u.phone) : ''}</div></div><button class="btn btn-outline btn-sm" onclick="closeModal();go('admin');openAdminChat('${attr(u.email)}','${attr(u.name)}')">💬</button></div>`).join('');
+  openModal(`<div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2>📍 ${esc(loc)}</h2><button class="btn btn-outline btn-sm" onclick="openLocationModal()">← Back</button></div><p class="small muted" style="margin-bottom:10px">${list.length} client(s) in this location</p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No clients</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
+}
+
+function openAdminChat(email, name) {
+  adminChatEmail = email;
+  adminChatName = name;
+  $('adminInboxList').classList.add('hidden');
+  $('adminChatView').classList.remove('hidden');
+  $('adminChatHeaderName').textContent = name || email;
+  renderAdminChat();
+}
+
+function closeAdminChat() {
+  adminChatEmail = null;
+  adminChatName = '';
+  $('adminChatView').classList.add('hidden');
+  $('adminInboxList').classList.remove('hidden');
+  renderAdmin();
+}
+
+async function renderAdminChat() {
+  if (!adminChatEmail) return;
+  try {
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(ADMIN_EMAIL) + '&with=' + encodeURIComponent(adminChatEmail));
+    const box = $('adminChatBox'); if (!box) return;
+    box.innerHTML = (msgs || []).map(m => `<div class="chat-msg ${m.sender === ADMIN_EMAIL ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  } catch(e) {}
+}
+
+async function sendAdminMessage() {
+  const text = $('adminChatInput').value.trim(); if (!text || !adminChatEmail) return;
+  $('adminChatInput').value = '';
+  try {
+    await api('/api/messages', { method: 'POST', body: JSON.stringify({ sender: ADMIN_EMAIL, senderName: 'Admin Support', receiver: adminChatEmail, receiverName: adminChatName || adminChatEmail, text }) });
+    renderAdminChat();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+['feeInput', 'announceInput'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('input', () => { adminDirty = true; });
+  el.addEventListener('focus', () => { adminDirty = true; });
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 (function init() {
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  const saved = read(K.savedLogin, null);
-  if (saved && $('loginEmail')) {
-    $('loginEmail').value = saved.email || '';
-    $('loginPassword').value = saved.password || '';
-  }
+  loadSession();
+  applyTheme();
   updateNav();
   heartbeat();
   go('home');
+  setInterval(() => heartbeat(), 120000);
+  setInterval(() => {
+    updateOnlineCount();
+    if (!$('page-online').classList.contains('hidden')) renderOnline();
+    if (!$('page-admin').classList.contains('hidden') && !adminDirty) renderAdmin();
+    if (!$('page-inbox').classList.contains('hidden') && activeChatEmail) renderChat();
+  }, 60000);
 })();
 </script>
-
-<style>
-  @keyframes announceSlide { 0% { opacity: 0; transform: translateY(-10px) scale(.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes announcePulse { 0%, 100% { box-shadow: 0 4px 16px rgba(212,175,55,.18), 0 0 0 0 rgba(212,175,55,.35); } 50% { box-shadow: 0 10px 28px rgba(212,175,55,.36), 0 0 0 8px rgba(212,175,55,0); } }
-  @keyframes megaphoneWave { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-14deg) scale(1.14); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-6deg) scale(1.08); } }
-  @keyframes announceShine { 0% { left: -60%; } 35%, 100% { left: 130%; } }
-  @keyframes btnShimmer { 0% { left: -100%; } 45%, 100% { left: 140%; } }
-  @keyframes floatPanel { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-  @keyframes liveGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(14,156,94,.4); } 50% { box-shadow: 0 0 18px 4px rgba(14,156,94,.55); } }
-  #announcement, .announce { position: relative !important; overflow: hidden !important; border-left: 5px solid #D4AF37 !important; animation: announceSlide .45s cubic-bezier(.4,0,.2,1), announcePulse 2.6s ease-in-out infinite !important; }
-  #announcement::after, .announce::after { content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); animation: announceShine 3.8s infinite; pointer-events: none; }
-  #announcement strong::before, .announce .ico { display: inline-block; content: "📢"; animation: megaphoneWave 1.6s ease-in-out infinite; margin-right: 4px; }
-  .panel { animation: floatPanel 5s ease-in-out infinite !important; transition: border-color .25s, box-shadow .25s !important; }
-  .panel:nth-child(odd) { animation-delay: .6s !important; }
-  .panel:hover { border-color: rgba(212,175,55,.45) !important; box-shadow: 0 8px 26px rgba(10,124,74,.16) !important; }
-  .btn-primary { position: relative !important; overflow: hidden !important; }
-  .btn-primary::after { content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent); animation: btnShimmer 3s infinite; pointer-events: none; }
-  #announceInput:focus { border-color: #D4AF37 !important; box-shadow: 0 0 0 4px rgba(212,175,55,.2), 0 0 18px rgba(14,156,94,.25) !important; animation: liveGlow 1.8s infinite !important; }
-  .save-status { font-size: .76rem; margin-top: 8px; color: #0E9C5E; font-weight: 700; min-height: 1.1em; }
-  body.dark-mode .save-status { color: #D4AF37; }
-  .loc-bar { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); overflow-x: auto; scrollbar-width: none; }
-  .loc-bar::-webkit-scrollbar { display: none; }
-  .loc-chip { flex: 0 0 auto; background: var(--green-soft); color: var(--green-dark); font-size: .78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
-  body.dark-mode .loc-chip { background: #132B20; color: #7EE2AD; }
-  .loc-more { flex: 0 0 auto; margin-left: auto; background: var(--green); color: #fff; border: none; padding: 6px 12px; border-radius: 10px; font-size: .78rem; font-weight: 800; cursor: pointer; }
-  .loc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-  .loc-bar-fill { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--gold)); margin-top: 4px; }
-  .client-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-</style>
-
-<script>
-(function () {
-  let adminDirty = false;
-  function ensureStatusEls() {
-    const feeBtn = document.querySelector('button[onclick*="saveFee"]');
-    if (feeBtn && !document.getElementById('feeSaveStatus')) {
-      const p = document.createElement('p'); p.id = 'feeSaveStatus'; p.className = 'save-status'; feeBtn.parentNode.appendChild(p);
-    }
-    const pubBtn = document.querySelector('button[onclick*="publishAnnouncement"]');
-    if (pubBtn && !document.getElementById('annSaveStatus')) {
-      const p = document.createElement('p'); p.id = 'annSaveStatus'; p.className = 'save-status'; pubBtn.parentNode.appendChild(p);
-    }
-  }
-  function bindDraftTracking() {
-    ['feeInput', 'announceInput'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el || el.dataset.pgBound) return;
-      el.dataset.pgBound = '1';
-      el.addEventListener('input', () => { adminDirty = true; if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value); });
-      el.addEventListener('focus', () => { adminDirty = true; if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value); });
-    });
-  }
-  function hideOldLocationPanel() {
-    document.querySelectorAll('.panel').forEach(p => {
-      if (p.querySelector('#locationStats') || p.textContent.includes('Users by Location')) p.style.display = 'none';
-    });
-  }
-  function cleanLoc(loc) {
-    const s = String(loc || '').trim();
-    if (!s || s.toLowerCase() === 'unknown' || s.toLowerCase() === 'not set') return 'Not set';
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-  function refreshLocationTracker() {
-    hideOldLocationPanel();
-    const adminPage = document.getElementById('page-admin');
-    const stats = document.getElementById('adminStats');
-    if (!adminPage || !stats) return;
-    let bar = document.getElementById('compactLocBar');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'compactLocBar';
-      bar.className = 'loc-bar';
-      stats.parentNode.insertBefore(bar, stats.nextSibling);
-    }
-    const users = getUsers();
-    const counts = {};
-    users.forEach(u => { const loc = cleanLoc(u.location); counts[loc] = (counts[loc] || 0) + 1; });
-    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    if (!sorted.length) { bar.innerHTML = `<span class="small muted">📍 No client locations yet</span>`; return; }
-    const top = sorted.slice(0, 3).map(([loc, n]) => `<span class="loc-chip">📍 ${esc(loc)} (${n})</span>`).join('');
-    bar.innerHTML = `${top}<button class="loc-more" onclick="window.openLocationModal()">View All (${users.length}) →</button>`;
-  }
-
-  window.openLocationModal = function () {
-    const users = getUsers();
-    const counts = {};
-    users.forEach(u => { const loc = cleanLoc(u.location); counts[loc] = (counts[loc] || 0) + 1; });
-    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    const max = sorted.length ? sorted[0][1] : 1;
-    const rows = sorted.map(([loc, n]) => {
-      const pct = Math.round((n / users.length) * 100);
-      const width = Math.max(8, Math.round((n / max) * 100));
-      return `<div class="loc-row" onclick="window.openLocationClients('${loc.replace(/'/g, "\\'")}')"><div class="grow"><div style="font-weight:800;font-size:.92rem">📍 ${esc(loc)}</div><div class="loc-bar-fill" style="width:${width}%"></div></div><div style="text-align:right"><div style="font-weight:900;color:var(--green)">${n}</div><div class="small muted">${pct}%</div></div></div>`;
-    }).join('');
-    openModal(`<div class="modal-body"><h2 style="margin-bottom:6px">📍 Client Locations</h2><p class="small muted" style="margin-bottom:14px">Total registered clients: <strong>${users.length}</strong></p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No locations recorded</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
-  };
-
-  window.openLocationClients = function (loc) {
-    const list = getUsers().filter(u => cleanLoc(u.location) === loc);
-    const rows = list.map(u => `<div class="client-row"><div class="avatar" style="${u.profilePic ? `background-image:url(${u.profilePic});color:transparent` : ''}">${esc((u.name || '?').slice(0, 2).toUpperCase())}</div><div class="grow"><div style="font-weight:800;font-size:.88rem">${esc(u.name || 'Client')}</div><div class="small muted">${esc(u.email || '')} ${u.phone ? '· ' + esc(u.phone) : ''}</div></div><button class="btn btn-outline btn-sm" onclick="closeModal(); if(typeof openAdminChat==='function') openAdminChat('${u.email}','${(u.name || '').replace(/'/g, "\\'")}')">💬</button></div>`).join('');
-    openModal(`<div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2>📍 ${esc(loc)}</h2><button class="btn btn-outline btn-sm" onclick="window.openLocationModal()">← Back</button></div><p class="small muted" style="margin-bottom:10px">${list.length} client(s) in this location</p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No clients</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
-  };
-
-  const origRenderAdmin = window.renderAdmin;
-  window.renderAdmin = async function () {
-    ensureStatusEls();
-    bindDraftTracking();
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const savedAnn = annEl ? annEl.value : '';
-    const savedFee = feeEl ? feeEl.value : '';
-    const focused = document.activeElement;
-    if (origRenderAdmin) await origRenderAdmin();
-    if (annEl && (adminDirty || focused === annEl)) annEl.value = savedAnn;
-    if (feeEl && (adminDirty || focused === feeEl)) feeEl.value = savedFee;
-    refreshLocationTracker();
-  };
-
-  async function saveSettingsSafe(fee, announcement) {
-    const payload = { listingFee: Number(fee) || 0, announcement: announcement || '' };
-    saveSettings(payload);
-    localStorage.setItem('pg_ann_draft', payload.announcement);
-    await api('/api/settings', {
-      method: 'PUT',
-      headers: { 'X-Admin-Token': localStorage.getItem(K.token) || ADMIN.token },
-      body: JSON.stringify(payload)
-    });
-  }
-
-  window.publishAnnouncement = async function () {
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const text = annEl ? annEl.value.trim() : '';
-    if (!text) return toast('Write something first', 'error');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const st = document.getElementById('annSaveStatus');
-    if (st) st.textContent = 'Publishing...';
-    try {
-      await saveSettingsSafe(fee, text);
-      adminDirty = false;
-      $('announcementText').textContent = text;
-      $('announcement').classList.remove('hidden');
-      if (st) st.textContent = 'Published ✓';
-      toast('Announcement published 📢');
-    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
-  };
-
-  window.saveFee = async function () {
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const text = annEl ? annEl.value.trim() : '';
-    const st = document.getElementById('feeSaveStatus');
-    if (st) st.textContent = 'Saving...';
-    try {
-      await saveSettingsSafe(fee, text);
-      adminDirty = false;
-      if (st) st.textContent = 'Saved ✓';
-      toast('Settings saved ✅');
-    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
-  };
-
-  window.clearAnnouncement = async function () {
-    const feeEl = document.getElementById('feeInput');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const st = document.getElementById('annSaveStatus');
-    if (st) st.textContent = 'Clearing...';
-    try {
-      await saveSettingsSafe(fee, '');
-      if ($('announceInput')) $('announceInput').value = '';
-      adminDirty = false;
-      $('announcement').classList.add('hidden');
-      if (st) st.textContent = 'Cleared ✓';
-      toast('Announcement cleared');
-    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
-  };
-
-  ensureStatusEls();
-  bindDraftTracking();
-  hideOldLocationPanel();
-})();
-</scrip
+</body>
+</html>
