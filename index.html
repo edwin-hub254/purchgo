@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<header>
   <div class="header-inner">
     <div class="brand" onclick="handleBrandClick()">
       <div class="mark">
@@ -21,30 +21,31 @@
       <div class="name">Purch<span>Go</span></div>
     </div>
     <nav>
-  <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-  <button class="nav-btn" onclick="shareApp()">📤 Share App</button>
-  <button class="nav-btn" onclick="go('home')">Home</button>
-  <button class="nav-btn" onclick="go('online')">Online <span class="online-pill" id="onlineCount">0</span></button>
-  <button class="nav-btn hidden" id="navInbox" onclick="go('inbox')">Inbox</button>
-  <button class="nav-btn solid hidden" id="navPost" onclick="go('post')">+ Sell</button>
-  <button class="nav-btn hidden" id="navProfile" onclick="go('profile')">Profile</button>
-  <button class="nav-btn hidden" id="navLogin" onclick="go('login')">Login</button>
-  <button class="nav-btn hidden" id="navRegister" onclick="go('register')">Register</button>
-  <button class="nav-btn hidden" id="navLogout" onclick="logout()">Logout</button>
-</nav>
+      <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="nav-btn" onclick="shareApp()">📤 Share App</button>
+      <button class="nav-btn" onclick="go('home')">Home</button>
+      <button class="nav-btn" onclick="go('online')">Online <span class="online-pill" id="onlineCount">0</span></button>
+      <button class="nav-btn hidden" id="navInbox" onclick="go('inbox')">Inbox</button>
+      <button class="nav-btn solid hidden" id="navPost" onclick="go('post')">+ Sell</button>
+      <button class="nav-btn hidden" id="navProfile" onclick="go('profile')">Profile</button>
+      <button class="nav-btn hidden" id="navLogin" onclick="go('login')">Login</button>
+      <button class="nav-btn hidden" id="navRegister" onclick="go('register')">Register</button>
+      <button class="nav-btn hidden" id="navLogout" onclick="logout()">Logout</button>
+    </nav>
   </div>
 </header>
+
 <div class="container">
   <section id="page-home" class="page">
     <div class="hero">
       <div class="hero-tag">Your trusted business centre</div>
       <h1>Buy, sell &amp; hire,<br>the <em>smart</em> way.</h1>
       <p>Discover real deals, trusted local sellers, and active job openings live across the market.</p>
-    <div class="cta">
-  <button class="btn btn-ghost" onclick="sellCta()">+ Post an item</button>
-  <button class="btn btn-light" onclick="shareApp()">📤 Share PurchGo</button>
-  <button class="btn btn-light" onclick="go('online')">See who's online</button>
-</div>
+      <div class="cta">
+        <button class="btn btn-ghost" onclick="sellCta()">+ Post an item</button>
+        <button class="btn btn-light" onclick="shareApp()">📤 Share PurchGo</button>
+        <button class="btn btn-light" onclick="go('online')">See who's online</button>
+      </div>
     </div>
     <div id="announcement" class="notice ok hidden" style="margin-top:18px;">
       <strong>Announcement:</strong> <span id="announcementText"></span>
@@ -53,20 +54,21 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="searchInput" type="text" placeholder="Search items, jobs, towns, sellers…" oninput="onSearch(this.value)">
     </div>
-   <div class="filter-bar" id="categoryFilters">
-  <button class="filter-btn active" onclick="setCategory('All')">All</button>
-  <button class="filter-btn" onclick="setCategory('Electronics')">📱 Electronics</button>
-  <button class="filter-btn" onclick="setCategory('Vehicles')">🚗 Vehicles</button>
-  <button class="filter-btn" onclick="setCategory('Fashion')">👕 Fashion</button>
-  <button class="filter-btn" onclick="setCategory('Events')">🎉 Events</button>
-  <button class="filter-btn" onclick="setCategory('Services')">🛠️ Services</button>
-</div>
+    <div class="filter-bar" id="categoryFilters">
+      <button class="filter-btn active" onclick="setCategory('All')">All</button>
+      <button class="filter-btn" onclick="setCategory('Electronics')">📱 Electronics</button>
+      <button class="filter-btn" onclick="setCategory('Vehicles')">🚗 Vehicles</button>
+      <button class="filter-btn" onclick="setCategory('Fashion')">👕 Fashion</button>
+      <button class="filter-btn" onclick="setCategory('Events')">🎉 Events</button>
+      <button class="filter-btn" onclick="setCategory('Services')">🛠️ Services</button>
+    </div>
     <div class="section-head">
       <h2>Fresh listings &amp; jobs</h2>
       <span class="small muted" id="listingCount"></span>
     </div>
     <div id="listings" class="grid"></div>
   </section>
+
   <section id="page-online" class="page hidden">
     <h1 class="page-title">Who's online</h1>
     <div class="panel"><div id="onlineList"></div></div>
@@ -84,7 +86,7 @@
         </label>
         <button type="button" class="btn btn-outline btn-sm" onclick="clearSavedLogin()">Forget</button>
       </div>
-      <button class="btn btn-primary btn-block" onclick="login()">Log in</button>
+      <button class="btn btn-primary btn-block" id="loginBtn" onclick="login()">Log in</button>
       <p class="center small muted" style="margin-top:16px;">New here? <a href="#" onclick="go('register');return false;" style="font-weight:800;">Create an account</a></p>
     </div>
   </section>
@@ -97,9 +99,10 @@
       <div class="field"><label>Phone number (for direct call log)</label><input type="tel" id="regPhone" placeholder="07XX XXX XXX"></div>
       <div class="field"><label>Location (City/Town)</label><input type="text" id="regLocation" placeholder="e.g. Kikuyu"></div>
       <div class="field"><label>Password</label><input type="password" id="regPassword" placeholder="At least 6 characters"></div>
-      <button class="btn btn-primary btn-block" onclick="register()">Create account</button>
+      <button class="btn btn-primary btn-block" id="regBtn" onclick="register()">Create account</button>
     </div>
   </section>
+
   <section id="page-profile" class="page hidden">
     <h1 class="page-title">My Profile</h1>
     <div class="form-box">
@@ -118,42 +121,43 @@
   </section>
 
   <section id="page-post" class="page hidden">
-  <h1 class="page-title" id="postPageTitle">Post an item</h1>
-  <div class="form-box">
-    <div id="feeNotice" class="notice ok"></div>
-    <div class="field"><label>Item title</label><input type="text" id="pTitle" placeholder="e.g. Samsung Galaxy A14"></div>
-    <div class="row2">
-      <div class="field"><label>Price (KES)</label><input type="number" id="pPrice" min="1" placeholder="18500"></div>
-      <div class="field"><label>Location</label><input type="text" id="pLocation" placeholder="Nairobi"></div>
-    </div>
-   <div class="field"><label>Category</label>
-  <select id="pCategory">
-    <option value="Electronics">📱 Electronics</option>
-    <option value="Vehicles">🚗 Vehicles</option>
-    <option value="Fashion">👕 Fashion</option>
-    <option value="Events">🎉 Events</option>
-    <option value="Services">🛠️ Services</option>
-  </select>
-</div>
-    <div class="field"><label>Contact phone</label><input type="tel" id="pContact" placeholder="07XX XXX XXX"></div>
-    <div class="field"><label>Description</label><textarea id="pDesc" placeholder="Condition, specs…"></textarea></div>
-    
-    <div class="field">
-      <label>Photos (Max 5MB, system auto-compresses to save space)</label>
-      <div style="display:flex;gap:10px;">
-        <label class="upload" for="pImage1" style="flex:1;padding:15px 10px;">
-          <div id="uploadInner1"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 1</div></div>
-        </label>
-        <input type="file" id="pImage1" accept="image/*" class="hidden" onchange="handleImage(this, 1)">
-        <label class="upload" for="pImage2" style="flex:1;padding:15px 10px;">
-          <div id="uploadInner2"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 2</div></div>
-        </label>
-        <input type="file" id="pImage2" accept="image/*" class="hidden" onchange="handleImage(this, 2)">
+    <h1 class="page-title" id="postPageTitle">Post an item</h1>
+    <div class="form-box">
+      <div id="feeNotice" class="notice ok"></div>
+      <div class="field"><label>Item title</label><input type="text" id="pTitle" placeholder="e.g. Samsung Galaxy A14"></div>
+      <div class="row2">
+        <div class="field"><label>Price (KES)</label><input type="number" id="pPrice" min="1" placeholder="18500"></div>
+        <div class="field"><label>Location</label><input type="text" id="pLocation" placeholder="Nairobi"></div>
       </div>
-      <button class="btn btn-primary btn-block" id="submitBtn" onclick="submitItem()">Submit for approval</button>
-      <button class="btn btn-outline btn-block hidden" id="cancelEditBtn" style="margin-top:10px;" onclick="cancelEdit()">Cancel Edit</button>
+      <div class="field"><label>Category</label>
+        <select id="pCategory">
+          <option value="Electronics">📱 Electronics</option>
+          <option value="Vehicles">🚗 Vehicles</option>
+          <option value="Fashion">👕 Fashion</option>
+          <option value="Events">🎉 Events</option>
+          <option value="Services">🛠️ Services</option>
+        </select>
+      </div>
+      <div class="field"><label>Contact phone</label><input type="tel" id="pContact" placeholder="07XX XXX XXX"></div>
+      <div class="field"><label>Description</label><textarea id="pDesc" placeholder="Condition, specs…"></textarea></div>
+      <div class="field">
+        <label>Photos (Max 5MB, system auto-compresses to save space)</label>
+        <div style="display:flex;gap:10px;">
+          <label class="upload" for="pImage1" style="flex:1;padding:15px 10px;">
+            <div id="uploadInner1"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 1</div></div>
+          </label>
+          <input type="file" id="pImage1" accept="image/*" class="hidden" onchange="handleImage(this, 1)">
+          <label class="upload" for="pImage2" style="flex:1;padding:15px 10px;">
+            <div id="uploadInner2"><div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 2</div></div>
+          </label>
+          <input type="file" id="pImage2" accept="image/*" class="hidden" onchange="handleImage(this, 2)">
+        </div>
+        <button class="btn btn-primary btn-block" id="submitBtn" onclick="submitItem()">Submit for approval</button>
+        <button class="btn btn-outline btn-block hidden" id="cancelEditBtn" style="margin-top:10px;" onclick="cancelEdit()">Cancel Edit</button>
+      </div>
     </div>
   </section>
+
   <section id="page-inbox" class="page hidden">
     <h1 class="page-title">Messages</h1>
     <div class="form-box">
@@ -223,183 +227,371 @@
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalBody"></div></div>
 <div id="toast"></div>
 <script>
-const K = { users:'pg_users', listings:'pg_listings', settings:'pg_settings', presence:'pg_presence', current:'pg_current', favorites:'pg_favs', messages:'pg_messages' };
-const ADMIN = { email:'admin@purchgo.com', password:'Edwin@1990' };
+const API_URL = 'https://purchgo.edwin-kereu.workers.dev';
+window.API_URL = API_URL;
 
-function read(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(_){ return fallback; } }
-function write(key, value){ try{ localStorage.setItem(key, JSON.stringify(value)); return true; } catch(_){ toast('Storage full', 'error'); return false; } }
+const K = {
+  users: 'pg_users',
+  listings: 'pg_listings',
+  settings: 'pg_settings',
+  presence: 'pg_presence',
+  current: 'pg_current_user',
+  token: 'pg_token',
+  favorites: 'pg_favs',
+  messages: 'pg_messages',
+  savedLogin: 'pg_saved_login'
+};
+const ADMIN = { email: 'admin@purchgo.com', password: 'Edwin@1990', token: 'pg-admin-token-Edwin-1990' };
+
+function read(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
+}
+function write(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; }
+}
+
+async function api(path, options = {}) {
+  const token = localStorage.getItem(K.token) || '';
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+  if (token) headers['X-Admin-Token'] = token;
+  const res = await fetch(API_URL + path, Object.assign({}, options, { headers }));
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+  if (!res.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+  return data;
+}
 
 const getUsers = () => read(K.users, []); const saveUsers = u => write(K.users, u);
 const getListings = () => read(K.listings, []); const saveListings = l => write(K.listings, l);
 const getPresence = () => read(K.presence, {}); const savePresence = p => write(K.presence, p);
-const getSettings = () => Object.assign({ listingFee:0, announcement:'' }, read(K.settings, {})); const saveSettings = s => write(K.settings, s);
+const getSettings = () => Object.assign({ listingFee: 0, announcement: '' }, read(K.settings, {})); const saveSettings = s => write(K.settings, s);
 const getMessages = () => read(K.messages, []); const saveMessages = m => write(K.messages, m);
 const getFavs = () => read(K.favorites, []); const saveFavs = f => write(K.favorites, f);
 
-const $ = id => document.getElementById(id); const fmt = n => Number(n || 0).toLocaleString('en-KE');
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const initials = n => String(n || '?').trim().split(/\s+/).slice(0,2).map(w => w[0] ? w[0].toUpperCase() : '').join('') || '?';
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString('en-KE');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] ? w[0].toUpperCase() : '').join('') || '?';
 
 let toastTimer;
-function toast(msg, type){ const t = $('toast'); t.textContent = msg; t.className = 'show' + (type === 'error' ? ' error' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, 2800); }
-function openModal(html){ $('modalBody').innerHTML = html; $('modal').classList.add('show'); document.body.style.overflow = 'hidden'; }
-function closeModal(){ $('modal').classList.remove('show'); document.body.style.overflow = ''; }
-</script>
-<script>
-function currentUser(){ let email = null; try{ email = localStorage.getItem(K.current); }catch(_){} if(!email) return null; if(email === ADMIN.email) return { name:'Administrator', email:ADMIN.email, role:'admin' }; return getUsers().find(u => u.email === email) || null; }
-function heartbeat(){ const u = currentUser(); if(!u) return; const p = getPresence(); const now = Date.now(); Object.keys(p).forEach(k => { if(now - p[k].lastSeen > 180000) delete p[k]; }); p[u.email] = { name:u.name, email:u.email, role:u.role, lastSeen:now }; savePresence(p); updateOnlineBadge(); }
-function onlineUsers(){ const p = getPresence(); const now = Date.now(); return Object.values(p).filter(x => now - x.lastSeen < 45000); }
-function isUserOnline(email){ const p = getPresence(); const rec = p[email]; return !!rec && (Date.now() - rec.lastSeen < 45000); }
-function updateOnlineBadge(){ const el = $('onlineCount'); if(el) el.textContent = onlineUsers().length; }
-function dropPresence(email){ const p = getPresence(); delete p[email]; savePresence(p); }
+function toast(msg, type) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'show' + (type === 'error' ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 2800);
+}
+function openModal(html) { $('modalBody').innerHTML = html; $('modal').classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeModal() { $('modal').classList.remove('show'); document.body.style.overflow = ''; }
 
-function toggleTheme() { document.body.classList.toggle('dark-mode'); const isDark = document.body.classList.contains('dark-mode'); $('themeBtn').textContent = isDark ? '☀️' : '🌙'; localStorage.setItem('pg_theme', isDark ? 'dark' : 'light'); }
-if(localStorage.getItem('pg_theme') === 'dark') { document.body.classList.add('dark-mode'); }
-setTimeout(() => { if($('themeBtn')) $('themeBtn').textContent = localStorage.getItem('pg_theme') === 'dark' ? '☀️' : '🌙'; }, 100);
+function currentUser() { return read(K.current, null); }
 
-function handleBrandClick() { const user = currentUser(); if (user && user.role === 'admin') { go('admin'); } else { go('home'); } }
-
-function go(page){
-  const user = currentUser();
-  if(page === 'admin' && !(user && user.role === 'admin')){ page = 'home'; }
-  if(page === 'post' && !user){ page = 'login'; }
-  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-  const el = $('page-' + page); if(el) el.classList.remove('hidden');
-  window.scrollTo({ top:0, behavior:'smooth' });
-  if(page === 'home') renderHome(); 
-  if(page === 'online') renderOnline(); 
-  if(page === 'admin') renderAdmin(); 
-  if(page === 'post') renderPostPage();
-  if(page === 'inbox') { activeChatEmail = null; if($('inboxChatView')) $('inboxChatView').classList.add('hidden'); if($('inboxListView')) $('inboxListView').classList.remove('hidden'); renderInbox(); }
-  if(page === 'profile' && user) { $('profName').value = user.name; $('profPhone').value = user.phone; $('profLocation').value = user.location || ''; updateProfileAvatar(user); }
+async function heartbeat() {
+  const u = currentUser();
+  if (u) {
+    try {
+      await api('/api/presence', {
+        method: 'POST',
+        body: JSON.stringify({ email: u.email, name: u.name, role: u.role || 'user' })
+      });
+    } catch (_) {}
+  }
+  try {
+    const list = await api('/api/presence');
+    if (Array.isArray(list)) {
+      const map = {};
+      list.forEach(x => { map[x.email] = x; });
+      savePresence(map);
+    }
+  } catch (_) {}
+  updateOnlineBadge();
 }
 
-function updateNav(){
-  const user = currentUser(); const isAdmin = !!(user && user.role === 'admin');
-  $('navLogin').classList.toggle('hidden', !!user); $('navRegister').classList.toggle('hidden', !!user);
-  $('navLogout').classList.toggle('hidden', !user); $('navPost').classList.toggle('hidden', !user);
-  $('navProfile').classList.toggle('hidden', !user || isAdmin); $('navInbox').classList.toggle('hidden', !user);
+function onlineUsers() {
+  const p = getPresence();
+  const now = Date.now();
+  return Object.values(p).filter(x => now - (x.lastSeen || 0) < 60000);
+}
+function isUserOnline(email) {
+  const rec = getPresence()[email];
+  return !!rec && (Date.now() - (rec.lastSeen || 0) < 60000);
+}
+function updateOnlineBadge() {
+  const el = $('onlineCount');
+  if (el) el.textContent = onlineUsers().length;
+}
+function dropPresence(email) {
+  const p = getPresence(); delete p[email]; savePresence(p);
+  api('/api/presence?email=' + encodeURIComponent(email), { method: 'DELETE' }).catch(() => {});
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  $('themeBtn').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('pg_theme', isDark ? 'dark' : 'light');
+}
+if (localStorage.getItem('pg_theme') === 'dark') document.body.classList.add('dark-mode');
+setTimeout(() => { if ($('themeBtn')) $('themeBtn').textContent = localStorage.getItem('pg_theme') === 'dark' ? '☀️' : '🌙'; }, 100);
+
+function handleBrandClick() {
+  const user = currentUser();
+  if (user && user.role === 'admin') go('admin');
+  else go('home');
+}
+
+function go(page) {
+  const user = currentUser();
+  if (page === 'admin' && !(user && user.role === 'admin')) page = 'home';
+  if (page === 'post' && !user) page = 'login';
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  const el = $('page-' + page);
+  if (el) el.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'home') renderHome();
+  if (page === 'online') renderOnline();
+  if (page === 'admin') renderAdmin();
+  if (page === 'post') renderPostPage();
+  if (page === 'inbox') {
+    activeChatEmail = null;
+    if ($('inboxChatView')) $('inboxChatView').classList.add('hidden');
+    if ($('inboxListView')) $('inboxListView').classList.remove('hidden');
+    renderInbox();
+  }
+  if (page === 'profile' && user) {
+    $('profName').value = user.name || '';
+    $('profPhone').value = user.phone || '';
+    $('profLocation').value = user.location || '';
+    updateProfileAvatar(user);
+  }
+}
+
+function updateNav() {
+  const user = currentUser();
+  const isAdmin = !!(user && user.role === 'admin');
+  $('navLogin').classList.toggle('hidden', !!user);
+  $('navRegister').classList.toggle('hidden', !!user);
+  $('navLogout').classList.toggle('hidden', !user);
+  $('navPost').classList.toggle('hidden', !user);
+  $('navProfile').classList.toggle('hidden', !user || isAdmin);
+  $('navInbox').classList.toggle('hidden', !user);
   $('navLogout').textContent = user ? ('Logout · ' + (isAdmin ? 'Admin' : user.name.split(' ')[0])) : 'Logout';
 }
 
-function register(){
-  const name = $('regName').value.trim(); const email = $('regEmail').value.trim().toLowerCase();
-  const phone = $('regPhone').value.trim(); const loc = $('regLocation').value.trim() || 'Unknown';
-  const pass = $('regPassword').value;
-  if(!name || !email || !phone || !pass) return toast('Please fill in all fields', 'error');
-  if(pass.length < 6) return toast('Password must be at least 6 characters', 'error');
-  const users = getUsers(); if(users.some(u => u.email === email)) return toast('Email already registered', 'error');
-  users.push({ name, email, phone, location:loc, password:pass, role:'user', joined:Date.now() });
-  saveUsers(users); toast('Account created 🎉'); $('loginEmail').value = email; go('login');
+function clearSavedLogin() {
+  localStorage.removeItem(K.savedLogin);
+  $('loginEmail').value = '';
+  $('loginPassword').value = '';
+  toast('Saved login cleared');
 }
-function login(){
-  const email = $('loginEmail').value.trim().toLowerCase(); const pass = $('loginPassword').value;
-  if(!email || !pass) return toast('Enter email and password', 'error');
-  if(email === ADMIN.email && pass === ADMIN.password){
-    localStorage.setItem(K.current, email); heartbeat(); updateNav(); toast('Welcome Admin 👑'); go('admin'); return;
+
+async function register() {
+  const name = $('regName').value.trim();
+  const email = $('regEmail').value.trim().toLowerCase();
+  const phone = $('regPhone').value.trim();
+  const location = $('regLocation').value.trim() || 'Unknown';
+  const password = $('regPassword').value;
+  if (!name || !email || !phone || !password) return toast('Please fill in all fields', 'error');
+  if (password.length < 6) return toast('Password must be at least 6 characters', 'error');
+
+  const btn = $('regBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await api('/api/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, phone, location, password })
+    });
+    toast('Account created 🎉');
+    $('loginEmail').value = email;
+    go('login');
+  } catch (err) {
+    toast(err.message || 'Registration failed', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
   }
-  const user = getUsers().find(u => u.email === email && u.password === pass);
-  if(!user) return toast('Wrong email or password', 'error');
-  if(user.banned) return toast('Your account is banned.', 'error');
-  localStorage.setItem(K.current, email); heartbeat(); updateNav(); toast('Welcome, ' + user.name.split(' ')[0] + ' 👋'); go('home');
 }
-function logout(){ const u = currentUser(); if(u) dropPresence(u.email); try{ localStorage.removeItem(K.current); }catch(_){} updateNav(); toast('Logged out'); go('home'); }
+
+async function login() {
+  const email = $('loginEmail').value.trim().toLowerCase();
+  const password = $('loginPassword').value;
+  if (!email || !password) return toast('Enter email and password', 'error');
+
+  if ($('autoSaveLogin') && $('autoSaveLogin').checked) {
+    write(K.savedLogin, { email, password });
+  } else {
+    localStorage.removeItem(K.savedLogin);
+  }
+
+  const btn = $('loginBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await api('/api/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+    const user = res.user || (email === ADMIN.email ? { name: 'Administrator', email, role: 'admin' } : null);
+    if (!user) throw new Error('Invalid login response');
+    write(K.current, user);
+    if (res.token) localStorage.setItem(K.token, res.token);
+    else if (user.role === 'admin') localStorage.setItem(K.token, ADMIN.token);
+
+    await heartbeat();
+    updateNav();
+    toast(user.role === 'admin' ? 'Welcome Admin 👑' : ('Welcome, ' + user.name.split(' ')[0] + ' 👋'));
+    go(user.role === 'admin' ? 'admin' : 'home');
+  } catch (err) {
+    toast(err.message || 'Wrong email or password', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function logout() {
+  const u = currentUser();
+  if (u) dropPresence(u.email);
+  localStorage.removeItem(K.current);
+  localStorage.removeItem(K.token);
+  updateNav();
+  toast('Logged out');
+  go('home');
+}
 </script>
 <script>
 function compressImage(file, callback) {
   if (!file.type.startsWith('image/')) return toast('Please select an image', 'error');
   if (file.size > 5 * 1024 * 1024) return toast('Raw image too large. Max 5MB allowed.', 'error');
-  
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
       const canvas = document.createElement('canvas');
-      let MAX_WIDTH = 1000;
+      const MAX_WIDTH = 900;
       let w = img.width, h = img.height;
       if (w > MAX_WIDTH) { h = Math.round(h * MAX_WIDTH / w); w = MAX_WIDTH; }
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
-      callback(canvas.toDataURL('image/jpeg', 0.75));
+      callback(canvas.toDataURL('image/jpeg', 0.72));
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
 
-let searchTerm = ''; let activeCategory = 'All';
-function onSearch(v){ searchTerm = v.toLowerCase().trim(); renderHome(); }
-function setCategory(cat) { activeCategory = cat; document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => { b.classList.toggle('active', b.textContent.includes(cat) || (cat === 'All' && b.textContent === 'All')); }); renderHome(); }
+let searchTerm = '';
+let activeCategory = 'All';
+function onSearch(v) { searchTerm = v.toLowerCase().trim(); drawHomeGrid(); }
+function setCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(cat) || (cat === 'All' && b.textContent === 'All'));
+  });
+  drawHomeGrid();
+}
 
-function renderHome(){
-  const settings = getSettings(); const box = $('announcement');
-  if(settings.announcement){ $('announcementText').textContent = settings.announcement; box.classList.remove('hidden'); } else { box.classList.add('hidden'); }
+async function renderHome() {
+  drawHomeGrid();
+  try {
+    const [settings, listings] = await Promise.all([
+      api('/api/settings').catch(() => getSettings()),
+      api('/api/listings').catch(() => getListings())
+    ]);
+    if (settings) saveSettings(settings);
+    if (Array.isArray(listings)) saveListings(listings);
+    drawHomeGrid();
+  } catch (_) {}
+}
+
+function drawHomeGrid() {
+  const settings = getSettings();
+  const box = $('announcement');
+  if (settings.announcement) {
+    $('announcementText').textContent = settings.announcement;
+    box.classList.remove('hidden');
+  } else {
+    box.classList.add('hidden');
+  }
+
   let items = getListings().filter(l => l.status === 'approved');
-  if(activeCategory !== 'All') items = items.filter(l => l.category === activeCategory);
-  if(searchTerm){ items = items.filter(l => (l.title + ' ' + l.location + ' ' + l.description + ' ' + l.sellerName).toLowerCase().includes(searchTerm)); }
-  items.sort((a,b) => b.created - a.created);
-  const grid = $('listings'); $('listingCount').textContent = items.length ? items.length + ' items' : '';
-  
-  if(!items.length){ grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="ico">🛍️</div><h3>No items found</h3></div>`; return; }
-  
-  const favs = getFavs(); const user = currentUser();
+  if (activeCategory !== 'All') items = items.filter(l => l.category === activeCategory);
+  if (searchTerm) {
+    items = items.filter(l => (l.title + ' ' + l.location + ' ' + l.description + ' ' + l.sellerName).toLowerCase().includes(searchTerm));
+  }
+  items.sort((a, b) => (b.created || 0) - (a.created || 0));
+
+  const grid = $('listings');
+  $('listingCount').textContent = items.length ? items.length + ' items' : '';
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="ico">🛍️</div><h3>No items found</h3></div>`;
+    return;
+  }
+
+  const favs = getFavs();
+  const user = currentUser();
   grid.innerHTML = items.map(item => {
     const imgs = Array.isArray(item.image) ? item.image : [item.image, item.image];
     const isFav = user && favs.includes(item.id);
-    const isNew = (Date.now() - item.created) < 86400000;
+    const isNew = (Date.now() - (item.created || 0)) < 86400000;
     const views = item.views || 0;
     return `<article class="card" onclick="openItem(${item.id})"><div class="thumb"><img src="${imgs[0]}" alt="${esc(item.title)}" loading="lazy">${isNew ? '<span class="new-badge">New</span>' : ''}<button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFav(${item.id})">${isFav ? '❤️' : '🤍'}</button><span class="price-tag">KES ${fmt(item.price)}</span></div><div class="body"><h3>${esc(item.title)}</h3><div class="meta">📍 ${esc(item.location)} · 👁️ ${views}</div><div class="seller"><span class="dot ${isUserOnline(item.sellerEmail) ? '' : 'off'}"></span> ${esc(item.sellerName)}</div></div></article>`;
   }).join('');
 }
 
-function toggleFav(id) { const user = currentUser(); if(!user) return toast('Log in to save items', 'error'); let favs = getFavs(); if(favs.includes(id)) { favs = favs.filter(f => f !== id); toast('Removed'); } else { favs.push(id); toast('Saved ❤️'); } saveFavs(favs); renderHome(); }
+function toggleFav(id) {
+  const user = currentUser();
+  if (!user) return toast('Log in to save items', 'error');
+  let favs = getFavs();
+  if (favs.includes(id)) { favs = favs.filter(f => f !== id); toast('Removed'); }
+  else { favs.push(id); toast('Saved ❤️'); }
+  saveFavs(favs);
+  drawHomeGrid();
+}
 
-function openItem(id){
-  let item = getListings().find(l => l.id === id); if(!item) return;
+function openItem(id) {
+  const listings = getListings();
+  const item = listings.find(l => l.id === id);
+  if (!item) return;
   item.views = (item.views || 0) + 1;
-  let listings = getListings(); const idx = listings.findIndex(l => l.id === id); listings[idx].views = item.views; saveListings(listings);
+  saveListings(listings);
+  api('/api/listings/' + id + '/view', { method: 'POST' }).catch(() => {});
 
   const imgs = Array.isArray(item.image) ? item.image : [item.image, item.image];
-  const phone = String(item.contact || '').replace(/\D/g,''); const wa = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
-  const user = currentUser(); const isOwner = user && user.email === item.sellerEmail;
+  const phone = String(item.contact || '').replace(/\D/g, '');
+  const wa = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
+  const user = currentUser();
+  const isOwner = user && user.email === item.sellerEmail;
   const isFav = getFavs().includes(item.id);
-  let ownerActions = isOwner ? `<div style="display:flex; gap:9px; margin-top:9px;"><button class="btn btn-outline" style="flex:1" onclick="startEdit(${item.id})">✏️ Edit</button><button class="btn btn-danger" style="flex:1" onclick="deleteListing(${item.id})">🗑️ Delete</button></div>` : '';
+  const ownerActions = isOwner ? `<div style="display:flex; gap:9px; margin-top:9px;"><button class="btn btn-outline" style="flex:1" onclick="startEdit(${item.id})">✏️ Edit</button><button class="btn btn-danger" style="flex:1" onclick="deleteListing(${item.id})">🗑️ Delete</button></div>` : '';
 
   openModal(`
     <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;">
-      <img class="modal-img" src="${imgs[0]}" style="scroll-snap-align:start;min-width:100%;"><img class="modal-img" src="${imgs[1]}" style="scroll-snap-align:start;min-width:100%;">
+      <img class="modal-img" src="${imgs[0]}" style="scroll-snap-align:start;min-width:100%;"><img class="modal-img" src="${imgs[1] || imgs[0]}" style="scroll-snap-align:start;min-width:100%;">
     </div>
     <div class="modal-body">
       <div style="display:flex; justify-content:space-between; align-items:flex-start;"><div class="price-big">KES ${fmt(item.price)}</div>${!isOwner ? `<button class="btn btn-outline btn-sm" onclick="toggleFav(${item.id}); closeModal();">${isFav ? '❤️ Saved' : '🤍 Save'}</button>` : ''}</div>
       <h2>${esc(item.title)}</h2><p class="small muted">📍 ${esc(item.location)} · 👁️ ${item.views} views</p><p class="desc">${esc(item.description)}</p>
-      <div class="seller-row"><div class="avatar">${esc(initials(item.sellerName))}</div><div class="grow"><div class="seller-name">${esc(item.sellerName)}</div><div class="small muted">${isUserOnline(item.sellerEmail) ? 'Online' : 'Offline'}</div></div>${user && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="closeModal(); openChat('${item.sellerEmail}', '${esc(item.sellerName)}')">💬 Chat</button>` : ''}</div>
+      <div class="seller-row"><div class="avatar">${esc(initials(item.sellerName))}</div><div class="grow"><div class="seller-name">${esc(item.sellerName)}</div><div class="small muted">${isUserOnline(item.sellerEmail) ? 'Online' : 'Offline'}</div></div>${user && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="closeModal(); go('inbox'); openChat('${item.sellerEmail}', '${esc(item.sellerName)}')">💬 Chat</button>` : ''}</div>
       <div class="modal-actions"><a class="btn btn-primary" href="tel:${esc(phone)}">📞 Call</a><a class="btn btn-outline" href="https://wa.me/${esc(wa)}" target="_blank">💬 WhatsApp</a></div>
       ${ownerActions}
       <div style="display:flex; gap:9px; margin-top:9px;"><button class="btn btn-light" style="flex:1; background:var(--bg); color:var(--ink); border:1px solid var(--line);" onclick="shareItem('${esc(item.title)}', ${item.price}, '${esc(item.location)}')">🔗 Share</button><button class="btn btn-danger" style="flex:1;" onclick="closeModal()">Close</button></div>
     </div>
   `);
 }
-function shareItem(title, price, loc) { const text = `Check out this item on PurchGo!\n\n📦 ${title}\n💰 KES ${fmt(price)}\n📍 ${loc}`; if (navigator.share) { navigator.share({ title: 'PurchGo', text: text }).catch(()=>{}); } else { navigator.clipboard.writeText(text); toast('Copied to clipboard!'); } }
-function sellCta(){ const u = currentUser(); if(!u) return go('register'); cancelEdit(); go('post'); }
+
+function shareItem(title, price, loc) {
+  const text = `Check out this item on PurchGo!\n\n📦 ${title}\n💰 KES ${fmt(price)}\n📍 ${loc}\nhttps://purchgo.pages.dev/`;
+  if (navigator.share) navigator.share({ title: 'PurchGo', text }).catch(() => {});
+  else { navigator.clipboard.writeText(text); toast('Copied to clipboard!'); }
+}
+function sellCta() { const u = currentUser(); if (!u) return go('register'); cancelEdit(); go('post'); }
 async function shareApp() {
   const appUrl = 'https://purchgo.pages.dev/';
-  const shareData = {
-    title: 'PurchGo — Buy & Sell Marketplace',
-    text: '🛍️ Check out PurchGo! Buy and sell items easily. Posting is free.',
-    url: appUrl
-  };
-
+  const shareData = { title: 'PurchGo — Buy & Sell Marketplace', text: '🛍️ Check out PurchGo! Buy and sell items easily. Posting is free.', url: appUrl };
   if (navigator.share) {
-    try {
-      await navigator.share(shareData);
-      return;
-    } catch (err) {
-      if (err.name === 'AbortError') return;
-    }
+    try { await navigator.share(shareData); return; } catch (err) { if (err.name === 'AbortError') return; }
   }
-
   const waText = encodeURIComponent(shareData.text + '\n' + appUrl);
   openModal(`
     <div class="modal-body">
@@ -414,89 +606,297 @@ async function shareApp() {
     </div>
   `);
 }
-function renderOnline(){ const users = onlineUsers(); const box = $('onlineList'); if(!users.length){ box.innerHTML = `<p class="small muted center">Nobody online right now</p>`; return; } box.innerHTML = users.map(u => `<div class="row-item"><div class="avatar ${u.role === 'admin' ? 'admin' : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(u.email)}</div></div><span class="dot"></span></div>`).join(''); }
-</script>
-<script>
-let itemImages = { 1: null, 2: null }; let editModeId = null;
-function renderPostPage(){ 
-  const fee = getSettings().listingFee || 0; const box = $('feeNotice');
-  if(editModeId) { $('postPageTitle').textContent = "Edit Item"; $('submitBtn').textContent = "Update Listing"; $('cancelEditBtn').classList.remove('hidden'); box.classList.add('hidden'); } 
-  else { $('postPageTitle').textContent = "Post an item"; $('submitBtn').textContent = "Submit for approval"; $('cancelEditBtn').classList.add('hidden'); if(fee > 0){ box.className = 'notice warn'; box.innerHTML = `<strong>Listing fee: KES ${fmt(fee)}</strong>`; } else { box.className = 'notice ok'; box.innerHTML = `<strong>Posting is free 🎉</strong>`; } }
+
+function renderOnline() {
+  const users = onlineUsers();
+  const box = $('onlineList');
+  if (!users.length) { box.innerHTML = `<p class="small muted center">Nobody online right now</p>`; return; }
+  box.innerHTML = users.map(u => `<div class="row-item"><div class="avatar ${u.role === 'admin' ? 'admin' : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(u.email)}</div></div><span class="dot"></span></div>`).join('');
 }
+
+let itemImages = { 1: null, 2: null };
+let editModeId = null;
+function renderPostPage() {
+  const fee = getSettings().listingFee || 0;
+  const box = $('feeNotice');
+  if (editModeId) {
+    $('postPageTitle').textContent = 'Edit Item';
+    $('submitBtn').textContent = 'Update Listing';
+    $('cancelEditBtn').classList.remove('hidden');
+    box.classList.add('hidden');
+  } else {
+    $('postPageTitle').textContent = 'Post an item';
+    $('submitBtn').textContent = 'Submit for approval';
+    $('cancelEditBtn').classList.add('hidden');
+    box.classList.remove('hidden');
+    if (fee > 0) { box.className = 'notice warn'; box.innerHTML = `<strong>Listing fee: KES ${fmt(fee)}</strong>`; }
+    else { box.className = 'notice ok'; box.innerHTML = `<strong>Posting is free 🎉</strong>`; }
+  }
+}
+
 function handleImage(input, slot) {
-  const file = input.files && input.files[0]; if(!file) return;
+  const file = input.files && input.files[0];
+  if (!file) return;
   compressImage(file, (dataUrl) => {
     itemImages[slot] = dataUrl;
     $('uploadInner' + slot).innerHTML = `<img class="preview" src="${itemImages[slot]}" style="height:50px;object-fit:cover;">`;
   });
 }
-function submitItem(){
-  const user = currentUser(); if(!user) return go('login');
-  const title = $('pTitle').value.trim(); const price = $('pPrice').value; const location = $('pLocation').value.trim(); const contact = $('pContact').value.trim(); const desc = $('pDesc').value.trim(); const cat = $('pCategory').value;
-  if(!title || !price || !location || !contact || !desc) return toast('Please fill in all fields', 'error');
-  if(!editModeId && (!itemImages[1] || !itemImages[2])) return toast('Please upload BOTH Photo 1 and Photo 2', 'error');
-  
+
+function submitItem() {
+  const user = currentUser();
+  if (!user) return go('login');
+  const title = $('pTitle').value.trim();
+  const price = $('pPrice').value;
+  const location = $('pLocation').value.trim();
+  const contact = $('pContact').value.trim();
+  const desc = $('pDesc').value.trim();
+  if (!title || !price || !location || !contact || !desc) return toast('Please fill in all fields', 'error');
+  if (!editModeId && (!itemImages[1] || !itemImages[2])) return toast('Please upload BOTH Photo 1 and Photo 2', 'error');
+
   const fee = getSettings().listingFee || 0;
-  if(!editModeId && fee > 0){
+  if (!editModeId && fee > 0) {
     openModal(`<div class="modal-body"><h2>Confirm fee</h2><div class="pay-box"><div class="pay-amount">KES ${fmt(fee)}</div></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="__payNow()">Pay</button></div></div>`);
     window.__payNow = () => { closeModal(); toast('Paid ✅'); finalizePost(user, fee); };
-  } else { finalizePost(user, editModeId ? 0 : fee); }
-}
-function finalizePost(user, paid){
-  let listings = getListings();
-  if(editModeId) {
-    const idx = listings.findIndex(l => l.id === editModeId);
-    if(idx !== -1) {
-      listings[idx].title = $('pTitle').value.trim(); listings[idx].price = Number($('pPrice').value); listings[idx].location = $('pLocation').value.trim(); listings[idx].contact = $('pContact').value.trim(); listings[idx].description = $('pDesc').value.trim(); listings[idx].category = $('pCategory').value; listings[idx].status = 'pending'; 
-      if(itemImages[1]) listings[idx].image[0] = itemImages[1];
-      if(itemImages[2]) listings[idx].image[1] = itemImages[2];
-    }
-    toast('Updated! Awaiting re-approval ✅'); 
   } else {
-    listings.push({ id: Date.now(), title: $('pTitle').value.trim(), price: Number($('pPrice').value), location: $('pLocation').value.trim(), contact: $('pContact').value.trim(), description: $('pDesc').value.trim(), category: $('pCategory').value, image: [itemImages[1], itemImages[2]], status: 'pending', sellerEmail: user.email, sellerName: user.name, paid: paid, created: Date.now(), views: 0 });
-    toast('Submitted ✅'); 
+    finalizePost(user, editModeId ? 0 : fee);
   }
-  saveListings(listings); cancelEdit(); go('home');
 }
+
+async function finalizePost(user, paid) {
+  const btn = $('submitBtn');
+  if (btn) btn.disabled = true;
+  try {
+    if (editModeId) {
+      const existing = getListings().find(l => l.id === editModeId) || {};
+      const imgs = Array.isArray(existing.image) ? [...existing.image] : [existing.image, existing.image];
+      if (itemImages[1]) imgs[0] = itemImages[1];
+      if (itemImages[2]) imgs[1] = itemImages[2];
+
+      await api('/api/listings/' + editModeId, {
+        method: 'PUT',
+        body: JSON.stringify({
+          title: $('pTitle').value.trim(),
+          price: Number($('pPrice').value),
+          location: $('pLocation').value.trim(),
+          contact: $('pContact').value.trim(),
+          description: $('pDesc').value.trim(),
+          category: $('pCategory').value,
+          image: imgs,
+          status: 'pending'
+        })
+      });
+      toast('Updated! Awaiting re-approval ✅');
+    } else {
+      await api('/api/listings', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: $('pTitle').value.trim(),
+          price: Number($('pPrice').value),
+          location: $('pLocation').value.trim(),
+          contact: $('pContact').value.trim(),
+          description: $('pDesc').value.trim(),
+          category: $('pCategory').value,
+          image: [itemImages[1], itemImages[2]],
+          sellerEmail: user.email,
+          sellerName: user.name,
+          paid
+        })
+      });
+      toast('Submitted ✅');
+    }
+    cancelEdit();
+    go('home');
+  } catch (err) {
+    toast(err.message || 'Failed to save listing', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function startEdit(id) {
-  const item = getListings().find(l => l.id === id); if(!item) return;
+  const item = getListings().find(l => l.id === id);
+  if (!item) return;
   editModeId = id;
-  $('pTitle').value = item.title; $('pPrice').value = item.price; $('pLocation').value = item.location; $('pContact').value = item.contact; $('pDesc').value = item.description; $('pCategory').value = item.category || 'Electronics';
+  $('pTitle').value = item.title;
+  $('pPrice').value = item.price;
+  $('pLocation').value = item.location;
+  $('pContact').value = item.contact;
+  $('pDesc').value = item.description;
+  $('pCategory').value = item.category || 'Electronics';
   itemImages[1] = null; itemImages[2] = null;
   $('uploadInner1').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Keep Existing</div>`;
   $('uploadInner2').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Keep Existing</div>`;
-  closeModal(); go('post');
+  closeModal();
+  go('post');
 }
+
 function cancelEdit() {
-  editModeId = null; itemImages = { 1: null, 2: null };
-  ['pTitle','pPrice','pLocation','pContact','pDesc'].forEach(id => $(id).value = '');
+  editModeId = null;
+  itemImages = { 1: null, 2: null };
+  ['pTitle', 'pPrice', 'pLocation', 'pContact', 'pDesc'].forEach(id => $(id).value = '');
   $('pImage1').value = ''; $('pImage2').value = '';
   $('uploadInner1').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 1</div>`;
   $('uploadInner2').innerHTML = `<div class="ico">📷</div><div class="txt" style="font-size:0.8rem;">Photo 2</div>`;
   renderPostPage();
 }
-function deleteListing(id) { if(!confirm('Delete this listing permanently?')) return; saveListings(getListings().filter(l => l.id !== id)); toast('Listing deleted'); closeModal(); go('home'); }
+
+async function deleteListing(id) {
+  if (!confirm('Delete this listing permanently?')) return;
+  try {
+    await api('/api/listings/' + id, { method: 'DELETE' });
+    saveListings(getListings().filter(l => l.id !== id));
+    toast('Listing deleted');
+    closeModal();
+    go('home');
+  } catch (err) {
+    toast(err.message || 'Delete failed', 'error');
+  }
+}
 
 let newProfilePicData = null;
-function updateProfileAvatar(user) { const av = $('profileAvatar'); if (user.profilePic) { av.style.backgroundImage = `url(${user.profilePic})`; av.textContent = ''; } else { av.style.backgroundImage = 'none'; av.textContent = initials(user.name); } }
-function handleProfilePic(input) { const file = input.files[0]; if(!file) return; compressImage(file, (dataUrl) => { newProfilePicData = dataUrl; $('profileAvatar').style.backgroundImage = `url(${newProfilePicData})`; $('profileAvatar').textContent = ''; }); }
-function saveProfile() { const user = currentUser(); if(!user) return; const users = getUsers(); const idx = users.findIndex(u => u.email === user.email); if(idx === -1) return; users[idx].name = $('profName').value.trim(); users[idx].phone = $('profPhone').value.trim(); users[idx].location = $('profLocation').value.trim(); if(newProfilePicData) users[idx].profilePic = newProfilePicData; saveUsers(users); newProfilePicData = null; toast('Profile updated ✅'); updateNav(); go('home'); }
+function updateProfileAvatar(user) {
+  const av = $('profileAvatar');
+  if (user.profilePic) { av.style.backgroundImage = `url(${user.profilePic})`; av.textContent = ''; }
+  else { av.style.backgroundImage = 'none'; av.textContent = initials(user.name); }
+}
+function handleProfilePic(input) {
+  const file = input.files[0];
+  if (!file) return;
+  compressImage(file, (dataUrl) => {
+    newProfilePicData = dataUrl;
+    $('profileAvatar').style.backgroundImage = `url(${newProfilePicData})`;
+    $('profileAvatar').textContent = '';
+  });
+}
+async function saveProfile() {
+  const user = currentUser();
+  if (!user) return;
+  const payload = {
+    email: user.email,
+    name: $('profName').value.trim(),
+    phone: $('profPhone').value.trim(),
+    location: $('profLocation').value.trim()
+  };
+  if (newProfilePicData) payload.profilePic = newProfilePicData;
+  try {
+    const res = await api('/api/profile', { method: 'PUT', body: JSON.stringify(payload) });
+    const updated = Object.assign({}, user, payload, (res && res.user) || {});
+    write(K.current, updated);
+    newProfilePicData = null;
+    toast('Profile updated ✅');
+    updateNav();
+    go('home');
+  } catch (err) {
+    toast(err.message || 'Failed to update profile', 'error');
+  }
+}
+
+let activeChatEmail = null;
+function openChat(email, name) {
+  activeChatEmail = email;
+  $('inboxListView').classList.add('hidden');
+  $('inboxChatView').classList.remove('hidden');
+  $('chatHeaderName').textContent = name;
+  renderChat();
+}
+function closeChat() {
+  activeChatEmail = null;
+  $('inboxChatView').classList.add('hidden');
+  $('inboxListView').classList.remove('hidden');
+  renderInbox();
+}
+async function renderChat() {
+  const user = currentUser();
+  if (!user || !activeChatEmail) return;
+  try {
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(user.email));
+    if (Array.isArray(msgs)) saveMessages(msgs);
+  } catch (_) {}
+  const msgs = getMessages().filter(m => (m.sender === user.email && m.receiver === activeChatEmail) || (m.sender === activeChatEmail && m.receiver === user.email));
+  const box = $('chatBox');
+  if (!box) return;
+  box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender === user.email ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+async function sendMessage() {
+  const text = $('chatInput').value.trim();
+  if (!text) return;
+  const user = currentUser();
+  $('chatInput').value = '';
+  try {
+    await api('/api/messages', {
+      method: 'POST',
+      body: JSON.stringify({ sender: user.email, receiver: activeChatEmail, text })
+    });
+    renderChat();
+  } catch (err) {
+    toast(err.message || 'Message failed', 'error');
+  }
+}
+async function renderInbox() {
+  const user = currentUser();
+  if (!user) return;
+  try {
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(user.email));
+    if (Array.isArray(msgs)) saveMessages(msgs);
+  } catch (_) {}
+  const msgs = getMessages();
+  const contacts = new Set();
+  msgs.forEach(m => {
+    if (m.sender === user.email && m.receiver !== 'admin@purchgo.com') contacts.add(m.receiver);
+    if (m.receiver === user.email) contacts.add(m.sender);
+  });
+  let html = contacts.size === 0 ? '<p class="small muted center" style="padding:20px;">No messages yet.</p>' : '';
+  contacts.forEach(cEmail => {
+    const contactMsgs = msgs.filter(m => (m.sender === user.email && m.receiver === cEmail) || (m.sender === cEmail && m.receiver === user.email)).sort((a, b) => a.time - b.time);
+    const lastMsg = contactMsgs[contactMsgs.length - 1];
+    const uName = cEmail === 'admin@purchgo.com' ? 'Admin Support' : (getUsers().find(x => x.email === cEmail)?.name || cEmail);
+    html += `<div class="row-item" style="cursor:pointer;" onclick="openChat('${cEmail}', '${esc(uName)}')"><div class="avatar ${cEmail === 'admin@purchgo.com' ? 'admin' : ''}">${esc(initials(uName))}</div><div class="grow"><div class="nm">${esc(uName)}</div><div class="em">${esc(lastMsg.text)}</div></div></div>`;
+  });
+  $('inboxList').innerHTML = html;
+}
 </script>
 <script>
-function renderAdmin(){
-  const user = currentUser(); if(!user || user.role !== 'admin') return go('home');
-  const users = getUsers(); const listings = getListings(); const pending = listings.filter(l => l.status === 'pending'); const live = listings.filter(l => l.status === 'approved').sort((a,b) => b.created - a.created); const settings = getSettings();
-  const msgs = getMessages(); const chatters = new Set(); msgs.forEach(m => { if(m.receiver === 'admin@purchgo.com') chatters.add(m.sender); });
-  
+async function renderAdmin() {
+  const user = currentUser();
+  if (!user || user.role !== 'admin') return go('home');
+
+  try {
+    const [users, listings, settings, msgs] = await Promise.all([
+      api('/api/admin/users').catch(() => getUsers()),
+      api('/api/admin/listings').catch(() => getListings()),
+      api('/api/settings').catch(() => getSettings()),
+      api('/api/messages?user=' + encodeURIComponent(ADMIN.email)).catch(() => getMessages())
+    ]);
+    if (Array.isArray(users)) saveUsers(users);
+    if (Array.isArray(listings)) saveListings(listings);
+    if (settings) saveSettings(settings);
+    if (Array.isArray(msgs)) saveMessages(msgs);
+  } catch (_) {}
+
+  const users = getUsers();
+  const listings = getListings();
+  const pending = listings.filter(l => l.status === 'pending');
+  const live = listings.filter(l => l.status === 'approved').sort((a, b) => (b.created || 0) - (a.created || 0));
+  const settings = getSettings();
+  const msgs = getMessages();
+  const chatters = new Set();
+  msgs.forEach(m => { if (m.receiver === 'admin@purchgo.com') chatters.add(m.sender); });
+
   $('adminStats').innerHTML = `<div class="stat"><div class="n">${users.length}</div><div class="l">Users</div></div><div class="stat blue"><div class="n">${onlineUsers().length}</div><div class="l">Online</div></div><div class="stat amber"><div class="n">${pending.length}</div><div class="l">Pending</div></div><div class="stat"><div class="n">${live.length}</div><div class="l">Live</div></div>`;
-  
+
   $('adminInboxList').innerHTML = chatters.size === 0 ? `<p class="small muted center">No messages.</p>` : Array.from(chatters).map(email => {
-    const u = getUsers().find(x => x.email === email) || { name: 'Unknown' };
+    const u = users.find(x => x.email === email) || { name: email };
     return `<div class="row-item" style="cursor:pointer;" onclick="openAdminChat('${email}', '${esc(u.name)}')"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(email)}</div></div><button class="btn btn-primary btn-sm">Reply</button></div>`;
   }).join('');
 
-  $('feeInput').value = settings.listingFee || 0; $('announceInput').value = settings.announcement || '';
-  $('pendingListings').innerHTML = !pending.length ? `<p class="small muted center">No pending</p>` : pending.map(item => { const imgs = Array.isArray(item.image) ? item.image : [item.image]; return `<div class="pending-item"><img src="${imgs[0]}"><div class="info"><div class="t">${esc(item.title)}</div><div class="small muted">KES ${fmt(item.price)}</div><div class="actions"><button class="btn btn-primary btn-sm" onclick="approveListing(${item.id})">Approve</button><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Reject</button></div></div></div>`; }).join('');
+  $('feeInput').value = settings.listingFee || 0;
+  $('announceInput').value = settings.announcement || '';
+  $('pendingListings').innerHTML = !pending.length ? `<p class="small muted center">No pending</p>` : pending.map(item => {
+    const imgs = Array.isArray(item.image) ? item.image : [item.image];
+    return `<div class="pending-item"><img src="${imgs[0]}"><div class="info"><div class="t">${esc(item.title)}</div><div class="small muted">KES ${fmt(item.price)} · ${esc(item.sellerName || '')}</div><div class="actions"><button class="btn btn-primary btn-sm" onclick="approveListing(${item.id})">Approve</button><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Reject</button></div></div></div>`;
+  }).join('');
   $('liveListings').innerHTML = !live.length ? `<p class="small muted center">No live</p>` : live.map(item => `<div class="row-item"><div class="grow"><div class="nm">${esc(item.title)}</div><div class="em">KES ${fmt(item.price)}</div></div><button class="btn btn-danger btn-sm" onclick="rejectListing(${item.id})">Remove</button></div>`).join('');
   $('usersList').innerHTML = users.map(u => `<div class="row-item" style="cursor:pointer;" onclick="openUserAdmin('${esc(u.email)}')"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)} ${u.badge ? `<span class="badge-award">${esc(u.badge)}</span>` : ''} ${u.banned ? `<span class="ban-badge">BANNED</span>` : ''}</div><div class="em">${esc(u.email)}</div></div><button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); openUserAdmin('${esc(u.email)}')">Manage</button></div>`).join('');
 }
@@ -504,436 +904,165 @@ function renderAdmin(){
 let activeAdminChatEmail = null;
 function openAdminChat(email, name) {
   activeAdminChatEmail = email;
-  $('adminInboxList').classList.add('hidden'); $('adminChatView').classList.remove('hidden'); $('adminChatHeaderName').textContent = name;
+  $('adminInboxList').classList.add('hidden');
+  $('adminChatView').classList.remove('hidden');
+  $('adminChatHeaderName').textContent = name;
   renderAdminChat();
 }
-function closeAdminChat() { activeAdminChatEmail = null; $('adminInboxList').classList.remove('hidden'); $('adminChatView').classList.add('hidden'); renderAdmin(); }
-function renderAdminChat() {
-  const user = currentUser(); if(!activeAdminChatEmail) return;
+function closeAdminChat() {
+  activeAdminChatEmail = null;
+  $('adminInboxList').classList.remove('hidden');
+  $('adminChatView').classList.add('hidden');
+  renderAdmin();
+}
+async function renderAdminChat() {
+  const user = currentUser();
+  if (!activeAdminChatEmail) return;
+  try {
+    const msgs = await api('/api/messages?user=' + encodeURIComponent(ADMIN.email));
+    if (Array.isArray(msgs)) saveMessages(msgs);
+  } catch (_) {}
   const msgs = getMessages().filter(m => (m.sender === user.email && m.receiver === activeAdminChatEmail) || (m.sender === activeAdminChatEmail && m.receiver === user.email));
-  const box = $('adminChatBox'); if(!box) return;
+  const box = $('adminChatBox');
+  if (!box) return;
   box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender === user.email ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
-function sendAdminMessage() { const text = $('adminChatInput').value.trim(); if(!text) return; const msgs = getMessages(); msgs.push({ sender: 'admin@purchgo.com', receiver: activeAdminChatEmail, text: text, time: Date.now() }); saveMessages(msgs); $('adminChatInput').value = ''; renderAdminChat(); }
+async function sendAdminMessage() {
+  const text = $('adminChatInput').value.trim();
+  if (!text) return;
+  $('adminChatInput').value = '';
+  try {
+    await api('/api/messages', {
+      method: 'POST',
+      body: JSON.stringify({ sender: ADMIN.email, receiver: activeAdminChatEmail, text })
+    });
+    renderAdminChat();
+  } catch (err) {
+    toast(err.message || 'Reply failed', 'error');
+  }
+}
 
 function openUserAdmin(email) {
-  const u = getUsers().find(x => x.email === email); if(!u) return;
+  const u = getUsers().find(x => x.email === email);
+  if (!u) return;
   openModal(`<div class="modal-body"><div class="center" style="margin-bottom:15px;"><div class="avatar" style="width:60px;height:60px;margin:0 auto 10px;">${esc(initials(u.name))}</div><h2>${esc(u.name)}</h2><p class="small muted">${esc(u.email)}</p></div><div style="display:flex; flex-direction:column; gap:8px;"><button class="btn btn-outline btn-block" onclick="awardBadge('${u.email}')">🏅 Award Badge</button><button class="btn btn-warn btn-block" onclick="toggleBan('${u.email}')">${u.banned ? '✅ Unban User' : '🚫 Ban User'}</button><button class="btn btn-danger btn-block" onclick="removeUser('${u.email}')">🗑️ Delete Account</button></div></div>`);
 }
-function awardBadge(email) { const chosen = prompt("Badge name:", "Verified"); if(!chosen) return; const users = getUsers(); const u = users.find(x => x.email === email); if(u) { u.badge = chosen; saveUsers(users); toast('Badge awarded!'); closeModal(); renderAdmin(); } }
-function toggleBan(email) { const users = getUsers(); const u = users.find(x => x.email === email); if(u) { u.banned = !u.banned; saveUsers(users); toast(u.banned ? 'Banned' : 'Unbanned'); closeModal(); renderAdmin(); } }
-function removeUser(email) { if(!confirm('Delete account?')) return; saveUsers(getUsers().filter(u => u.email !== email)); dropPresence(email); toast('Deleted'); closeModal(); renderAdmin(); }
-function approveListing(id){ const l = getListings(); const i = l.find(x => x.id === id); if(i) { i.status = 'approved'; saveListings(l); toast('Approved ✅'); renderAdmin(); } }
-function rejectListing(id){ saveListings(getListings().filter(l => l.id !== id)); toast('Removed'); renderAdmin(); }
-function saveFee(){ const s = getSettings(); s.listingFee = Number($('feeInput').value) || 0; saveSettings(s); toast('Fee updated'); renderAdmin(); }
-function publishAnnouncement(){ const s = getSettings(); s.announcement = $('announceInput').value.trim(); saveSettings(s); toast('Published'); renderAdmin(); }
-function clearAnnouncement(){ const s = getSettings(); s.announcement = ''; saveSettings(s); toast('Cleared'); renderAdmin(); }
-</script>
-<script>
-let activeChatEmail = null;
-function openChat(email, name) {
-  activeChatEmail = email; $('inboxListView').classList.add('hidden'); $('inboxChatView').classList.remove('hidden'); $('chatHeaderName').textContent = name; renderChat();
+async function awardBadge(email) {
+  const chosen = prompt('Badge name:', 'Verified');
+  if (!chosen) return;
+  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ badge: chosen }) });
+  toast('Badge awarded!'); closeModal(); renderAdmin();
 }
-function closeChat() { activeChatEmail = null; $('inboxChatView').classList.add('hidden'); $('inboxListView').classList.remove('hidden'); renderInbox(); }
-function renderChat() {
-  const user = currentUser(); if(!user || !activeChatEmail) return;
-  const msgs = getMessages().filter(m => (m.sender === user.email && m.receiver === activeChatEmail) || (m.sender === activeChatEmail && m.receiver === user.email));
-  const box = $('chatBox'); if(!box) return;
-  box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender === user.email ? 'me' : 'them'}">${esc(m.text)}</div>`).join('');
-  box.scrollTop = box.scrollHeight;
+async function toggleBan(email) {
+  const u = getUsers().find(x => x.email === email);
+  if (!u) return;
+  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ banned: !u.banned }) });
+  toast(!u.banned ? 'Banned' : 'Unbanned'); closeModal(); renderAdmin();
 }
-function sendMessage() {
-  const text = $('chatInput').value.trim(); if(!text) return; const user = currentUser(); const msgs = getMessages();
-  msgs.push({ sender: user.email, receiver: activeChatEmail, text: text, time: Date.now() }); saveMessages(msgs);
-  $('chatInput').value = ''; renderChat();
+async function removeUser(email) {
+  if (!confirm('Delete account?')) return;
+  await api('/api/admin/users/' + encodeURIComponent(email), { method: 'DELETE' });
+  dropPresence(email); toast('Deleted'); closeModal(); renderAdmin();
 }
-function renderInbox() {
-  const user = currentUser(); if(!user) return;
-  const msgs = getMessages(); const contacts = new Set();
-  msgs.forEach(m => { if(m.sender === user.email && m.receiver !== 'admin@purchgo.com') contacts.add(m.receiver); if(m.receiver === user.email) contacts.add(m.sender); });
-  let html = contacts.size === 0 ? '<p class="small muted center" style="padding:20px;">No messages yet.</p>' : '';
-  contacts.forEach(cEmail => {
-    const contactMsgs = msgs.filter(m => (m.sender === user.email && m.receiver === cEmail) || (m.sender === cEmail && m.receiver === user.email)).sort((a,b)=>a.time - b.time);
-    const lastMsg = contactMsgs[contactMsgs.length - 1]; const uName = cEmail === 'admin@purchgo.com' ? 'Admin Support' : (getUsers().find(x => x.email === cEmail)?.name || cEmail);
-    html += `<div class="row-item" style="cursor:pointer;" onclick="openChat('${cEmail}', '${esc(uName)}')"><div class="avatar ${cEmail === 'admin@purchgo.com' ? 'admin' : ''}">${esc(initials(uName))}</div><div class="grow"><div class="nm">${esc(uName)}</div><div class="em">${esc(lastMsg.text)}</div></div></div>`;
-  });
-  $('inboxList').innerHTML = html;
+async function approveListing(id) {
+  await api('/api/admin/listings/' + id, { method: 'PUT', body: JSON.stringify({ status: 'approved' }) });
+  toast('Approved ✅'); renderAdmin();
 }
-</script>
-<script>
-setInterval(() => { 
-  heartbeat(); updateOnlineBadge(); 
-  if(!$('page-online').classList.contains('hidden')) renderOnline(); 
-  if(!$('page-admin').classList.contains('hidden')) { renderAdmin(); if(activeAdminChatEmail) renderAdminChat(); } 
-  if(!$('page-inbox').classList.contains('hidden') && activeChatEmail) renderChat(); 
-}, 10000);
+async function rejectListing(id) {
+  await api('/api/listings/' + id, { method: 'DELETE' });
+  toast('Removed'); renderAdmin();
+}
 
-(function init(){ 
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); }); 
-  updateNav(); heartbeat(); go('home'); 
+setInterval(() => {
+  heartbeat();
+  if (!$('page-online').classList.contains('hidden')) renderOnline();
+  if (!$('page-admin').classList.contains('hidden')) {
+    renderAdmin();
+    if (activeAdminChatEmail) renderAdminChat();
+  }
+  if (!$('page-inbox').classList.contains('hidden') && activeChatEmail) renderChat();
+}, 12000);
+
+(function init() {
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  const saved = read(K.savedLogin, null);
+  if (saved && $('loginEmail')) {
+    $('loginEmail').value = saved.email || '';
+    $('loginPassword').value = saved.password || '';
+  }
+  updateNav();
+  heartbeat();
+  go('home');
 })();
 </script>
-<!-- PURCHGO FINAL FIX: LIVELY ANIMATIONS + ANNOUNCEMENT DRAFT PROTECTION -->
+
 <style>
-  @keyframes announceSlide {
-    0% { opacity: 0; transform: translateY(-10px) scale(.98); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes announcePulse {
-    0%, 100% { box-shadow: 0 4px 16px rgba(212,175,55,.18), 0 0 0 0 rgba(212,175,55,.35); }
-    50% { box-shadow: 0 10px 28px rgba(212,175,55,.36), 0 0 0 8px rgba(212,175,55,0); }
-  }
-  @keyframes megaphoneWave {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(-14deg) scale(1.14); }
-    50% { transform: rotate(10deg) scale(1.1); }
-    75% { transform: rotate(-6deg) scale(1.08); }
-  }
-  @keyframes announceShine {
-    0% { left: -60%; }
-    35%, 100% { left: 130%; }
-  }
-  @keyframes btnShimmer {
-    0% { left: -100%; }
-    45%, 100% { left: 140%; }
-  }
-  @keyframes floatPanel {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
-  }
-  @keyframes liveGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(14,156,94,.4); }
-    50% { box-shadow: 0 0 18px 4px rgba(14,156,94,.55); }
-  }
-  #announcement, .announce {
-    position: relative !important;
-    overflow: hidden !important;
-    border-left: 5px solid #D4AF37 !important;
-    animation: announceSlide .45s cubic-bezier(.4,0,.2,1), announcePulse 2.6s ease-in-out infinite !important;
-  }
-  #announcement::after, .announce::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -60%;
-    width: 45%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
-    transform: skewX(-20deg);
-    animation: announceShine 3.8s infinite;
-    pointer-events: none;
-  }
-  #announcement strong::before, .announce .ico {
-    display: inline-block;
-    content: "📢";
-    animation: megaphoneWave 1.6s ease-in-out infinite;
-    margin-right: 4px;
-  }
-  .panel {
-    animation: floatPanel 5s ease-in-out infinite !important;
-    transition: border-color .25s, box-shadow .25s !important;
-  }
+  @keyframes announceSlide { 0% { opacity: 0; transform: translateY(-10px) scale(.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes announcePulse { 0%, 100% { box-shadow: 0 4px 16px rgba(212,175,55,.18), 0 0 0 0 rgba(212,175,55,.35); } 50% { box-shadow: 0 10px 28px rgba(212,175,55,.36), 0 0 0 8px rgba(212,175,55,0); } }
+  @keyframes megaphoneWave { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-14deg) scale(1.14); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-6deg) scale(1.08); } }
+  @keyframes announceShine { 0% { left: -60%; } 35%, 100% { left: 130%; } }
+  @keyframes btnShimmer { 0% { left: -100%; } 45%, 100% { left: 140%; } }
+  @keyframes floatPanel { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  @keyframes liveGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(14,156,94,.4); } 50% { box-shadow: 0 0 18px 4px rgba(14,156,94,.55); } }
+  #announcement, .announce { position: relative !important; overflow: hidden !important; border-left: 5px solid #D4AF37 !important; animation: announceSlide .45s cubic-bezier(.4,0,.2,1), announcePulse 2.6s ease-in-out infinite !important; }
+  #announcement::after, .announce::after { content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); animation: announceShine 3.8s infinite; pointer-events: none; }
+  #announcement strong::before, .announce .ico { display: inline-block; content: "📢"; animation: megaphoneWave 1.6s ease-in-out infinite; margin-right: 4px; }
+  .panel { animation: floatPanel 5s ease-in-out infinite !important; transition: border-color .25s, box-shadow .25s !important; }
   .panel:nth-child(odd) { animation-delay: .6s !important; }
-  .panel:hover {
-    border-color: rgba(212,175,55,.45) !important;
-    box-shadow: 0 8px 26px rgba(10,124,74,.16) !important;
-  }
-  .btn-primary {
-    position: relative !important;
-    overflow: hidden !important;
-  }
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
-    animation: btnShimmer 3s infinite;
-    pointer-events: none;
-  }
-  #announceInput:focus {
-    border-color: #D4AF37 !important;
-    box-shadow: 0 0 0 4px rgba(212,175,55,.2), 0 0 18px rgba(14,156,94,.25) !important;
-    animation: liveGlow 1.8s infinite !important;
-  }
-  .save-status {
-    font-size: .76rem;
-    margin-top: 8px;
-    color: #0E9C5E;
-    font-weight: 700;
-    min-height: 1.1em;
-  }
+  .panel:hover { border-color: rgba(212,175,55,.45) !important; box-shadow: 0 8px 26px rgba(10,124,74,.16) !important; }
+  .btn-primary { position: relative !important; overflow: hidden !important; }
+  .btn-primary::after { content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent); animation: btnShimmer 3s infinite; pointer-events: none; }
+  #announceInput:focus { border-color: #D4AF37 !important; box-shadow: 0 0 0 4px rgba(212,175,55,.2), 0 0 18px rgba(14,156,94,.25) !important; animation: liveGlow 1.8s infinite !important; }
+  .save-status { font-size: .76rem; margin-top: 8px; color: #0E9C5E; font-weight: 700; min-height: 1.1em; }
   body.dark-mode .save-status { color: #D4AF37; }
+  .loc-bar { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); overflow-x: auto; scrollbar-width: none; }
+  .loc-bar::-webkit-scrollbar { display: none; }
+  .loc-chip { flex: 0 0 auto; background: var(--green-soft); color: var(--green-dark); font-size: .78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  body.dark-mode .loc-chip { background: #132B20; color: #7EE2AD; }
+  .loc-more { flex: 0 0 auto; margin-left: auto; background: var(--green); color: #fff; border: none; padding: 6px 12px; border-radius: 10px; font-size: .78rem; font-weight: 800; cursor: pointer; }
+  .loc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .loc-bar-fill { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--gold)); margin-top: 4px; }
+  .client-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 </style>
+
 <script>
-(function(){
-  const ADMIN_TOKEN_FALLBACK = 'pg-admin-token-Edwin-1990';
+(function () {
   let adminDirty = false;
-
-  // 1. Replace "Home" category with "Events" automatically
-  document.querySelectorAll('.filter-btn, select option').forEach(el => {
-    if (el.textContent.includes('Home') || el.value === 'Home') {
-      el.textContent = el.tagName === 'OPTION' ? '🎉 Events' : '🎉 Events';
-      el.value = 'Events';
-      if (el.getAttribute && el.getAttribute('onclick')) {
-        el.setAttribute('onclick', "setCategory('Events')");
-      }
-    }
-  });
-
-  // 2. Ensure status lines exist under Admin buttons
   function ensureStatusEls() {
     const feeBtn = document.querySelector('button[onclick*="saveFee"]');
     if (feeBtn && !document.getElementById('feeSaveStatus')) {
-      const p = document.createElement('p');
-      p.id = 'feeSaveStatus';
-      p.className = 'save-status';
-      feeBtn.parentNode.appendChild(p);
+      const p = document.createElement('p'); p.id = 'feeSaveStatus'; p.className = 'save-status'; feeBtn.parentNode.appendChild(p);
     }
     const pubBtn = document.querySelector('button[onclick*="publishAnnouncement"]');
     if (pubBtn && !document.getElementById('annSaveStatus')) {
-      const p = document.createElement('p');
-      p.id = 'annSaveStatus';
-      p.className = 'save-status';
-      pubBtn.parentNode.appendChild(p);
+      const p = document.createElement('p'); p.id = 'annSaveStatus'; p.className = 'save-status'; pubBtn.parentNode.appendChild(p);
     }
   }
-
-  // 3. Track typing so auto-refresh never wipes your text
   function bindDraftTracking() {
     ['feeInput', 'announceInput'].forEach(id => {
       const el = document.getElementById(id);
       if (!el || el.dataset.pgBound) return;
       el.dataset.pgBound = '1';
-      el.addEventListener('input', () => {
-        adminDirty = true;
-        if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value);
-      });
-      el.addEventListener('focus', () => {
-        adminDirty = true;
-        if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value);
-      });
+      el.addEventListener('input', () => { adminDirty = true; if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value); });
+      el.addEventListener('focus', () => { adminDirty = true; if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value); });
     });
   }
-
-  // 4. Safe renderAdmin wrapper that preserves drafts
-  const origRenderAdmin = window.renderAdmin;
-  window.renderAdmin = async function() {
-    ensureStatusEls();
-    bindDraftTracking();
-
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const savedAnn = annEl ? annEl.value : '';
-    const savedFee = feeEl ? feeEl.value : '';
-    const focused = document.activeElement;
-    const annFocused = focused === annEl;
-    const feeFocused = focused === feeEl;
-    const draftAnn = localStorage.getItem('pg_ann_draft');
-
-    const res = origRenderAdmin ? await origRenderAdmin() : null;
-
-    if (annEl && (adminDirty || annFocused || (draftAnn !== null && draftAnn !== ''))) {
-      annEl.value = adminDirty || annFocused ? savedAnn : draftAnn;
-    }
-    if (feeEl && (adminDirty || feeFocused)) {
-      feeEl.value = savedFee;
-    }
-    if (annEl && annEl.value.trim()) {
-      const box = document.getElementById('announcement');
-      const txt = document.getElementById('announcementText');
-      if (box && txt) {
-        txt.textContent = annEl.value.trim();
-        box.classList.remove('hidden');
-      }
-    }
-  };
-
-  // 5. Safe settings save (API + localStorage fallback)
-  async function saveSettingsSafe(fee, announcement) {
-    try {
-      localStorage.setItem('pg_settings', JSON.stringify({
-        listingFee: Number(fee) || 0,
-        announcement: announcement || ''
-      }));
-      localStorage.setItem('pg_announcement', announcement || '');
-      localStorage.setItem('pg_ann_draft', announcement || '');
-    } catch(e) {}
-
-    const token = (function(){
-      try { return localStorage.getItem('pg_token') || ''; } catch(e) { return ''; }
-    })();
-
-    const apiUrl = (window.API_URL || 'https://purchgo.edwin-kereu.workers.dev').replace(/\/$/, '');
-    try {
-      let r = await fetch(apiUrl + '/api/settings', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Admin-Token': token || ADMIN_TOKEN_FALLBACK
-        },
-        body: JSON.stringify({
-          listingFee: Number(fee) || 0,
-          announcement: announcement || ''
-        })
-      });
-      if (r.status === 401) {
-        r = await fetch(apiUrl + '/api/settings', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Admin-Token': ADMIN_TOKEN_FALLBACK
-          },
-          body: JSON.stringify({
-            listingFee: Number(fee) || 0,
-            announcement: announcement || ''
-          })
-        });
-      }
-      if (r.ok) {
-        try { localStorage.setItem('pg_token', ADMIN_TOKEN_FALLBACK); } catch(e) {}
-      }
-    } catch(e) {}
-  }
-
-  window.publishAnnouncement = async function() {
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const text = annEl ? annEl.value.trim() : '';
-    if (!text) return typeof toast === 'function' ? toast('Write something first', 'error') : alert('Write something first');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const st = document.getElementById('annSaveStatus');
-    if (st) st.textContent = 'Publishing...';
-
-    await saveSettingsSafe(fee, text);
-
-    if (annEl) annEl.value = text;
-    adminDirty = false;
-    const box = document.getElementById('announcement');
-    const txt = document.getElementById('announcementText');
-    if (box && txt) {
-      txt.textContent = text;
-      box.classList.remove('hidden');
-    }
-    if (st) st.textContent = 'Published ✓';
-    if (typeof toast === 'function') toast('Announcement published 📢');
-  };
-
-  window.saveFee = async function() {
-    const annEl = document.getElementById('announceInput');
-    const feeEl = document.getElementById('feeInput');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const text = annEl ? annEl.value.trim() : '';
-    const st = document.getElementById('feeSaveStatus');
-    if (st) st.textContent = 'Saving...';
-
-    await saveSettingsSafe(fee, text);
-
-    adminDirty = false;
-    if (st) st.textContent = 'Saved ✓';
-    if (typeof toast === 'function') toast('Settings saved ✅');
-  };
-
-  window.clearAnnouncement = async function() {
-    const feeEl = document.getElementById('feeInput');
-    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
-    const st = document.getElementById('annSaveStatus');
-    if (st) st.textContent = 'Clearing...';
-
-    await saveSettingsSafe(fee, '');
-
-    const annEl = document.getElementById('announceInput');
-    if (annEl) annEl.value = '';
-    adminDirty = false;
-    const box = document.getElementById('announcement');
-    if (box) box.classList.add('hidden');
-    if (st) st.textContent = 'Cleared ✓';
-    if (typeof toast === 'function') toast('Announcement cleared');
-  };
-
-  ensureStatusEls();
-  bindDraftTracking();
-})();
-</script>
-<style>
-  .loc-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow-sm);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .loc-bar::-webkit-scrollbar { display: none; }
-  .loc-chip {
-    flex: 0 0 auto;
-    background: var(--green-soft);
-    color: var(--green-dark);
-    font-size: .78rem;
-    font-weight: 800;
-    padding: 5px 11px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  body.dark-mode .loc-chip { background: #132B20; color: #7EE2AD; }
-  .loc-more {
-    flex: 0 0 auto;
-    margin-left: auto;
-    background: var(--green);
-    color: #fff;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 10px;
-    font-size: .78rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .loc-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
-  }
-  .loc-bar-fill {
-    height: 6px;
-    border-radius: 6px;
-    background: linear-gradient(90deg, var(--green), var(--gold));
-    margin-top: 4px;
-  }
-  .client-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-  }
-</style>
-<script>
-(function(){
-  const API = 'https://purchgo.edwin-kereu.workers.dev';
-  const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
-
-  // Hide the old bulky "Users by Location" panel to prevent congestion
   function hideOldLocationPanel() {
     document.querySelectorAll('.panel').forEach(p => {
-      if (p.querySelector('#locationStats') || p.textContent.includes('Users by Location')) {
-        p.style.display = 'none';
-      }
+      if (p.querySelector('#locationStats') || p.textContent.includes('Users by Location')) p.style.display = 'none';
     });
   }
-
-  // Ensure a compact location bar exists right under admin stats
-  function ensureLocBar() {
+  function cleanLoc(loc) {
+    const s = String(loc || '').trim();
+    if (!s || s.toLowerCase() === 'unknown' || s.toLowerCase() === 'not set') return 'Not set';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function refreshLocationTracker() {
+    hideOldLocationPanel();
     const adminPage = document.getElementById('page-admin');
     const stats = document.getElementById('adminStats');
-    if (!adminPage || !stats) return null;
+    if (!adminPage || !stats) return;
     let bar = document.getElementById('compactLocBar');
     if (!bar) {
       bar = document.createElement('div');
@@ -941,205 +1070,111 @@ setInterval(() => {
       bar.className = 'loc-bar';
       stats.parentNode.insertBefore(bar, stats.nextSibling);
     }
-    return bar;
-  }
-
-  // Get all users from Cloudflare API, fallback to localStorage
-  async function fetchAllUsers() {
-    try {
-      const token = localStorage.getItem('pg_token') || ADMIN_TOKEN;
-      let r = await fetch(API + '/api/admin/users', {
-        headers: { 'X-Admin-Token': token }
-      });
-      if (r.status === 401) {
-        r = await fetch(API + '/api/admin/users', {
-          headers: { 'X-Admin-Token': ADMIN_TOKEN }
-        });
-      }
-      if (r.ok) {
-        const list = await r.json();
-        if (Array.isArray(list) && list.length) return list;
-      }
-    } catch(e) {}
-    // Fallback to localStorage users if present
-    try {
-      if (typeof getUsers === 'function') return getUsers() || [];
-    } catch(e) {}
-    return [];
-  }
-
-  // Normalize location names
-  function cleanLoc(loc) {
-    const s = String(loc || '').trim();
-    if (!s || s.toLowerCase() === 'unknown' || s.toLowerCase() === 'not set') return 'Not set';
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-
-  // Render compact location bar + update location stats
-  async function refreshLocationTracker() {
-    hideOldLocationPanel();
-    const bar = ensureLocBar();
-    if (!bar) return;
-
-    const users = await fetchAllUsers();
+    const users = getUsers();
     const counts = {};
-    users.forEach(u => {
-      const loc = cleanLoc(u.location);
-      counts[loc] = (counts[loc] || 0) + 1;
-    });
-
-    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
-    if (!sorted.length) {
-      bar.innerHTML = `<span class="small muted">📍 No client locations yet</span>`;
-      return;
-    }
-
-    const top = sorted.slice(0, 3).map(([loc, n]) =>
-      `<span class="loc-chip">📍 ${loc} (${n})</span>`
-    ).join('');
-
-    bar.innerHTML = `${top}
-      <button class="loc-more" onclick="window.openLocationModal()">
-        View All (${users.length}) →
-      </button>`;
-
-    // Also update hidden #locationStats just in case
-    const oldStats = document.getElementById('locationStats');
-    if (oldStats) {
-      oldStats.innerHTML = sorted.map(([loc, n]) =>
-        `<div style="padding:6px 0">📍 ${loc}: <strong>${n}</strong></div>`
-      ).join('');
-    }
+    users.forEach(u => { const loc = cleanLoc(u.location); counts[loc] = (counts[loc] || 0) + 1; });
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    if (!sorted.length) { bar.innerHTML = `<span class="small muted">📍 No client locations yet</span>`; return; }
+    const top = sorted.slice(0, 3).map(([loc, n]) => `<span class="loc-chip">📍 ${esc(loc)} (${n})</span>`).join('');
+    bar.innerHTML = `${top}<button class="loc-more" onclick="window.openLocationModal()">View All (${users.length}) →</button>`;
   }
 
-  // Open clean modal with location breakdown + clickable clients
-  window.openLocationModal = async function() {
-    const users = await fetchAllUsers();
+  window.openLocationModal = function () {
+    const users = getUsers();
     const counts = {};
-    users.forEach(u => {
-      const loc = cleanLoc(u.location);
-      counts[loc] = (counts[loc] || 0) + 1;
-    });
-    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+    users.forEach(u => { const loc = cleanLoc(u.location); counts[loc] = (counts[loc] || 0) + 1; });
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
     const max = sorted.length ? sorted[0][1] : 1;
-
     const rows = sorted.map(([loc, n]) => {
       const pct = Math.round((n / users.length) * 100);
       const width = Math.max(8, Math.round((n / max) * 100));
-      return `
-        <div class="loc-row" onclick="window.openLocationClients('${loc.replace(/'/g,"\\'")}')">
-          <div class="grow">
-            <div style="font-weight:800;font-size:.92rem">📍 ${loc}</div>
-            <div class="loc-bar-fill" style="width:${width}%"></div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-weight:900;color:var(--green)">${n}</div>
-            <div class="small muted">${pct}%</div>
-          </div>
-        </div>`;
+      return `<div class="loc-row" onclick="window.openLocationClients('${loc.replace(/'/g, "\\'")}')"><div class="grow"><div style="font-weight:800;font-size:.92rem">📍 ${esc(loc)}</div><div class="loc-bar-fill" style="width:${width}%"></div></div><div style="text-align:right"><div style="font-weight:900;color:var(--green)">${n}</div><div class="small muted">${pct}%</div></div></div>`;
     }).join('');
-
-    openModal(`
-      <div class="modal-body">
-        <h2 style="margin-bottom:6px">📍 Client Locations</h2>
-        <p class="small muted" style="margin-bottom:14px">Total registered clients: <strong>${users.length}</strong></p>
-        <div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No locations recorded</p>'}</div>
-        <button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button>
-      </div>
-    `);
+    openModal(`<div class="modal-body"><h2 style="margin-bottom:6px">📍 Client Locations</h2><p class="small muted" style="margin-bottom:14px">Total registered clients: <strong>${users.length}</strong></p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No locations recorded</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
   };
 
-  // Open clients in a specific location
-  window.openLocationClients = async function(loc) {
-    const users = await fetchAllUsers();
-    const list = users.filter(u => cleanLoc(u.location) === loc);
-    const rows = list.map(u => `
-      <div class="client-row">
-        <div class="avatar" style="${u.profilePic ? `background-image:url(${u.profilePic});color:transparent` : ''}">
-          ${(u.name || '?').slice(0,2).toUpperCase()}
-        </div>
-        <div class="grow">
-          <div style="font-weight:800;font-size:.88rem">${u.name || 'Client'}</div>
-          <div class="small muted">${u.email || ''} ${u.phone ? '· ' + u.phone : ''}</div>
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="closeModal(); if(typeof openAdminChat==='function') openAdminChat('${u.email}','${(u.name||'').replace(/'/g,"\\'")}')">💬</button>
-      </div>
-    `).join('');
-
-    openModal(`
-      <div class="modal-body">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2>📍 ${loc}</h2>
-          <button class="btn btn-outline btn-sm" onclick="window.openLocationModal()">← Back</button>
-        </div>
-        <p class="small muted" style="margin-bottom:10px">${list.length} client(s) in this location</p>
-        <div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No clients</p>'}</div>
-        <button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button>
-      </div>
-    `);
+  window.openLocationClients = function (loc) {
+    const list = getUsers().filter(u => cleanLoc(u.location) === loc);
+    const rows = list.map(u => `<div class="client-row"><div class="avatar" style="${u.profilePic ? `background-image:url(${u.profilePic});color:transparent` : ''}">${esc((u.name || '?').slice(0, 2).toUpperCase())}</div><div class="grow"><div style="font-weight:800;font-size:.88rem">${esc(u.name || 'Client')}</div><div class="small muted">${esc(u.email || '')} ${u.phone ? '· ' + esc(u.phone) : ''}</div></div><button class="btn btn-outline btn-sm" onclick="closeModal(); if(typeof openAdminChat==='function') openAdminChat('${u.email}','${(u.name || '').replace(/'/g, "\\'")}')">💬</button></div>`).join('');
+    openModal(`<div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2>📍 ${esc(loc)}</h2><button class="btn btn-outline btn-sm" onclick="window.openLocationModal()">← Back</button></div><p class="small muted" style="margin-bottom:10px">${list.length} client(s) in this location</p><div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No clients</p>'}</div><button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button></div>`);
   };
 
-  // Wrap renderAdmin so the compact tracker refreshes every time Admin opens/updates
-  const prevRenderAdmin = window.renderAdmin;
-  window.renderAdmin = async function() {
-    if (prevRenderAdmin) {
-      try { await prevRenderAdmin(); } catch(e) {}
-    }
+  const origRenderAdmin = window.renderAdmin;
+  window.renderAdmin = async function () {
+    ensureStatusEls();
+    bindDraftTracking();
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const savedAnn = annEl ? annEl.value : '';
+    const savedFee = feeEl ? feeEl.value : '';
+    const focused = document.activeElement;
+    if (origRenderAdmin) await origRenderAdmin();
+    if (annEl && (adminDirty || focused === annEl)) annEl.value = savedAnn;
+    if (feeEl && (adminDirty || focused === feeEl)) feeEl.value = savedFee;
     refreshLocationTracker();
   };
 
-  // Also refresh every 15s while on admin page
-  setInterval(() => {
-    const admin = document.getElementById('page-admin');
-    if (admin && !admin.classList.contains('hidden')) {
-      refreshLocationTracker();
-    }
-  }, 15000);
-
-  // Auto-detect location for logged-in user if their profile location is "Unknown"/blank
-  async function autoFillClientLocation() {
-    try {
-      const u = typeof currentUser === 'function' ? currentUser() : null;
-      if (!u || u.role === 'admin') return;
-      const loc = String(u.location || '').trim();
-      if (loc && loc.toLowerCase() !== 'unknown' && loc.toLowerCase() !== 'not set') return;
-
-      const r = await fetch('https://ipwho.is/');
-      const data = await r.json();
-      if (data && data.success && data.city) {
-        const detected = [data.city, data.region].filter(Boolean).join(', ');
-        u.location = detected;
-        if (typeof write === 'function') {
-          // update localStorage if using localStorage users
-          try {
-            const users = getUsers();
-            const i = users.findIndex(x => x.email === u.email);
-            if (i !== -1) { users[i].location = detected; saveUsers(users); }
-          } catch(e) {}
-        }
-        // update Cloudflare backend profile
-        fetch(API + '/api/profile', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: u.email,
-            name: u.name,
-            phone: u.phone || '',
-            location: detected
-          })
-        }).catch(()=>{});
-      }
-    } catch(e) {}
+  async function saveSettingsSafe(fee, announcement) {
+    const payload = { listingFee: Number(fee) || 0, announcement: announcement || '' };
+    saveSettings(payload);
+    localStorage.setItem('pg_ann_draft', payload.announcement);
+    await api('/api/settings', {
+      method: 'PUT',
+      headers: { 'X-Admin-Token': localStorage.getItem(K.token) || ADMIN.token },
+      body: JSON.stringify(payload)
+    });
   }
 
-  // Run auto-fill once on start and when Admin page opens
-  document.addEventListener('DOMContentLoaded', () => {
-    hideOldLocationPanel();
-    autoFillClientLocation();
-    setTimeout(refreshLocationTracker, 1500);
-  });
-})();
-</script>
-</body>
-</html>
+  window.publishAnnouncement = async function () {
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const text = annEl ? annEl.value.trim() : '';
+    if (!text) return toast('Write something first', 'error');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const st = document.getElementById('annSaveStatus');
+    if (st) st.textContent = 'Publishing...';
+    try {
+      await saveSettingsSafe(fee, text);
+      adminDirty = false;
+      $('announcementText').textContent = text;
+      $('announcement').classList.remove('hidden');
+      if (st) st.textContent = 'Published ✓';
+      toast('Announcement published 📢');
+    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
+  };
 
+  window.saveFee = async function () {
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const text = annEl ? annEl.value.trim() : '';
+    const st = document.getElementById('feeSaveStatus');
+    if (st) st.textContent = 'Saving...';
+    try {
+      await saveSettingsSafe(fee, text);
+      adminDirty = false;
+      if (st) st.textContent = 'Saved ✓';
+      toast('Settings saved ✅');
+    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
+  };
+
+  window.clearAnnouncement = async function () {
+    const feeEl = document.getElementById('feeInput');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const st = document.getElementById('annSaveStatus');
+    if (st) st.textContent = 'Clearing...';
+    try {
+      await saveSettingsSafe(fee, '');
+      if ($('announceInput')) $('announceInput').value = '';
+      adminDirty = false;
+      $('announcement').classList.add('hidden');
+      if (st) st.textContent = 'Cleared ✓';
+      toast('Announcement cleared');
+    } catch (e) { if (st) st.textContent = ''; toast(e.message, 'error'); }
+  };
+
+  ensureStatusEls();
+  bindDraftTracking();
+  hideOldLocationPanel();
+})();
+</scrip
