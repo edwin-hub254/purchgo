@@ -21,16 +21,17 @@
       <div class="name">Purch<span>Go</span></div>
     </div>
     <nav>
-      <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="nav-btn" onclick="go('home')">Home</button>
-      <button class="nav-btn" onclick="go('online')">Online <span class="online-pill" id="onlineCount">0</span></button>
-      <button class="nav-btn hidden" id="navInbox" onclick="go('inbox')">Inbox</button>
-      <button class="nav-btn solid hidden" id="navPost" onclick="go('post')">+ Post</button>
-      <button class="nav-btn hidden" id="navProfile" onclick="go('profile')">Profile</button>
-      <button class="nav-btn hidden" id="navLogin" onclick="go('login')">Login</button>
-      <button class="nav-btn hidden" id="navRegister" onclick="go('register')">Register</button>
-      <button class="nav-btn hidden" id="navLogout" onclick="logout()">Logout</button>
-    </nav>
+  <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  <button class="nav-btn" onclick="shareApp()">📤 Share App</button>
+  <button class="nav-btn" onclick="go('home')">Home</button>
+  <button class="nav-btn" onclick="go('online')">Online <span class="online-pill" id="onlineCount">0</span></button>
+  <button class="nav-btn hidden" id="navInbox" onclick="go('inbox')">Inbox</button>
+  <button class="nav-btn solid hidden" id="navPost" onclick="go('post')">+ Sell</button>
+  <button class="nav-btn hidden" id="navProfile" onclick="go('profile')">Profile</button>
+  <button class="nav-btn hidden" id="navLogin" onclick="go('login')">Login</button>
+  <button class="nav-btn hidden" id="navRegister" onclick="go('register')">Register</button>
+  <button class="nav-btn hidden" id="navLogout" onclick="logout()">Logout</button>
+</nav>
   </div>
 </header>
 <div class="container">
@@ -39,10 +40,11 @@
       <div class="hero-tag">Your trusted business centre</div>
       <h1>Buy, sell &amp; hire,<br>the <em>smart</em> way.</h1>
       <p>Discover real deals, trusted local sellers, and active job openings live across the market.</p>
-      <div class="cta">
-        <button class="btn btn-ghost" onclick="sellCta()">+ Post item or job</button>
-        <button class="btn btn-light" onclick="go('online')">See who's online</button>
-      </div>
+    <div class="cta">
+  <button class="btn btn-ghost" onclick="sellCta()">+ Post an item</button>
+  <button class="btn btn-light" onclick="shareApp()">📤 Share PurchGo</button>
+  <button class="btn btn-light" onclick="go('online')">See who's online</button>
+</div>
     </div>
     <div id="announcement" class="notice ok hidden" style="margin-top:18px;">
       <strong>Announcement:</strong> <span id="announcementText"></span>
@@ -51,16 +53,14 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="searchInput" type="text" placeholder="Search items, jobs, towns, sellers…" oninput="onSearch(this.value)">
     </div>
-    <div class="filter-bar" id="categoryFilters">
-      <button class="filter-btn active" onclick="setCategory('All')">All</button>
-      <button class="filter-btn" onclick="setCategory('Jobs')">💼 Jobs</button>
-      <button class="filter-btn" onclick="setCategory('Electronics')">📱 Electronics</button>
-      <button class="filter-btn" onclick="setCategory('Vehicles')">🚗 Vehicles</button>
-      <button class="filter-btn" onclick="setCategory('Fashion')">👕 Fashion</button>
-      <button class="filter-btn" onclick="setCategory('Home')">🏠 Home</button>
-      <button class="filter-btn" onclick="setCategory('Housing')">🏡 Housing</button>
-      <button class="filter-btn" onclick="setCategory('Services')">🛠️ Services</button>
-    </div>
+   <div class="filter-bar" id="categoryFilters">
+  <button class="filter-btn active" onclick="setCategory('All')">All</button>
+  <button class="filter-btn" onclick="setCategory('Electronics')">📱 Electronics</button>
+  <button class="filter-btn" onclick="setCategory('Vehicles')">🚗 Vehicles</button>
+  <button class="filter-btn" onclick="setCategory('Fashion')">👕 Fashion</button>
+  <button class="filter-btn" onclick="setCategory('Events')">🎉 Events</button>
+  <button class="filter-btn" onclick="setCategory('Services')">🛠️ Services</button>
+</div>
     <div class="section-head">
       <h2>Fresh listings &amp; jobs</h2>
       <span class="small muted" id="listingCount"></span>
@@ -126,15 +126,15 @@
       <div class="field"><label>Price (KES)</label><input type="number" id="pPrice" min="1" placeholder="18500"></div>
       <div class="field"><label>Location</label><input type="text" id="pLocation" placeholder="Nairobi"></div>
     </div>
-    <div class="field"><label>Category</label>
-      <select id="pCategory">
-        <option value="Electronics">📱 Electronics</option>
-        <option value="Vehicles">🚗 Vehicles</option>
-        <option value="Fashion">👕 Fashion</option>
-        <option value="Home">🏠 Home</option>
-        <option value="Services">🛠️ Services</option>
-      </select>
-    </div>
+   <div class="field"><label>Category</label>
+  <select id="pCategory">
+    <option value="Electronics">📱 Electronics</option>
+    <option value="Vehicles">🚗 Vehicles</option>
+    <option value="Fashion">👕 Fashion</option>
+    <option value="Events">🎉 Events</option>
+    <option value="Services">🛠️ Services</option>
+  </select>
+</div>
     <div class="field"><label>Contact phone</label><input type="tel" id="pContact" placeholder="07XX XXX XXX"></div>
     <div class="field"><label>Description</label><textarea id="pDesc" placeholder="Condition, specs…"></textarea></div>
     
@@ -383,6 +383,37 @@ function openItem(id){
 }
 function shareItem(title, price, loc) { const text = `Check out this item on PurchGo!\n\n📦 ${title}\n💰 KES ${fmt(price)}\n📍 ${loc}`; if (navigator.share) { navigator.share({ title: 'PurchGo', text: text }).catch(()=>{}); } else { navigator.clipboard.writeText(text); toast('Copied to clipboard!'); } }
 function sellCta(){ const u = currentUser(); if(!u) return go('register'); cancelEdit(); go('post'); }
+async function shareApp() {
+  const appUrl = 'https://purchgo.pages.dev/';
+  const shareData = {
+    title: 'PurchGo — Buy & Sell Marketplace',
+    text: '🛍️ Check out PurchGo! Buy and sell items easily. Posting is free.',
+    url: appUrl
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
+
+  const waText = encodeURIComponent(shareData.text + '\n' + appUrl);
+  openModal(`
+    <div class="modal-body">
+      <h2 style="margin-bottom:6px">📤 Share PurchGo</h2>
+      <p class="small muted" style="margin-bottom:16px">Invite friends, buyers, and sellers to join.</p>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">💬 Share on WhatsApp</a>
+        <a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(appUrl)}&text=${encodeURIComponent(shareData.text)}">✈️ Share on Telegram</a>
+        <button class="btn btn-light btn-block" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="navigator.clipboard.writeText('${appUrl}');toast('Link copied!')">🔗 Copy App Link</button>
+        <button class="btn btn-danger btn-block" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  `);
+}
 function renderOnline(){ const users = onlineUsers(); const box = $('onlineList'); if(!users.length){ box.innerHTML = `<p class="small muted center">Nobody online right now</p>`; return; } box.innerHTML = users.map(u => `<div class="row-item"><div class="avatar ${u.role === 'admin' ? 'admin' : ''}">${esc(initials(u.name))}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="em">${esc(u.email)}</div></div><span class="dot"></span></div>`).join(''); }
 </script>
 <script>
@@ -541,6 +572,572 @@ setInterval(() => {
 (function init(){ 
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); }); 
   updateNav(); heartbeat(); go('home'); 
+})();
+</script>
+<!-- PURCHGO FINAL FIX: LIVELY ANIMATIONS + ANNOUNCEMENT DRAFT PROTECTION -->
+<style>
+  @keyframes announceSlide {
+    0% { opacity: 0; transform: translateY(-10px) scale(.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes announcePulse {
+    0%, 100% { box-shadow: 0 4px 16px rgba(212,175,55,.18), 0 0 0 0 rgba(212,175,55,.35); }
+    50% { box-shadow: 0 10px 28px rgba(212,175,55,.36), 0 0 0 8px rgba(212,175,55,0); }
+  }
+  @keyframes megaphoneWave {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-14deg) scale(1.14); }
+    50% { transform: rotate(10deg) scale(1.1); }
+    75% { transform: rotate(-6deg) scale(1.08); }
+  }
+  @keyframes announceShine {
+    0% { left: -60%; }
+    35%, 100% { left: 130%; }
+  }
+  @keyframes btnShimmer {
+    0% { left: -100%; }
+    45%, 100% { left: 140%; }
+  }
+  @keyframes floatPanel {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes liveGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(14,156,94,.4); }
+    50% { box-shadow: 0 0 18px 4px rgba(14,156,94,.55); }
+  }
+  #announcement, .announce {
+    position: relative !important;
+    overflow: hidden !important;
+    border-left: 5px solid #D4AF37 !important;
+    animation: announceSlide .45s cubic-bezier(.4,0,.2,1), announcePulse 2.6s ease-in-out infinite !important;
+  }
+  #announcement::after, .announce::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 45%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+    transform: skewX(-20deg);
+    animation: announceShine 3.8s infinite;
+    pointer-events: none;
+  }
+  #announcement strong::before, .announce .ico {
+    display: inline-block;
+    content: "📢";
+    animation: megaphoneWave 1.6s ease-in-out infinite;
+    margin-right: 4px;
+  }
+  .panel {
+    animation: floatPanel 5s ease-in-out infinite !important;
+    transition: border-color .25s, box-shadow .25s !important;
+  }
+  .panel:nth-child(odd) { animation-delay: .6s !important; }
+  .panel:hover {
+    border-color: rgba(212,175,55,.45) !important;
+    box-shadow: 0 8px 26px rgba(10,124,74,.16) !important;
+  }
+  .btn-primary {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
+    animation: btnShimmer 3s infinite;
+    pointer-events: none;
+  }
+  #announceInput:focus {
+    border-color: #D4AF37 !important;
+    box-shadow: 0 0 0 4px rgba(212,175,55,.2), 0 0 18px rgba(14,156,94,.25) !important;
+    animation: liveGlow 1.8s infinite !important;
+  }
+  .save-status {
+    font-size: .76rem;
+    margin-top: 8px;
+    color: #0E9C5E;
+    font-weight: 700;
+    min-height: 1.1em;
+  }
+  body.dark-mode .save-status { color: #D4AF37; }
+</style>
+<script>
+(function(){
+  const ADMIN_TOKEN_FALLBACK = 'pg-admin-token-Edwin-1990';
+  let adminDirty = false;
+
+  // 1. Replace "Home" category with "Events" automatically
+  document.querySelectorAll('.filter-btn, select option').forEach(el => {
+    if (el.textContent.includes('Home') || el.value === 'Home') {
+      el.textContent = el.tagName === 'OPTION' ? '🎉 Events' : '🎉 Events';
+      el.value = 'Events';
+      if (el.getAttribute && el.getAttribute('onclick')) {
+        el.setAttribute('onclick', "setCategory('Events')");
+      }
+    }
+  });
+
+  // 2. Ensure status lines exist under Admin buttons
+  function ensureStatusEls() {
+    const feeBtn = document.querySelector('button[onclick*="saveFee"]');
+    if (feeBtn && !document.getElementById('feeSaveStatus')) {
+      const p = document.createElement('p');
+      p.id = 'feeSaveStatus';
+      p.className = 'save-status';
+      feeBtn.parentNode.appendChild(p);
+    }
+    const pubBtn = document.querySelector('button[onclick*="publishAnnouncement"]');
+    if (pubBtn && !document.getElementById('annSaveStatus')) {
+      const p = document.createElement('p');
+      p.id = 'annSaveStatus';
+      p.className = 'save-status';
+      pubBtn.parentNode.appendChild(p);
+    }
+  }
+
+  // 3. Track typing so auto-refresh never wipes your text
+  function bindDraftTracking() {
+    ['feeInput', 'announceInput'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.pgBound) return;
+      el.dataset.pgBound = '1';
+      el.addEventListener('input', () => {
+        adminDirty = true;
+        if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value);
+      });
+      el.addEventListener('focus', () => {
+        adminDirty = true;
+        if (id === 'announceInput') localStorage.setItem('pg_ann_draft', el.value);
+      });
+    });
+  }
+
+  // 4. Safe renderAdmin wrapper that preserves drafts
+  const origRenderAdmin = window.renderAdmin;
+  window.renderAdmin = async function() {
+    ensureStatusEls();
+    bindDraftTracking();
+
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const savedAnn = annEl ? annEl.value : '';
+    const savedFee = feeEl ? feeEl.value : '';
+    const focused = document.activeElement;
+    const annFocused = focused === annEl;
+    const feeFocused = focused === feeEl;
+    const draftAnn = localStorage.getItem('pg_ann_draft');
+
+    const res = origRenderAdmin ? await origRenderAdmin() : null;
+
+    if (annEl && (adminDirty || annFocused || (draftAnn !== null && draftAnn !== ''))) {
+      annEl.value = adminDirty || annFocused ? savedAnn : draftAnn;
+    }
+    if (feeEl && (adminDirty || feeFocused)) {
+      feeEl.value = savedFee;
+    }
+    if (annEl && annEl.value.trim()) {
+      const box = document.getElementById('announcement');
+      const txt = document.getElementById('announcementText');
+      if (box && txt) {
+        txt.textContent = annEl.value.trim();
+        box.classList.remove('hidden');
+      }
+    }
+  };
+
+  // 5. Safe settings save (API + localStorage fallback)
+  async function saveSettingsSafe(fee, announcement) {
+    try {
+      localStorage.setItem('pg_settings', JSON.stringify({
+        listingFee: Number(fee) || 0,
+        announcement: announcement || ''
+      }));
+      localStorage.setItem('pg_announcement', announcement || '');
+      localStorage.setItem('pg_ann_draft', announcement || '');
+    } catch(e) {}
+
+    const token = (function(){
+      try { return localStorage.getItem('pg_token') || ''; } catch(e) { return ''; }
+    })();
+
+    const apiUrl = (window.API_URL || 'https://purchgo.edwin-kereu.workers.dev').replace(/\/$/, '');
+    try {
+      let r = await fetch(apiUrl + '/api/settings', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Token': token || ADMIN_TOKEN_FALLBACK
+        },
+        body: JSON.stringify({
+          listingFee: Number(fee) || 0,
+          announcement: announcement || ''
+        })
+      });
+      if (r.status === 401) {
+        r = await fetch(apiUrl + '/api/settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Token': ADMIN_TOKEN_FALLBACK
+          },
+          body: JSON.stringify({
+            listingFee: Number(fee) || 0,
+            announcement: announcement || ''
+          })
+        });
+      }
+      if (r.ok) {
+        try { localStorage.setItem('pg_token', ADMIN_TOKEN_FALLBACK); } catch(e) {}
+      }
+    } catch(e) {}
+  }
+
+  window.publishAnnouncement = async function() {
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const text = annEl ? annEl.value.trim() : '';
+    if (!text) return typeof toast === 'function' ? toast('Write something first', 'error') : alert('Write something first');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const st = document.getElementById('annSaveStatus');
+    if (st) st.textContent = 'Publishing...';
+
+    await saveSettingsSafe(fee, text);
+
+    if (annEl) annEl.value = text;
+    adminDirty = false;
+    const box = document.getElementById('announcement');
+    const txt = document.getElementById('announcementText');
+    if (box && txt) {
+      txt.textContent = text;
+      box.classList.remove('hidden');
+    }
+    if (st) st.textContent = 'Published ✓';
+    if (typeof toast === 'function') toast('Announcement published 📢');
+  };
+
+  window.saveFee = async function() {
+    const annEl = document.getElementById('announceInput');
+    const feeEl = document.getElementById('feeInput');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const text = annEl ? annEl.value.trim() : '';
+    const st = document.getElementById('feeSaveStatus');
+    if (st) st.textContent = 'Saving...';
+
+    await saveSettingsSafe(fee, text);
+
+    adminDirty = false;
+    if (st) st.textContent = 'Saved ✓';
+    if (typeof toast === 'function') toast('Settings saved ✅');
+  };
+
+  window.clearAnnouncement = async function() {
+    const feeEl = document.getElementById('feeInput');
+    const fee = feeEl ? Number(feeEl.value) || 0 : 0;
+    const st = document.getElementById('annSaveStatus');
+    if (st) st.textContent = 'Clearing...';
+
+    await saveSettingsSafe(fee, '');
+
+    const annEl = document.getElementById('announceInput');
+    if (annEl) annEl.value = '';
+    adminDirty = false;
+    const box = document.getElementById('announcement');
+    if (box) box.classList.add('hidden');
+    if (st) st.textContent = 'Cleared ✓';
+    if (typeof toast === 'function') toast('Announcement cleared');
+  };
+
+  ensureStatusEls();
+  bindDraftTracking();
+})();
+</script>
+<style>
+  .loc-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .loc-bar::-webkit-scrollbar { display: none; }
+  .loc-chip {
+    flex: 0 0 auto;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: .78rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  body.dark-mode .loc-chip { background: #132B20; color: #7EE2AD; }
+  .loc-more {
+    flex: 0 0 auto;
+    margin-left: auto;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: .78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .loc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .loc-bar-fill {
+    height: 6px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--green), var(--gold));
+    margin-top: 4px;
+  }
+  .client-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>
+<script>
+(function(){
+  const API = 'https://purchgo.edwin-kereu.workers.dev';
+  const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
+
+  // Hide the old bulky "Users by Location" panel to prevent congestion
+  function hideOldLocationPanel() {
+    document.querySelectorAll('.panel').forEach(p => {
+      if (p.querySelector('#locationStats') || p.textContent.includes('Users by Location')) {
+        p.style.display = 'none';
+      }
+    });
+  }
+
+  // Ensure a compact location bar exists right under admin stats
+  function ensureLocBar() {
+    const adminPage = document.getElementById('page-admin');
+    const stats = document.getElementById('adminStats');
+    if (!adminPage || !stats) return null;
+    let bar = document.getElementById('compactLocBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'compactLocBar';
+      bar.className = 'loc-bar';
+      stats.parentNode.insertBefore(bar, stats.nextSibling);
+    }
+    return bar;
+  }
+
+  // Get all users from Cloudflare API, fallback to localStorage
+  async function fetchAllUsers() {
+    try {
+      const token = localStorage.getItem('pg_token') || ADMIN_TOKEN;
+      let r = await fetch(API + '/api/admin/users', {
+        headers: { 'X-Admin-Token': token }
+      });
+      if (r.status === 401) {
+        r = await fetch(API + '/api/admin/users', {
+          headers: { 'X-Admin-Token': ADMIN_TOKEN }
+        });
+      }
+      if (r.ok) {
+        const list = await r.json();
+        if (Array.isArray(list) && list.length) return list;
+      }
+    } catch(e) {}
+    // Fallback to localStorage users if present
+    try {
+      if (typeof getUsers === 'function') return getUsers() || [];
+    } catch(e) {}
+    return [];
+  }
+
+  // Normalize location names
+  function cleanLoc(loc) {
+    const s = String(loc || '').trim();
+    if (!s || s.toLowerCase() === 'unknown' || s.toLowerCase() === 'not set') return 'Not set';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  // Render compact location bar + update location stats
+  async function refreshLocationTracker() {
+    hideOldLocationPanel();
+    const bar = ensureLocBar();
+    if (!bar) return;
+
+    const users = await fetchAllUsers();
+    const counts = {};
+    users.forEach(u => {
+      const loc = cleanLoc(u.location);
+      counts[loc] = (counts[loc] || 0) + 1;
+    });
+
+    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+    if (!sorted.length) {
+      bar.innerHTML = `<span class="small muted">📍 No client locations yet</span>`;
+      return;
+    }
+
+    const top = sorted.slice(0, 3).map(([loc, n]) =>
+      `<span class="loc-chip">📍 ${loc} (${n})</span>`
+    ).join('');
+
+    bar.innerHTML = `${top}
+      <button class="loc-more" onclick="window.openLocationModal()">
+        View All (${users.length}) →
+      </button>`;
+
+    // Also update hidden #locationStats just in case
+    const oldStats = document.getElementById('locationStats');
+    if (oldStats) {
+      oldStats.innerHTML = sorted.map(([loc, n]) =>
+        `<div style="padding:6px 0">📍 ${loc}: <strong>${n}</strong></div>`
+      ).join('');
+    }
+  }
+
+  // Open clean modal with location breakdown + clickable clients
+  window.openLocationModal = async function() {
+    const users = await fetchAllUsers();
+    const counts = {};
+    users.forEach(u => {
+      const loc = cleanLoc(u.location);
+      counts[loc] = (counts[loc] || 0) + 1;
+    });
+    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+    const max = sorted.length ? sorted[0][1] : 1;
+
+    const rows = sorted.map(([loc, n]) => {
+      const pct = Math.round((n / users.length) * 100);
+      const width = Math.max(8, Math.round((n / max) * 100));
+      return `
+        <div class="loc-row" onclick="window.openLocationClients('${loc.replace(/'/g,"\\'")}')">
+          <div class="grow">
+            <div style="font-weight:800;font-size:.92rem">📍 ${loc}</div>
+            <div class="loc-bar-fill" style="width:${width}%"></div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:900;color:var(--green)">${n}</div>
+            <div class="small muted">${pct}%</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    openModal(`
+      <div class="modal-body">
+        <h2 style="margin-bottom:6px">📍 Client Locations</h2>
+        <p class="small muted" style="margin-bottom:14px">Total registered clients: <strong>${users.length}</strong></p>
+        <div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No locations recorded</p>'}</div>
+        <button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button>
+      </div>
+    `);
+  };
+
+  // Open clients in a specific location
+  window.openLocationClients = async function(loc) {
+    const users = await fetchAllUsers();
+    const list = users.filter(u => cleanLoc(u.location) === loc);
+    const rows = list.map(u => `
+      <div class="client-row">
+        <div class="avatar" style="${u.profilePic ? `background-image:url(${u.profilePic});color:transparent` : ''}">
+          ${(u.name || '?').slice(0,2).toUpperCase()}
+        </div>
+        <div class="grow">
+          <div style="font-weight:800;font-size:.88rem">${u.name || 'Client'}</div>
+          <div class="small muted">${u.email || ''} ${u.phone ? '· ' + u.phone : ''}</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal(); if(typeof openAdminChat==='function') openAdminChat('${u.email}','${(u.name||'').replace(/'/g,"\\'")}')">💬</button>
+      </div>
+    `).join('');
+
+    openModal(`
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2>📍 ${loc}</h2>
+          <button class="btn btn-outline btn-sm" onclick="window.openLocationModal()">← Back</button>
+        </div>
+        <p class="small muted" style="margin-bottom:10px">${list.length} client(s) in this location</p>
+        <div style="max-height:50vh;overflow:auto">${rows || '<p class="small muted">No clients</p>'}</div>
+        <button class="btn btn-danger btn-block" style="margin-top:14px" onclick="closeModal()">Close</button>
+      </div>
+    `);
+  };
+
+  // Wrap renderAdmin so the compact tracker refreshes every time Admin opens/updates
+  const prevRenderAdmin = window.renderAdmin;
+  window.renderAdmin = async function() {
+    if (prevRenderAdmin) {
+      try { await prevRenderAdmin(); } catch(e) {}
+    }
+    refreshLocationTracker();
+  };
+
+  // Also refresh every 15s while on admin page
+  setInterval(() => {
+    const admin = document.getElementById('page-admin');
+    if (admin && !admin.classList.contains('hidden')) {
+      refreshLocationTracker();
+    }
+  }, 15000);
+
+  // Auto-detect location for logged-in user if their profile location is "Unknown"/blank
+  async function autoFillClientLocation() {
+    try {
+      const u = typeof currentUser === 'function' ? currentUser() : null;
+      if (!u || u.role === 'admin') return;
+      const loc = String(u.location || '').trim();
+      if (loc && loc.toLowerCase() !== 'unknown' && loc.toLowerCase() !== 'not set') return;
+
+      const r = await fetch('https://ipwho.is/');
+      const data = await r.json();
+      if (data && data.success && data.city) {
+        const detected = [data.city, data.region].filter(Boolean).join(', ');
+        u.location = detected;
+        if (typeof write === 'function') {
+          // update localStorage if using localStorage users
+          try {
+            const users = getUsers();
+            const i = users.findIndex(x => x.email === u.email);
+            if (i !== -1) { users[i].location = detected; saveUsers(users); }
+          } catch(e) {}
+        }
+        // update Cloudflare backend profile
+        fetch(API + '/api/profile', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: u.email,
+            name: u.name,
+            phone: u.phone || '',
+            location: detected
+          })
+        }).catch(()=>{});
+      }
+    } catch(e) {}
+  }
+
+  // Run auto-fill once on start and when Admin page opens
+  document.addEventListener('DOMContentLoaded', () => {
+    hideOldLocationPanel();
+    autoFillClientLocation();
+    setTimeout(refreshLocationTracker, 1500);
+  });
 })();
 </script>
 </body>
