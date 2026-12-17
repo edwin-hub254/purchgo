@@ -1273,5 +1273,1130 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
   }, 60000);
 })();
 </script>
+<!-- ===== PATCH 1: CSS + LIGHTBOX ===== -->
+<style>
+  .msg-badge{background:#ef4444;color:#fff;font-size:.66rem;font-weight:900;border-radius:999px;padding:1px 6px;margin-left:4px;min-width:18px;text-align:center;display:inline-block;line-height:1.4}
+  .sort-bar{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+  .sort-bar::-webkit-scrollbar{display:none}
+  .sort-btn{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:9px;font-size:.75rem;font-weight:700}
+  .sort-btn.active{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+  body.dark-mode .sort-btn.active{background:var(--gold);color:#1a1400}
+  .featured-badge{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;font-size:.62rem;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.4px;box-shadow:0 3px 8px rgba(212,175,55,.45);z-index:2}
+  .tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .tag-pill{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--green-soft);color:var(--green-dark)}
+  .tag-pill.urgent{background:var(--red-soft);color:var(--red)}
+  .tag-pill.nego{background:var(--orange-soft);color:#9A6600}
+  body.dark-mode .tag-pill.nego{color:#F5C84C}
+  .modal-img{cursor:zoom-in;object-fit:contain !important;background:#0b120e;height:280px !important}
+  .lightbox{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:10px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  .lightbox-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);width:40px;height:40px;border-radius:50%;font-size:1.2rem;font-weight:900}
+  .check-row{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+  .check-pill{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);padding:8px 12px;border-radius:12px;font-size:.82rem;font-weight:700;cursor:pointer}
+  .check-pill input{width:auto;margin:0}
+  .unread-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;margin-left:6px}
+  .seller-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .seller-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+  .seller-stat .v{font-weight:900;font-size:1rem;color:var(--green)}
+  .seller-stat .k{font-size:.68rem;color:var(--muted);text-transform:uppercase;font-weight:800}
+</style>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('show')">✕</button>
+  <img id="lightboxImg" src="" alt="Full photo">
+</div>
+<!-- ===== PATCH 2: HD IMAGES + VIEWS + MODAL ===== -->
+<script>
+window.openLightbox = function(src){
+  if(!src) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+};
+
+window.compressImage = function(file, cb){
+  if(!file || !file.type.startsWith('image/')) return toast('Please select an image','error');
+  if(file.size > 8*1024*1024) return toast('Raw image too large. Max 8MB allowed.','error');
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 1600;
+      let w = img.width, h = img.height;
+      if(w > MAX){ h = Math.round(h * MAX / w); w = MAX; }
+      if(h > MAX){ w = Math.round(w * MAX / h); h = MAX; }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const bytes = s => Math.round((s.length - 22) * 3 / 4);
+      let url = c.toDataURL('image/jpeg', 0.92);
+      [0.86, 0.8, 0.72, 0.62, 0.52].forEach(q => {
+        if(bytes(url) > 900*1024) url = c.toDataURL('image/jpeg', q);
+      });
+      cb(url);
+    };
+    img.onerror = () => toast('Could not read image','error');
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.recordView = async function(item){
+  if(!item) return;
+  const now = Date.now();
+  const key = 'pg_view_' + item.id;
+  const last = Number(localStorage.getItem(key) || 0);
+  if(now - last < 4000) return;
+  localStorage.setItem(key, String(now));
+  try{
+    const r = await api('/api/listings/' + item.id + '/view', { method:'POST' });
+    if(r && typeof r.views === 'number'){
+      item.views = r.views;
+      const vEl = document.getElementById('modalViews');
+      if(vEl) vEl.textContent = '👁️ ' + r.views + ' views';
+      renderHomeGrid();
+    }
+  }catch(e){}
+};
+
+window.openItem = function(id){
+  const item = allItems.find(l => l.id === id); if(!item) return;
+  const img1 = imgUrl(getImg1(item));
+  const img2 = imgUrl(getImg2(item));
+  const phone = String(item.contact || '').replace(/\D/g,'');
+  const wa = phone.startsWith('0') ? '254' + phone.slice(1) : phone;
+  const u = currentUser();
+  const isOwner = u && u.email === item.sellerEmail;
+  const fav = u && favIds.includes(item.id);
+  const boosted = !!item.boosted && (!item.boostUntil || item.boostUntil > Date.now());
+
+  const sellerItems = allItems.filter(x => x.sellerEmail === item.sellerEmail);
+  const sellerViews = sellerItems.reduce((s,x) => s + (Number(x.views)||0), 0);
+  let tags = '';
+  if(item.negotiable) tags += '<span class="tag-pill nego">🤝 Negotiable</span>';
+  if(item.urgent) tags += '<span class="tag-pill urgent">🔥 Urgent</span>';
+
+  const ownerActions = isOwner
+    ? `<div style="display:flex;gap:9px;margin-top:9px"><button class="btn btn-outline" style="flex:1" onclick="startEdit(${item.id})">✏️ Edit</button><button class="btn btn-danger" style="flex:1" onclick="deleteListing(${item.id})">🗑️ Delete</button></div>
+       ${!boosted ? `<button class="btn btn-warn btn-block" style="margin-top:9px" onclick="boostListing(${item.id})">🚀 Feature this listing — KES 50 (7 days)</button>` : ''}`
+    : '';
+
+  openModal(`
+    <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;background:#0b120e">
+      <img class="modal-img" src="${img1}" style="scroll-snap-align:start;min-width:100%" onclick="event.stopPropagation();openLightbox('${attr(img1)}')">
+      ${img2 ? `<img class="modal-img" src="${img2}" style="scroll-snap-align:start;min-width:100%" onclick="event.stopPropagation();openLightbox('${attr(img2)}')">` : ''}
+      ${boosted ? '<span class="featured-badge">🚀 Featured</span>' : ''}
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="price-big">KES ${fmt(item.price)}</div>
+        ${u && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="toggleFav(${item.id});closeModal()">${fav ? '❤️ Saved' : '🤍 Save'}</button>` : ''}
+      </div>
+      <h2>${esc(item.title)}</h2>
+      <p class="small muted">📍 ${esc(item.location)} · ${esc(item.category||'')} · <span id="modalViews">👁️ ${item.views||0} views</span></p>
+      <p class="small muted" style="margin-top:2px">🔍 Tap a photo to zoom in full HD</p>
+      ${tags ? `<div class="tag-row">${tags}</div>` : ''}
+      <p class="desc">${esc(item.description)}</p>
+
+      <div class="seller-row">
+        <div class="avatar">${esc(initials(item.sellerName))}</div>
+        <div class="grow">
+          <div style="font-weight:800;font-size:.9rem">${esc(item.sellerName)}</div>
+          <div class="small muted">${isOnline(item.sellerEmail) ? '🟢 Online' : 'Offline'}</div>
+        </div>
+        ${u && !isOwner ? `<button class="btn btn-outline btn-sm" onclick="closeModal();openChat('${attr(item.sellerEmail)}','${attr(item.sellerName)}')">💬 Chat</button>` : ''}
+      </div>
+
+      <div class="seller-stats">
+        <div class="seller-stat"><div class="v">${sellerItems.length}</div><div class="k">Listings</div></div>
+        <div class="seller-stat"><div class="v">${fmt(sellerViews)}</div><div class="k">Total Views</div></div>
+      </div>
+
+      <button class="btn btn-outline btn-block btn-sm" style="margin-bottom:10px" onclick="showSellerItems('${attr(item.sellerEmail)}','${attr(item.sellerName)}')">🏪 More from ${esc(item.sellerName)}</button>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="tel:${esc(phone)}">📞 Call</a>
+        <a class="btn btn-outline" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      ${ownerActions}
+      <div style="display:flex;gap:9px;margin-top:9px">
+        <button class="btn btn-light" style="flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="shareItem('${attr(item.title)}',${item.price},'${attr(item.location)}')">🔗 Share</button>
+        ${u && !isOwner ? `<button class="btn btn-outline" style="flex:1" onclick="reportListing(${item.id})">🚩 Report</button>` : `<button class="btn btn-danger" style="flex:1" onclick="closeModal()">Close</button>`}
+      </div>
+      ${u && !isOwner ? `<button class="btn btn-danger btn-block" style="margin-top:9px" onclick="closeModal()">Close</button>` : ''}
+    </div>
+  `);
+
+  recordView(item);
+};
+
+window.showSellerItems = function(email, name){
+  const list = allItems.filter(x => x.sellerEmail === email);
+  if(!list.length) return toast('No other listings from this seller');
+  openModal(`
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2>🏪 ${esc(name)}</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div style="max-height:55vh;overflow:auto">
+        ${list.map(it => `<div class="row-item" style="cursor:pointer" onclick="openItem(${it.id})">
+          <img src="${imgUrl(getImg1(it))}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto">
+          <div class="grow"><div class="nm">${esc(it.title)}</div><div class="em">KES ${fmt(it.price)} · 👁️ ${it.views||0} views</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  `);
+};
+
+window.reportListing = async function(id){
+  const u = currentUser(); if(!u) return toast('Log in to report','error');
+  const item = allItems.find(x => x.id === id);
+  const reason = prompt('Why are you reporting this listing?', 'Suspicious / scam / wrong info');
+  if(reason === null) return;
+  try{
+    await api('/api/messages', { method:'POST', body: JSON.stringify({
+      sender: u.email, senderName: u.name,
+      receiver: ADMIN_EMAIL, receiverName: 'Admin Support',
+      text: '🚩 REPORT listing #' + id + ' (' + (item ? item.title : '') + '): ' + reason
+    })});
+    toast('Report sent to Admin 🚩');
+  }catch(e){ toast(e.message,'error'); }
+};
+
+window.boostListing = function(id){
+  const item = allItems.find(x => x.id === id); if(!item) return;
+  openModal(`
+    <div class="modal-body">
+      <h2>🚀 Feature "${esc(item.title)}"</h2>
+      <p class="small muted">Featured listings appear at the top of Home with a gold badge for 7 days.</p>
+      <div class="pay-box"><div class="pay-amount">KES 50</div><div class="small muted">Demo M-Pesa boost</div></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="__confirmBoost(${id})">Pay &amp; Boost</button>
+      </div>
+    </div>
+  `);
+};
+
+window.__confirmBoost = async function(id){
+  closeModal();
+  toast('Processing KES 50 boost…');
+  setTimeout(async () => {
+    try{
+      const u = currentUser();
+      await api('/api/listings/' + id + '/boost', { method:'POST', body: JSON.stringify({ email: u.email }) });
+      const it = allItems.find(x => x.id === id);
+      if(it){ it.boosted = true; it.boostUntil = Date.now() + 7*86400000; }
+      toast('🚀 Listing featured for 7 days!');
+      renderHome();
+    }catch(e){ toast(e.message,'error'); }
+  }, 700);
+};
+<!-- ===== PATCH 3: SORT + TAGS + BOOST POST ===== -->
+<script>
+var homeSort = 'newest';
+window.setSort = function(s){
+  homeSort = s;
+  const order = ['newest','trending','low','high'];
+  document.querySelectorAll('#sortBar .sort-btn').forEach((b,i) => b.classList.toggle('active', order[i] === s));
+  renderHomeGrid();
+};
+
+(function injectSortAndOptions(){
+  const filterBar = document.getElementById('categoryFilters');
+  if(filterBar && !document.getElementById('sortBar')){
+    const sb = document.createElement('div');
+    sb.id = 'sortBar'; sb.className = 'sort-bar';
+    sb.innerHTML = `<button class="sort-btn active" onclick="setSort('newest')">🆕 Newest</button>
+      <button class="sort-btn" onclick="setSort('trending')">🔥 Trending</button>
+      <button class="sort-btn" onclick="setSort('low')">💰 Price ↑</button>
+      <button class="sort-btn" onclick="setSort('high')">💰 Price ↓</button>`;
+    filterBar.parentNode.insertBefore(sb, filterBar.nextSibling);
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const form = document.querySelector('#page-post .form-box');
+  if(form && btn && !document.getElementById('pNegotiable')){
+    const div = document.createElement('div');
+    div.className = 'field';
+    div.innerHTML = `<label>Listing options</label>
+      <div class="check-row">
+        <label class="check-pill"><input type="checkbox" id="pNegotiable"> 🤝 Negotiable</label>
+        <label class="check-pill"><input type="checkbox" id="pUrgent"> 🔥 Urgent Sale</label>
+        <label class="check-pill"><input type="checkbox" id="pBoost"> 🚀 Feature (KES 50)</label>
+      </div>`;
+    form.insertBefore(div, btn);
+  }
+})();
+
+window.cardHTML = function(item){
+  const img = imgUrl(getImg1(item));
+  const fav = currentUser() && favIds.includes(item.id);
+  const isNew = (Date.now() - (item.created||0)) < 86400000;
+  const boosted = !!item.boosted && (!item.boostUntil || item.boostUntil > Date.now());
+  let tags = '';
+  if(item.negotiable) tags += '<span class="tag-pill nego">🤝 Negotiable</span>';
+  if(item.urgent) tags += '<span class="tag-pill urgent">🔥 Urgent</span>';
+  return `<article class="card" onclick="openItem(${item.id})">
+    <div class="thumb">
+      <img src="${img}" alt="${esc(item.title)}" loading="lazy">
+      ${boosted ? '<span class="featured-badge">🚀 Featured</span>' : (isNew ? '<span class="new-badge">New</span>' : '')}
+      ${currentUser() ? `<button class="fav-btn" onclick="event.stopPropagation();toggleFav(${item.id})">${fav?'❤️':'🤍'}</button>` : ''}
+      <span class="price-tag">KES ${fmt(item.price)}</span>
+    </div>
+    <div class="body">
+      <h3>${esc(item.title)}</h3>
+      <div class="meta">📍 ${esc(item.location)} · ${esc(item.category||'')} · 👁️ ${item.views||0}</div>
+      ${tags ? `<div class="tag-row">${tags}</div>` : ''}
+      <div class="seller"><span class="dot ${isOnline(item.sellerEmail)?'':'off'}"></span> ${esc(item.sellerName)}</div>
+    </div>
+  </article>`;
+};
+
+window.renderHomeGrid = function(){
+  let items = allItems.slice();
+  const now = Date.now();
+  const isBoosted = it => !!it.boosted && (!it.boostUntil || it.boostUntil > now);
+  if(activeCategory !== 'All') items = items.filter(l => (l.category||'') === activeCategory);
+  if(searchTerm){
+    const q = searchTerm.toLowerCase();
+    items = items.filter(l => ((l.title||'') + ' ' + (l.location||'') + ' ' + (l.description||'') + ' ' + (l.sellerName||'') + ' ' + (l.category||'')).toLowerCase().includes(q));
+  }
+  items.sort((a,b) => {
+    const ba = isBoosted(a) ? 1 : 0, bb = isBoosted(b) ? 1 : 0;
+    if(ba !== bb) return bb - ba;
+    if(homeSort === 'trending') return (Number(b.views)||0) - (Number(a.views)||0);
+    if(homeSort === 'low') return (Number(a.price)||0) - (Number(b.price)||0);
+    if(homeSort === 'high') return (Number(b.price)||0) - (Number(a.price)||0);
+    return (b.created||0) - (a.created||0);
+  });
+  const count = document.getElementById('listingCount');
+  if(count) count.textContent = items.length ? items.length + ' item' + (items.length>1?'s':'') : '';
+  const grid = document.getElementById('listings'); if(!grid) return;
+  if(!items.length){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ico">🛍️</div><h3>No items found</h3><p class="small muted">Be the first to post something for sale.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(cardHTML).join('');
+};
+
+window.readPostForm = function(){
+  return {
+    title: $('pTitle').value.trim(),
+    price: Number($('pPrice').value) || 0,
+    location: $('pLocation').value.trim(),
+    contact: $('pContact').value.trim(),
+    description: $('pDesc').value.trim(),
+    category: $('pCategory').value,
+    negotiable: !!($('pNegotiable') && $('pNegotiable').checked),
+    urgent: !!($('pUrgent') && $('pUrgent').checked),
+    boost: !!($('pBoost') && $('pBoost').checked)
+  };
+};
+
+window.submitItem = async function(){
+  const u = currentUser(); if(!u) return go('login');
+  const f = readPostForm();
+  if(!f.title || !f.price || !f.location || !f.contact || !f.description) return toast('Please fill in all fields','error');
+  if(f.price <= 0) return toast('Enter a valid price','error');
+  if(editModeId) return finalizeEdit(f);
+  if(!itemImages[1] || !itemImages[2]) return toast('Please upload BOTH Photo 1 and Photo 2','error');
+  try{
+    let settings = getLocalSettingsFresh(25000);
+    if(!settings) settings = await api('/api/settings');
+    const fee = Number(settings.listingFee) || 0;
+    const boostFee = f.boost ? 50 : 0;
+    const total = fee + boostFee;
+    if(total > 0){
+      openModal(`<div class="modal-body"><h2>Confirm payment</h2><p class="small muted">${fee>0?'Listing fee: KES '+fmt(fee)+'<br>':''}${boostFee>0?'Featured boost: KES '+fmt(boostFee):''}</p><div class="pay-box"><div class="pay-amount">KES ${fmt(total)}</div></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="__payNow(${fee},${boostFee})">Pay now</button></div></div>`);
+      window.__payNow = (feeVal, boostVal) => {
+        closeModal(); toast('Processing payment…');
+        setTimeout(() => { toast('Payment successful ✅'); finalizeNew(f, feeVal, boostVal); }, 800);
+      };
+    } else finalizeNew(f, 0, 0);
+  }catch(e){ toast(e.message,'error'); }
+};
+
+window.finalizeNew = async function(f, paid, boostPaid){
+  const btn = $('submitBtn'); let old = '';
+  if(btn){ btn.disabled = true; old = btn.textContent; btn.textContent = 'Uploading images...'; }
+  try{
+    const [u1, u2] = await Promise.all([uploadImage(itemImages[1]), uploadImage(itemImages[2])]);
+    if(btn) btn.textContent = 'Saving listing...';
+    const u = currentUser();
+    await api('/api/listings', { method:'POST', body: JSON.stringify({
+      ...f, image1: u1, image2: u2,
+      sellerEmail: u.email, sellerName: u.name,
+      paid: (Number(paid)||0) + (Number(boostPaid)||0),
+      boosted: !!f.boost,
+      boostUntil: f.boost ? Date.now() + 7*86400000 : 0
+    })});
+    toast('Submitted! Awaiting admin approval ✅');
+    cancelEdit();
+    go('home');
+  }catch(e){ toast(e.message,'error'); }
+  if(btn){ btn.disabled = false; btn.textContent = old || 'Submit for approval'; }
+};
+
+window.finalizeEdit = async function(f){
+  const btn = $('submitBtn'); let old = '';
+  if(btn){ btn.disabled = true; old = btn.textContent; btn.textContent = 'Updating...'; }
+  try{
+    const u = currentUser();
+    const payload = { ...f, sellerEmail: u.email };
+    if(itemImages[1]) payload.image1 = await uploadImage(itemImages[1]);
+    if(itemImages[2]) payload.image2 = await uploadImage(itemImages[2]);
+    if(f.boost){ payload.boosted = true; payload.boostUntil = Date.now() + 7*86400000; }
+    await api('/api/listings/' + editModeId, { method:'PUT', body: JSON.stringify(payload) });
+    toast('Updated! Awaiting re-approval ✅');
+    cancelEdit();
+    go('home');
+  }catch(e){ toast(e.message,'error'); }
+  if(btn){ btn.disabled = false; btn.textContent = old || 'Update Listing'; }
+};
+
+window.startEdit = function(id){
+  const item = allItems.find(l => l.id === id); if(!item) return;
+  editModeId = id;
+  $('pTitle').value = item.title || '';
+  $('pPrice').value = item.price || '';
+  $('pLocation').value = item.location || '';
+  $('pContact').value = item.contact || '';
+  $('pDesc').value = item.description || '';
+  $('pCategory').value = item.category || 'Electronics';
+  if($('pNegotiable')) $('pNegotiable').checked = !!item.negotiable;
+  if($('pUrgent')) $('pUrgent').checked = !!item.urgent;
+  if($('pBoost')) $('pBoost').checked = false;
+  itemImages = { 1: null, 2: null };
+  const i1 = imgUrl(getImg1(item)), i2 = imgUrl(getImg2(item));
+  $('uploadInner1').innerHTML = i1 ? `<img class="preview" src="${i1}" style="height:60px;object-fit:cover"><div class="small" style="margin-top:4px;color:var(--muted)">Tap to replace</div>` : '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 1</div>';
+  $('uploadInner2').innerHTML = i2 ? `<img class="preview" src="${i2}" style="height:60px;object-fit:cover"><div class="small" style="margin-top:4px;color:var(--muted)">Tap to replace</div>` : '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 2</div>';
+  closeModal();
+  go('post');
+};
+
+window.cancelEdit = function(){
+  editModeId = null;
+  itemImages = { 1: null, 2: null };
+  ['pTitle','pPrice','pLocation','pContact','pDesc'].forEach(id => { const el = $(id); if(el) el.value = ''; });
+  ['pNegotiable','pUrgent','pBoost'].forEach(id => { const el = $(id); if(el) el.checked = false; });
+  if($('pImage1')) $('pImage1').value = '';
+  if($('pImage2')) $('pImage2').value = '';
+  $('uploadInner1').innerHTML = '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 1</div>';
+  $('uploadInner2').innerHTML = '<div class="ico">📷</div><div class="txt" style="font-size:.8rem">Photo 2</div>';
+  renderPostPage();
+};
+</script>
+<!-- ===== PATCH 4: MESSAGE NOTIFICATIONS ===== -->
+<script>
+var unreadBySender = {};
+var lastUnreadTotal = 0;
+
+window.updateUnreadBadge = function(total, lastSenderName){
+  const navBadge = document.getElementById('msgBadge');
+  if(navBadge){
+    if(total > 0){ navBadge.textContent = total > 99 ? '99+' : total; navBadge.classList.remove('hidden'); }
+    else navBadge.classList.add('hidden');
+  }
+  const adminBadge = document.getElementById('adminMsgBadge');
+  const u = currentUser();
+  if(adminBadge){
+    if(u && u.role === 'admin' && total > 0){ adminBadge.textContent = total; adminBadge.classList.remove('hidden'); }
+    else adminBadge.classList.add('hidden');
+  }
+  if(total > lastUnreadTotal && lastSenderName) toast('💬 New message from ' + lastSenderName);
+  lastUnreadTotal = total;
+};
+
+window.refreshUnread = async function(){
+  const u = currentUser();
+  if(!u){ updateUnreadBadge(0); return; }
+  try{
+    const res = await api('/api/messages/unread?user=' + encodeURIComponent(u.email));
+    unreadBySender = res.bySender || {};
+    updateUnreadBadge(Number(res.total)||0, res.lastSenderName);
+    const inboxPage = document.getElementById('page-inbox');
+    if(inboxPage && !inboxPage.classList.contains('hidden') && !activeChatEmail){
+      renderInbox();
+    }
+  }catch(e){}
+};
+
+window.markChatRead = async function(withEmail){
+  const u = currentUser(); if(!u || !withEmail) return;
+  try{
+    await api('/api/messages/read', { method:'POST', body: JSON.stringify({ user: u.email, withEmail }) });
+    lastUnreadTotal = 0;
+    await refreshUnread();
+  }catch(e){}
+};
+
+window.updateNav = function(){
+  const u = currentUser();
+  const isAdmin = !!(u && u.role === 'admin');
+  $('navLogin').classList.toggle('hidden', !!u);
+  $('navRegister').classList.toggle('hidden', !!u);
+  $('navLogout').classList.toggle('hidden', !u);
+  $('navPost').classList.toggle('hidden', !u);
+  $('navProfile').classList.toggle('hidden', !u || isAdmin);
+  $('navInbox').classList.toggle('hidden', !u || isAdmin);
+  $('navLogout').textContent = u ? ('Logout · ' + (isAdmin ? 'Admin' : u.name.split(' ')[0])) : 'Logout';
+
+  const inbox = $('navInbox');
+  if(inbox && !document.getElementById('msgBadge')){
+    const b = document.createElement('span');
+    b.id = 'msgBadge'; b.className = 'msg-badge hidden';
+    inbox.appendChild(b);
+  }
+  const adminPage = $('page-admin');
+  if(adminPage){
+    const h = adminPage.querySelector('h1');
+    if(h && !document.getElementById('adminMsgBadge')){
+      const ab = document.createElement('span');
+      ab.id = 'adminMsgBadge'; ab.className = 'msg-badge hidden';
+      ab.style.marginLeft = '8px'; h.appendChild(ab);
+    }
+  }
+  if(u) refreshUnread();
+};
+
+window.openChat = function(email, name){
+  activeChatEmail = email;
+  activeChatName = name;
+  markChatRead(email);
+  go('inbox');
+};
+
+const _origRenderChat = window.renderChat;
+window.renderChat = async function(){
+  if(_origRenderChat) await _origRenderChat();
+  if(currentUser() && activeChatEmail) markChatRead(activeChatEmail);
+};
+
+window.renderInbox = async function(){
+  const u = currentUser(); if(!u) return;
+  const list = $('inboxList'); if(!list) return;
+  list.innerHTML = '<p class="small muted center" style="padding:20px">Loading messages...</p>';
+  try{
+    const [msgs, unread] = await Promise.all([
+      api('/api/messages?user=' + encodeURIComponent(u.email)),
+      api('/api/messages/unread?user=' + encodeURIComponent(u.email))
+    ]);
+    unreadBySender = unread.bySender || {};
+    const map = {};
+    (msgs||[]).forEach(m => {
+      const other = m.sender === u.email ? m.receiver : m.sender;
+      const otherName = m.sender === u.email ? (m.receiverName || m.receiver) : (m.senderName || m.sender);
+      if(!map[other] || m.time > map[other].time){
+        map[other] = { name: other === ADMIN_EMAIL ? 'Admin Support' : (otherName || other), last: m.text, time: m.time };
+      }
+    });
+    const contacts = Object.entries(map).sort((a,b) => b[1].time - a[1].time);
+    if(!contacts.length){
+      list.innerHTML = '<p class="small muted center" style="padding:20px">No messages yet. Message Admin or a seller to start!</p>';
+      return;
+    }
+    list.innerHTML = contacts.map(([email, v]) => {
+      const un = Number(unreadBySender[email]) || 0;
+      return `<div class="row-item" style="cursor:pointer" onclick="openChat('${attr(email)}','${attr(v.name)}')">
+        <div class="avatar ${email === ADMIN_EMAIL ? 'admin' : ''}">${esc(initials(v.name))}</div>
+        <div class="grow"><div class="nm">${esc(v.name)} ${un ? `<span class="msg-badge">${un}</span>` : ''}</div><div class="em">${esc(v.last)}</div></div>
+        ${un ? '<span class="unread-dot"></span>' : ''}
+      </div>`;
+    }).join('');
+  }catch(e){ list.innerHTML = '<p class="small muted center">Could not load messages</p>'; }
+};
+
+const _origOpenAdminChat = window.openAdminChat;
+window.openAdminChat = function(email, name){
+  if(_origOpenAdminChat) _origOpenAdminChat(email, name);
+  markChatRead(email);
+};
+
+const _origRenderAdminChat = window.renderAdminChat;
+window.renderAdminChat = async function(){
+  if(_origRenderAdminChat) await _origRenderAdminChat();
+  if(adminChatEmail) markChatRead(adminChatEmail);
+};
+
+const _origRenderAdmin = window.renderAdmin;
+window.renderAdmin = async function(){
+  if(_origRenderAdmin) await _origRenderAdmin();
+  await refreshUnread();
+  document.querySelectorAll('#adminInboxList .row-item').forEach(row => {
+    const onclick = row.getAttribute('onclick') || '';
+    const m = onclick.match(/openAdminChat\('([^']+)'/);
+    if(!m) return;
+    const email = m[1].replace(/\\'/g, "'");
+    const un = Number(unreadBySender[email]) || 0;
+    const nmEl = row.querySelector('.nm');
+    if(nmEl && un && !nmEl.querySelector('.msg-badge')){
+      const b = document.createElement('span'); b.className = 'msg-badge'; b.textContent = un; nmEl.appendChild(b);
+    }
+  });
+};
+
+updateNav();
+applyTheme();
+refreshUnread();
+go('home');
+setInterval(refreshUnread, 20000);
+</script>
+<!-- ===== ADMIN CHAT DELETE PATCH ===== -->
+<style>
+  .admin-chat-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .admin-del-chat{margin-left:auto;background:var(--red-soft);color:var(--red);border:1px solid rgba(179,38,30,.25);padding:7px 11px;border-radius:10px;font-size:.78rem;font-weight:800}
+  .admin-msg-row{display:flex;align-items:flex-end;gap:6px}
+  .admin-msg-row.me{justify-content:flex-end}
+  .admin-msg-row.them{justify-content:flex-start}
+  .admin-msg-del{background:none;border:none;color:var(--muted);font-size:.8rem;padding:2px 4px;opacity:.7}
+  .admin-msg-del:hover{color:var(--red);opacity:1}
+  .inbox-del-btn{background:var(--red-soft);color:var(--red);border:none;border-radius:9px;padding:6px 9px;font-size:.75rem;font-weight:800}
+</style>
+
+<script>
+(function(){
+  const API = 'https://purchgo.edwin-kereu.workers.dev';
+  const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
+
+  // Inject Delete Chat button into Admin Chat header
+  function ensureAdminDeleteButton() {
+    const view = document.getElementById('adminChatView');
+    if (!view) return;
+    const header = view.querySelector('div');
+    if (!header) return;
+    header.className = 'admin-chat-head';
+
+    if (!document.getElementById('deleteAdminChatBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'deleteAdminChatBtn';
+      btn.className = 'admin-del-chat';
+      btn.textContent = '🗑️ Delete Chat';
+      btn.onclick = () => window.deleteAdminChat();
+      header.appendChild(btn);
+    }
+  }
+
+  // Delete entire chat between Admin and current user
+  window.deleteAdminChat = async function() {
+    const email = window.adminChatEmail || (typeof adminChatEmail !== 'undefined' ? adminChatEmail : null);
+    const name = window.adminChatName || (typeof adminChatName !== 'undefined' ? adminChatName : 'this user');
+    if (!email) return alert('No chat selected');
+
+    if (!confirm('Delete the entire chat with ' + name + '?\n\nThis removes all messages between you and this user from the Admin Inbox.')) return;
+
+    try {
+      const res = await fetch(API + '/api/admin/messages/delete-chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Token': ADMIN_TOKEN
+        },
+        body: JSON.stringify({ withEmail: email })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to delete chat');
+
+      if (typeof toast === 'function') toast('🗑️ Chat deleted');
+      // Reset state and go back to Admin Inbox list
+      if (typeof activeAdminChatEmail !== 'undefined') activeAdminChatEmail = null;
+      if (typeof adminChatEmail !== 'undefined') adminChatEmail = null;
+      if (typeof adminChatName !== 'undefined') adminChatName = '';
+
+      const listEl = document.getElementById('adminInboxList');
+      const viewEl = document.getElementById('adminChatView');
+      if (listEl && viewEl) {
+        listEl.classList.remove('hidden');
+        viewEl.classList.add('hidden');
+      }
+      if (typeof renderAdmin === 'function') renderAdmin();
+      if (typeof refreshUnread === 'function') refreshUnread();
+    } catch (err) {
+      if (typeof toast === 'function') toast(err.message, 'error');
+      else alert(err.message);
+    }
+  };
+
+  // Delete single message in admin chat
+  window.deleteAdminMessage = async function(msgId) {
+    if (!confirm('Delete this message?')) return;
+    try {
+      const res = await fetch(API + '/api/admin/messages/delete-one', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Token': ADMIN_TOKEN
+        },
+        body: JSON.stringify({ id: msgId })
+      });
+      if (!res.ok) throw new Error('Could not delete message');
+      if (typeof toast === 'function') toast('Message deleted');
+      if (typeof renderAdminChat === 'function') renderAdminChat();
+    } catch (err) {
+      if (typeof toast === 'function') toast(err.message, 'error');
+    }
+  };
+
+  // Wrap openAdminChat so the delete button is always injected
+  const origOpenAdminChat = window.openAdminChat;
+  if (origOpenAdminChat) {
+    window.openAdminChat = function(email, name) {
+      origOpenAdminChat(email, name);
+      ensureAdminDeleteButton();
+    };
+  }
+
+  // Upgrade renderAdminChat to allow deleting individual messages
+  window.renderAdminChat = async function() {
+    const email = window.adminChatEmail || (typeof adminChatEmail !== 'undefined' ? adminChatEmail : null);
+    if (!email) return;
+    try {
+      const res = await fetch(API + '/api/messages?user=' + encodeURIComponent('admin@purchgo.com') + '&with=' + encodeURIComponent(email), {
+        headers: { 'X-Admin-Token': ADMIN_TOKEN },
+        cache: 'no-store'
+      });
+      const msgs = await res.json();
+      const box = document.getElementById('adminChatBox');
+      if (!box) return;
+      box.innerHTML = (msgs || []).map(m => {
+        const mine = m.sender === 'admin@purchgo.com';
+        return `<div class="admin-msg-row ${mine ? 'me' : 'them'}">
+          <div class="chat-msg ${mine ? 'me' : 'them'}">${String(m.text || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</div>
+          <button class="admin-msg-del" title="Delete message" onclick="deleteAdminMessage('${String(m.id).replace(/'/g,"\\'")}')">✕</button>
+        </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+      ensureAdminDeleteButton();
+    } catch (e) {}
+  };
+
+  // Make sure header gets updated whenever Admin panel renders
+  const origRenderAdmin = window.renderAdmin;
+  if (origRenderAdmin) {
+    window.renderAdmin = async function() {
+      await origRenderAdmin();
+      if (typeof adminChatEmail !== 'undefined' && adminChatEmail) {
+        ensureAdminDeleteButton();
+      }
+    };
+  }
+})();
+</script>
+<style>
+  /* ===== ANNOUNCEMENT ANIMATION STYLES ===== */
+  @keyframes annNeon {
+    0%,100%{box-shadow:0 0 8px rgba(14,156,94,.4),0 0 22px rgba(34,211,238,.25);border-left-color:#22d3ee}
+    50%{box-shadow:0 0 18px rgba(34,211,238,.75),0 0 36px rgba(14,156,94,.45);border-left-color:#0E9C5E}
+  }
+  @keyframes annRainbow {
+    0%{border-image:linear-gradient(45deg,#ff0080,#ff8c00,#40e0d0,#0E9C5E,#D4AF37,#ff0080) 1}
+    50%{border-image:linear-gradient(225deg,#ff0080,#ff8c00,#40e0d0,#0E9C5E,#D4AF37,#ff0080) 1}
+    100%{border-image:linear-gradient(45deg,#ff0080,#ff8c00,#40e0d0,#0E9C5E,#D4AF37,#ff0080) 1}
+  }
+  @keyframes annBounce {
+    0%,100%{transform:translateY(0)}
+    35%{transform:translateY(-5px) scale(1.015)}
+    55%{transform:translateY(1px) scale(.995)}
+  }
+  @keyframes annBounceIcon {
+    0%,100%{transform:translateY(0) rotate(0)}
+    40%{transform:translateY(-7px) rotate(-10deg) scale(1.2)}
+  }
+  @keyframes annFire {
+    0%,100%{background-position:0% 50%;box-shadow:0 4px 16px rgba(245,102,35,.3)}
+    50%{background-position:100% 50%;box-shadow:0 8px 28px rgba(245,166,35,.55)}
+  }
+  @keyframes annGlass {
+    0%{background-position:-200% 0}
+    100%{background-position:200% 0}
+  }
+  @keyframes annFadeSlide {
+    0%{opacity:0;transform:translateY(-12px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+
+  #announcement, .announce {
+    position: relative !important;
+    overflow: hidden !important;
+    border-left-width: 5px !important;
+    transition: background .3s, box-shadow .3s;
+  }
+
+  /* 1. Default Gold Pulse */
+  #announcement.ann-style-pulse-gold, .announce.ann-style-pulse-gold {
+    border-left-color:#D4AF37 !important;
+    background:linear-gradient(135deg,#FFF6DC,#FFF9EA) !important;
+    animation:announcePulse 2.6s ease-in-out infinite !important;
+  }
+  body.dark-mode #announcement.ann-style-pulse-gold,
+  body.dark-mode .announce.ann-style-pulse-gold {
+    background:linear-gradient(135deg,#2A2210,#1E2B22) !important;
+    color:#F7E8B5;
+  }
+
+  /* 2. Neon Emerald */
+  #announcement.ann-style-neon, .announce.ann-style-neon {
+    border-left-color:#0E9C5E !important;
+    background:linear-gradient(135deg,#06281A,#0A3D28) !important;
+    color:#D1FAE5;
+    animation:annNeon 2.2s ease-in-out infinite !important;
+  }
+
+  /* 3. Rainbow Border */
+  #announcement.ann-style-rainbow, .announce.ann-style-rainbow {
+    border-left:none !important;
+    border:3px solid transparent;
+    background:linear-gradient(var(--card),var(--card)) padding-box,
+               linear-gradient(45deg,#ff0080,#ff8c00,#40e0d0,#0E9C5E,#D4AF37,#ff0080) border-box;
+    animation:announcePulse 2.8s ease-in-out infinite !important;
+  }
+
+  /* 4. Bouncy Playful */
+  #announcement.ann-style-bounce, .announce.ann-style-bounce {
+    border-left-color:#0E9C5E !important;
+    background:linear-gradient(135deg,#E9F6EF,#FFF6DC) !important;
+    animation:annBounce 2.1s cubic-bezier(.28,.84,.42,1) infinite !important;
+  }
+  body.dark-mode #announcement.ann-style-bounce,
+  body.dark-mode .announce.ann-style-bounce {
+    background:linear-gradient(135deg,#132B20,#2A2210) !important;
+  }
+  #announcement.ann-style-bounce .ico, .announce.ann-style-bounce .ico {
+    animation:annBounceIcon 1.4s ease-in-out infinite !important;
+  }
+
+  /* 5. Warm Fire / Urgent */
+  #announcement.ann-style-fire, .announce.ann-style-fire {
+    border-left-color:#F5A623 !important;
+    background:linear-gradient(270deg,#FFF6E5,#FFE4B5,#FFF0D1,#FFE4B5) !important;
+    background-size:300% 300% !important;
+    animation:annFire 3.5s ease infinite !important;
+  }
+  body.dark-mode #announcement.ann-style-fire,
+  body.dark-mode .announce.ann-style-fire {
+    background:linear-gradient(270deg,#3A2A14,#4D2E12,#3A2A14,#4D2E12) !important;
+    color:#FDE68A;
+  }
+
+  /* 6. Shimmering Glass */
+  #announcement.ann-style-glass, .announce.ann-style-glass {
+    border-left-color:#D4AF37 !important;
+    background:linear-gradient(110deg,#FFFDF5 20%,#FFF6DC 40%,#FFFFFF 60%,#FFFDF5 80%) !important;
+    background-size:200% 100% !important;
+    animation:annGlass 3s linear infinite !important;
+  }
+  body.dark-mode #announcement.ann-style-glass,
+  body.dark-mode .announce.ann-style-glass {
+    background:linear-gradient(110deg,#16221C 20%,#26382F 40%,#16221C 60%) !important;
+    background-size:200% 100% !important;
+  }
+
+  /* 7. Clean Fade-Slide */
+  #announcement.ann-style-fade-slide, .announce.ann-style-fade-slide {
+    border-left-color:#0A7C4A !important;
+    background:var(--card) !important;
+    animation:annFadeSlide .5s ease-out both !important;
+  }
+
+  /* Admin Style Picker UI */
+  .ann-style-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+  .ann-style-card{
+    border:2px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;
+    background:var(--bg);font-size:.78rem;font-weight:800;text-align:center;transition:.2s;
+  }
+  .ann-style-card:hover{border-color:var(--green);transform:translateY(-1px)}
+  .ann-style-card.active{border-color:var(--gold);background:var(--gold-soft);color:var(--green-deep)}
+  body.dark-mode .ann-style-card.active{background:#332A14;color:#F7E8B5}
+  .ann-style-preview{
+    margin-top:10px;border-radius:12px;padding:12px 14px;border-left:5px solid var(--gold);
+    background:linear-gradient(135deg,#FFF6DC,#FFF9EA);color:#0F1E17;font-size:.86rem;
+  }
+  <script>
+(function(){
+  const STYLES = [
+    { id:'pulse-gold',  label:'✨ Gold Pulse' },
+    { id:'neon',        label:'💚 Neon Glow' },
+    { id:'rainbow',     label:'🌈 Rainbow' },
+    { id:'bounce',      label:'🎾 Bouncy' },
+    { id:'fire',        label:'🔥 Warm Fire' },
+    { id:'glass',       label:'💎 Glass Shine' },
+    { id:'fade-slide',  label:'🍃 Clean Slide' }
+  ];
+
+  let selectedStyle = 'pulse-gold';
+
+  window.applyAnnouncementStyle = function(style){
+    const valid = STYLES.some(s => s.id === style) ? style : 'pulse-gold';
+    selectedStyle = valid;
+    const box = document.getElementById('announcement');
+    if(box){
+      STYLES.forEach(s => box.classList.remove('ann-style-' + s.id));
+      box.classList.add('ann-style-' + valid);
+    }
+    const prev = document.getElementById('adminAnnPreview');
+    if(prev){
+      STYLES.forEach(s => prev.classList.remove('ann-style-' + s.id));
+      prev.classList.add('ann-style-' + valid);
+      prev.textContent = '📢 Preview: ' + (document.getElementById('announceInput')?.value || 'Your announcement will look like this!');
+    }
+    document.querySelectorAll('.ann-style-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.style === valid);
+    });
+  };
+
+  function buildStylePicker(){
+    const annPanel = Array.from(document.querySelectorAll('#page-admin .panel'))
+      .find(p => p.textContent.includes('Announcement'));
+    if(!annPanel || document.getElementById('annStylePicker')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'annStylePicker';
+    wrap.style.margin = '12px 0';
+    wrap.innerHTML = `
+      <label style="display:block;font-size:.8rem;font-weight:800;margin-bottom:6px;color:var(--muted)">Announcement Animation Style</label>
+      <div class="ann-style-grid">
+        ${STYLES.map(s => `<div class="ann-style-card" data-style="${s.id}" onclick="pickAdminAnnStyle('${s.id}')">${s.label}</div>`).join('')}
+      </div>
+      <div id="adminAnnPreview" class="ann-style-preview ann-style-${selectedStyle}">📢 Preview: Your announcement will look like this!</div>
+    `;
+
+    const field = annPanel.querySelector('.field');
+    if(field) field.parentNode.insertBefore(wrap, field);
+    else annPanel.appendChild(wrap);
+
+    applyAnnouncementStyle(selectedStyle);
+  }
+
+  window.pickAdminAnnStyle = function(style){
+    selectedStyle = style;
+    applyAnnouncementStyle(style);
+    if(typeof adminDirty !== 'undefined') adminDirty = true;
+  };
+
+  // Override renderHome to apply saved style from settings
+  const origRenderHome = window.renderHome;
+  window.renderHome = async function(){
+    if(origRenderHome) await origRenderHome();
+    try{
+      const cached = JSON.parse(localStorage.getItem('pg_settings_cache') || 'null');
+      const style = (cached && cached.data && cached.data.announcementStyle) || selectedStyle || 'pulse-gold';
+      applyAnnouncementStyle(style);
+    }catch(e){ applyAnnouncementStyle(selectedStyle); }
+  };
+
+  // Override renderAdmin so picker is built & reflects saved style
+  const origRenderAdmin = window.renderAdmin;
+  window.renderAdmin = async function(){
+    if(origRenderAdmin) await origRenderAdmin();
+    buildStylePicker();
+    try{
+      const r = await fetch('https://purchgo.edwin-kereu.workers.dev/api/settings', { cache:'no-store' });
+      const s = await r.json();
+      if(s && s.announcementStyle){
+        selectedStyle = s.announcementStyle;
+        applyAnnouncementStyle(selectedStyle);
+      }
+    }catch(e){}
+  };
+
+  // Include announcementStyle when saving settings
+  const origSaveLocalSettings = window.saveLocalSettings;
+  window.saveLocalSettings = function(fee, ann, style){
+    const data = {
+      listingFee: Number(fee) || 0,
+      announcement: String(ann || ''),
+      announcementStyle: String(style || selectedStyle || 'pulse-gold')
+    };
+    try{ localStorage.setItem('pg_settings_cache', JSON.stringify({ at: Date.now(), data })); }catch(e){}
+    if(typeof adminSettings !== 'undefined') adminSettings = data;
+    return data;
+  };
+
+  // Wrap applySettingsSave to pass selectedStyle
+  const origApplySave = window.applySettingsSave;
+  window.applySettingsSave = async function(fee, announcement, statusEl, okMsg){
+    const st = document.getElementById(statusEl);
+    if(st) st.textContent = 'Saving...';
+    try{
+      const saved = saveLocalSettings(fee, announcement, selectedStyle);
+      await api('/api/settings', { method:'PUT', body: JSON.stringify(saved) });
+      if(typeof adminDirty !== 'undefined') adminDirty = false;
+      applyAnnouncementStyle(saved.announcementStyle);
+      const box = document.getElementById('announcement'), txt = document.getElementById('announcementText');
+      if(box && txt){
+        const ann = saved.announcement.trim();
+        if(ann){ txt.textContent = ann; box.classList.remove('hidden'); }
+        else box.classList.add('hidden');
+      }
+      if(st) st.textContent = okMsg;
+      toast(okMsg.replace('✓','').trim());
+      await renderAdmin();
+    }catch(e){
+      if(st) st.textContent = 'Failed';
+      toast(e.message, 'error');
+    }
+  };
+
+  // Apply initial style on load
+  setTimeout(() => {
+    try{
+      const cached = JSON.parse(localStorage.getItem('pg_settings_cache') || 'null');
+      if(cached && cached.data && cached.data.announcementStyle) applyAnnouncementStyle(cached.data.announcementStyle);
+      else applyAnnouncementStyle('pulse-gold');
+    }catch(e){ applyAnnouncementStyle('pulse-gold'); }
+  }, 300);
+})();
+</script>
+</style>
+<!-- ===== REAL-TIME TRAFFIC TRACKING + ADMIN LIVE PANEL ===== -->
+<style>
+  .live-dot{width:9px;height:9px;border-radius:50%;background:#ef4444;display:inline-block;margin-right:5px;animation:pulse 1.5s infinite}
+  .traffic-visitor{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .traffic-visitor:last-child{border-bottom:none}
+  .traffic-meta{font-size:.76rem;color:var(--muted)}
+  .traffic-badge{background:var(--green-soft);color:var(--green-dark);font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px}
+</style>
+
+<script>
+(function(){
+  const API = 'https://purchgo.edwin-kereu.workers.dev';
+  const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
+
+  function getVisitorId(){
+    let id = localStorage.getItem('pg_visitor_id');
+    if(!id){
+      id = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem('pg_visitor_id', id);
+    }
+    return id;
+  }
+
+  async function sendTrafficPing(extra = {}) {
+    try {
+      const u = (typeof currentUser === 'function' ? currentUser() : null);
+      const page = (location.hash || location.pathname || '/').slice(0, 60);
+      const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+      await fetch(API + '/api/traffic/ping', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: getVisitorId(),
+          name: u ? u.name : 'Guest',
+          email: u ? u.email : '',
+          page: extra.page || page,
+          device,
+          countView: extra.countView !== false
+        })
+      });
+    } catch(e) {}
+  }
+
+  // Send ping on load and every 25s while browsing
+  window.__pgTrafficPing = sendTrafficPing;
+  sendTrafficPing({ page: 'Home', countView: true });
+  setInterval(() => sendTrafficPing({ countView: false }), 25000);
+
+  // Hook into go() so page changes are tracked
+  if (typeof window.go === 'function' && !window.__pgTrafficGoHooked) {
+    window.__pgTrafficGoHooked = true;
+    const origGo = window.go;
+    window.go = function(page){
+      origGo(page);
+      sendTrafficPing({ page: page || 'home', countView: false });
+      if (page === 'admin') renderAdminTraffic();
+    };
+  }
+
+  function timeAgo(ts){
+    const s = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+    if (s < 60) return s + 's ago';
+    const m = Math.floor(s / 60);
+    if (m < 60) return m + 'm ago';
+    return Math.floor(m / 60) + 'h ago';
+  }
+
+  window.renderAdminTraffic = async function(){
+    const box = document.getElementById('adminTrafficBox');
+    if (!box) return;
+    try {
+      const res = await fetch(API + '/api/admin/traffic', {
+        headers: { 'X-Admin-Token': ADMIN_TOKEN },
+        cache: 'no-store'
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed');
+
+      const active = data.active || [];
+      box.innerHTML = `
+        <div class="stats" style="margin-bottom:12px">
+          <div class="stat"><div class="n">${data.activeNow}</div><div class="l">🔴 Live Now</div></div>
+          <div class="stat blue"><div class="n">${Number(data.totalViews || 0).toLocaleString()}</div><div class="l">Total Page Views</div></div>
+          <div class="stat amber"><div class="n">${data.totalVisitors}</div><div class="l">Total Visitors</div></div>
+        </div>
+        <div style="font-weight:800;font-size:.84rem;margin-bottom:6px">Active visitors (last 60s)</div>
+        <div style="max-height:220px;overflow:auto;margin-bottom:12px">
+          ${active.length ? active.map(v => `
+            <div class="traffic-visitor">
+              <span class="live-dot"></span>
+              <div class="grow">
+                <div style="font-weight:800;font-size:.86rem">${esc(v.name || 'Guest')} ${v.email ? '<span class="small muted">' + esc(v.email) + '</span>' : ''}</div>
+                <div class="traffic-meta">Page: <strong>${esc(v.page || '/')}</strong> · ${v.city ? esc(v.city) + ', ' : ''}${esc(v.country || '')} · ${esc(v.device || '')} · ${timeAgo(v.lastSeen)}</div>
+              </div>
+            </div>
+          `).join('') : '<p class="small muted">No active visitors right now</p>'}
+        </div>
+        <div style="font-weight:800;font-size:.84rem;margin-bottom:6px">Recent activity</div>
+        <div style="max-height:180px;overflow:auto">
+          ${(data.recent || []).map(r => `
+            <div class="traffic-visitor">
+              <div class="grow">
+                <div style="font-size:.82rem"><strong>${esc(r.name || 'Guest')}</strong> opened <strong>${esc(r.page || '/')}</strong></div>
+                <div class="traffic-meta">${r.city ? esc(r.city) + ', ' : ''}${esc(r.country || '')} · ${timeAgo(r.time)}</div>
+              </div>
+            </div>
+          `).join('') || '<p class="small muted">No recent activity</p>'}
+        </div>
+      `;
+    } catch(e) {
+      box.innerHTML = '<p class="small muted">Could not load live traffic: ' + esc(e.message) + '</p>';
+    }
+  };
+
+  function injectTrafficPanel(){
+    const adminPage = document.getElementById('page-admin');
+    if (!adminPage) return;
+    if (document.getElementById('adminTrafficPanel')) return;
+    const stats = document.getElementById('adminStats');
+    const panel = document.createElement('div');
+    panel.id = 'adminTrafficPanel';
+    panel.className = 'panel';
+    panel.innerHTML = `
+      <h3>📡 Live Traffic (Real-Time)</h3>
+      <div id="adminTrafficBox"><p class="small muted">Loading live traffic…</p></div>
+    `;
+    if (stats && stats.parentNode) {
+      stats.parentNode.insertBefore(panel, stats.nextSibling);
+    } else {
+      adminPage.appendChild(panel);
+    }
+  }
+
+  const origRenderAdmin = window.renderAdmin;
+  if (origRenderAdmin) {
+    window.renderAdmin = async function(){
+      await origRenderAdmin();
+      injectTrafficPanel();
+      renderAdminTraffic();
+    };
+  }
+
+  setInterval(() => {
+    const admin = document.getElementById('page-admin');
+    if (admin && !admin.classList.contains('hidden')) renderAdminTraffic();
+  }, 10000);
+})();
+</script>
 </body>
 </html>
