@@ -355,7 +355,7 @@
 <div id="toast"></div>
 
 <script>
-const API_URL = 'https://purchgo.edwin-kereu.workers.dev';
+const API_URL = 'https://purchgo.edcom.workers.dev';
 const ADMIN_EMAIL = 'admin@purchgo.com';
 const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
 
@@ -1858,7 +1858,7 @@ setInterval(refreshUnread, 20000);
 
 <script>
 (function(){
-  const API = 'https://purchgo.edwin-kereu.workers.dev';
+  const API = 'https://purchgo.edcom.workers.dev';
   const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
 
   // Inject Delete Chat button into Admin Chat header
@@ -2192,7 +2192,7 @@ setInterval(refreshUnread, 20000);
     if(origRenderAdmin) await origRenderAdmin();
     buildStylePicker();
     try{
-      const r = await fetch('https://purchgo.edwin-kereu.workers.dev/api/settings', { cache:'no-store' });
+      const r = await fetch('https://purchgo.edcom.workers.dev/api/settings', { cache:'no-store' });
       const s = await r.json();
       if(s && s.announcementStyle){
         selectedStyle = s.announcementStyle;
@@ -2261,7 +2261,7 @@ setInterval(refreshUnread, 20000);
 
 <script>
 (function(){
-  const API = 'https://purchgo.edwin-kereu.workers.dev';
+  const API = 'https://purchgo.edcom.workers.dev';
   const ADMIN_TOKEN = 'pg-admin-token-Edwin-1990';
 
   function getVisitorId(){
